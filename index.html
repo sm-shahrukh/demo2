@@ -581,10 +581,7 @@
                 </a>
               </div>
             </section>
-            <section
-              class="static-panel hotel-panel"
-              aria-label="Hotel search"
-            >
+            <section class="static-panel hotel-panel" aria-label="Hotel search">
               <form class="hotel-form" id="hotel-search-form">
                 <input
                   class="visually-hidden"
@@ -641,7 +638,10 @@
                   <div class="hotel-field journey-cell hotel-date-field">
                     <span class="hotel-label"
                       >Check-in
-                      <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i
+                      <i
+                        class="bi bi-chevron-down text-primary ms-1"
+                        aria-hidden="true"
+                      ></i
                     ></span>
                     <input
                       id="hotel-checkin"
@@ -653,16 +653,29 @@
                       tabindex="-1"
                       aria-label="Check-in date"
                     />
-                    <strong class="hotel-date-value" data-hotel-date="checkin" aria-hidden="true"></strong>
+                    <strong
+                      class="hotel-date-value"
+                      data-hotel-date="checkin"
+                      aria-hidden="true"
+                    ></strong>
                     <small class="text-secondary" data-date-weekday="checkin"
                       >Friday</small
                     >
-                    <button class="hotel-date-trigger" type="button" data-date-trigger="checkin" aria-label="Choose check-in date" aria-haspopup="dialog"></button>
+                    <button
+                      class="hotel-date-trigger"
+                      type="button"
+                      data-date-trigger="checkin"
+                      aria-label="Choose check-in date"
+                      aria-haspopup="dialog"
+                    ></button>
                   </div>
                   <div class="hotel-field journey-cell hotel-date-field">
                     <span class="hotel-label"
                       >Check-out
-                      <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i
+                      <i
+                        class="bi bi-chevron-down text-primary ms-1"
+                        aria-hidden="true"
+                      ></i
                     ></span>
                     <input
                       id="hotel-checkout"
@@ -674,16 +687,29 @@
                       tabindex="-1"
                       aria-label="Check-out date"
                     />
-                    <strong class="hotel-date-value" data-hotel-date="checkout" aria-hidden="true"></strong>
+                    <strong
+                      class="hotel-date-value"
+                      data-hotel-date="checkout"
+                      aria-hidden="true"
+                    ></strong>
                     <small class="text-secondary" data-date-weekday="checkout"
                       >Sunday</small
                     >
-                    <button class="hotel-date-trigger" type="button" data-date-trigger="checkout" aria-label="Choose check-out date" aria-haspopup="dialog"></button>
+                    <button
+                      class="hotel-date-trigger"
+                      type="button"
+                      data-date-trigger="checkout"
+                      aria-label="Choose check-out date"
+                      aria-haspopup="dialog"
+                    ></button>
                   </div>
                   <div class="hotel-field journey-cell hotel-nights">
                     <label class="hotel-label" for="hotel-night-count"
                       >Nights
-                      <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i
+                      <i
+                        class="bi bi-chevron-down text-primary ms-1"
+                        aria-hidden="true"
+                      ></i
                     ></label>
                     <select
                       id="hotel-night-count"
@@ -708,7 +734,15 @@
                       <option value="14">14 nights</option>
                       <option value="15">15 nights</option>
                     </select>
-                    <button type="button" class="hotel-night-trigger" id="hotel-night-trigger" aria-label="Select stay length" aria-haspopup="dialog"><strong>2 nights</strong></button>
+                    <button
+                      type="button"
+                      class="hotel-night-trigger"
+                      id="hotel-night-trigger"
+                      aria-label="Select stay length"
+                      aria-haspopup="dialog"
+                    >
+                      <strong>2 nights</strong>
+                    </button>
                     <small class="text-secondary">Select stay length</small>
                   </div>
                   <div class="hotel-field journey-cell hotel-rooms-field">
@@ -731,14 +765,25 @@
                       id="hotel-rooms-dropdown"
                       popover="manual"
                     >
-                      <div class="hotel-popup-heading"><h2>Rooms &amp; guests</h2><button type="button" class="hotel-popup-close" id="hotel-rooms-close" aria-label="Close rooms and guests">×</button></div>
+                      <div class="hotel-popup-heading">
+                        <h2>Rooms &amp; guests</h2>
+                        <button
+                          type="button"
+                          class="hotel-popup-close"
+                          id="hotel-rooms-close"
+                          aria-label="Close rooms and guests"
+                        >
+                          ×
+                        </button>
+                      </div>
                       <div class="hotel-room-list" id="hotel-room-list"></div>
                       <button
                         class="hotel-add-room"
                         id="hotel-add-room"
                         type="button"
                       >
-                        <i class="bi bi-plus-lg" aria-hidden="true"></i> Add another room
+                        <i class="bi bi-plus-lg" aria-hidden="true"></i> Add
+                        another room
                       </button>
                       <button
                         class="hotel-rooms-done"
@@ -828,11 +873,12 @@
                     type="button"
                     popovertarget="hotel-support"
                   >
-                    <i class="bi bi-headset text-primary me-2"></i>Hotel
-                    support
+                    <i class="bi bi-headset text-primary me-2"></i>Hotel support
                   </button>
                 </div>
-                <div class="static-search-action text-center hotel-search-action">
+                <div
+                  class="static-search-action text-center hotel-search-action"
+                >
                   <button
                     class="btn btn-primary rounded-pill px-5 py-3 fw-bold"
                     type="submit"
@@ -850,24 +896,58 @@
               <template id="hotel-room-template">
                 <section class="hotel-room" aria-label="Room">
                   <div class="hotel-room-heading">
-                    <span><i class="bi bi-chevron-up" aria-hidden="true"></i><i class="bi bi-bed" aria-hidden="true"></i> <strong data-room-title></strong></span>
-                    <button class="hotel-remove-room" type="button" aria-label="Remove room"><i class="bi bi-trash3" aria-hidden="true"></i></button>
+                    <span
+                      ><i class="bi bi-chevron-up" aria-hidden="true"></i
+                      ><i class="bi bi-bed" aria-hidden="true"></i>
+                      <strong data-room-title></strong
+                    ></span>
+                    <button
+                      class="hotel-remove-room"
+                      type="button"
+                      aria-label="Remove room"
+                    >
+                      <i class="bi bi-trash3" aria-hidden="true"></i>
+                    </button>
                   </div>
                   <div class="hotel-room-counters">
                     <div class="hotel-counter" data-counter="adults">
                       <span>Adults</span>
                       <div class="hotel-stepper">
-                        <button type="button" data-count-action="decrease" aria-label="Remove an adult">−</button>
+                        <button
+                          type="button"
+                          data-count-action="decrease"
+                          aria-label="Remove an adult"
+                        >
+                          −
+                        </button>
                         <strong data-count-value>2</strong>
-                        <button type="button" data-count-action="increase" aria-label="Add an adult">+</button>
+                        <button
+                          type="button"
+                          data-count-action="increase"
+                          aria-label="Add an adult"
+                        >
+                          +
+                        </button>
                       </div>
                     </div>
                     <div class="hotel-counter" data-counter="children">
                       <span>Children</span>
                       <div class="hotel-stepper">
-                        <button type="button" data-count-action="decrease" aria-label="Remove a child">−</button>
+                        <button
+                          type="button"
+                          data-count-action="decrease"
+                          aria-label="Remove a child"
+                        >
+                          −
+                        </button>
                         <strong data-count-value>0</strong>
-                        <button type="button" data-count-action="increase" aria-label="Add a child">+</button>
+                        <button
+                          type="button"
+                          data-count-action="increase"
+                          aria-label="Add a child"
+                        >
+                          +
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -3450,7 +3530,8 @@
           !roomSummary ||
           !nightsSelect ||
           !status
-        ) return;
+        )
+          return;
 
         const toDateInputValue = (date) =>
           `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -3465,28 +3546,38 @@
           return toDateInputValue(date);
         };
         const weekday = (value) =>
-          new Intl.DateTimeFormat(undefined, { weekday: "long", timeZone: "UTC" })
-            .format(new Date(`${value}T12:00:00Z`));
+          new Intl.DateTimeFormat(undefined, {
+            weekday: "long",
+            timeZone: "UTC",
+          }).format(new Date(`${value}T12:00:00Z`));
         const updateDates = (syncCheckout = false) => {
-          const checkinWeekday = form.querySelector('[data-date-weekday="checkin"]');
-          const checkoutWeekday = form.querySelector('[data-date-weekday="checkout"]');
+          const checkinWeekday = form.querySelector(
+            '[data-date-weekday="checkin"]',
+          );
+          const checkoutWeekday = form.querySelector(
+            '[data-date-weekday="checkout"]',
+          );
           const renderDate = (field, key) => {
             const target = form.querySelector(`[data-hotel-date="${key}"]`);
             target.replaceChildren();
             if (!field.value) return;
             const date = new Date(`${field.value}T12:00:00Z`);
-            target.append(document.createTextNode(String(date.getUTCDate()) + ' '));
-            const month = document.createElement('span');
-            month.textContent = `${new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' }).format(date)} ’${String(date.getUTCFullYear()).slice(-2)}`;
+            target.append(
+              document.createTextNode(String(date.getUTCDate()) + " "),
+            );
+            const month = document.createElement("span");
+            month.textContent = `${new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" }).format(date)} ’${String(date.getUTCFullYear()).slice(-2)}`;
             target.append(month);
           };
           if (!checkin.value) {
             checkout.removeAttribute("min");
             checkout.removeAttribute("max");
             checkinWeekday.textContent = "";
-            checkoutWeekday.textContent = checkout.value ? weekday(checkout.value) : "";
-            renderDate(checkin, 'checkin');
-            renderDate(checkout, 'checkout');
+            checkoutWeekday.textContent = checkout.value
+              ? weekday(checkout.value)
+              : "";
+            renderDate(checkin, "checkin");
+            renderDate(checkout, "checkout");
             return;
           }
 
@@ -3497,8 +3588,10 @@
           if (syncCheckout) {
             checkout.value = addDays(checkin.value, Number(nightsSelect.value));
           } else if (checkout.value) {
-            if (checkout.value < minimumCheckout) checkout.value = minimumCheckout;
-            if (checkout.value > maximumCheckout) checkout.value = maximumCheckout;
+            if (checkout.value < minimumCheckout)
+              checkout.value = minimumCheckout;
+            if (checkout.value > maximumCheckout)
+              checkout.value = maximumCheckout;
             const nights = Math.round(
               (new Date(`${checkout.value}T12:00:00Z`) -
                 new Date(`${checkin.value}T12:00:00Z`)) /
@@ -3508,12 +3601,13 @@
           }
 
           checkinWeekday.textContent = weekday(checkin.value);
-          checkoutWeekday.textContent = checkout.value ? weekday(checkout.value) : "";
-          renderDate(checkin, 'checkin');
-          renderDate(checkout, 'checkout');
+          checkoutWeekday.textContent = checkout.value
+            ? weekday(checkout.value)
+            : "";
+          renderDate(checkin, "checkin");
+          renderDate(checkout, "checkout");
         };
-        const isRoomsDropdownOpen = () =>
-          roomDropdown.matches(":popover-open");
+        const isRoomsDropdownOpen = () => roomDropdown.matches(":popover-open");
         const positionRoomsDropdown = () => {
           const triggerRect = roomTrigger.getBoundingClientRect();
           const width = Math.min(340, window.innerWidth - 48);
@@ -3557,29 +3651,39 @@
 
         checkin.min = dateFromOffset(0);
         if (checkin.value < checkin.min) checkin.value = dateFromOffset(10);
-        if (checkout.value <= checkin.value) checkout.value = addDays(checkin.value, 2);
+        if (checkout.value <= checkin.value)
+          checkout.value = addDays(checkin.value, 2);
         updateDates();
         checkin.addEventListener("change", () => updateDates(true));
         checkout.addEventListener("change", () => updateDates());
         nightsSelect.addEventListener("change", () => updateDates(true));
 
-        const nightTrigger = document.getElementById('hotel-night-trigger');
-        const destinationInput = document.getElementById('hotel-destination');
-        const dateTriggers = [...form.querySelectorAll('[data-date-trigger]')];
+        const nightTrigger = document.getElementById("hotel-night-trigger");
+        const destinationInput = document.getElementById("hotel-destination");
+        const dateTriggers = [...form.querySelectorAll("[data-date-trigger]")];
         const pickers = [];
-        const createPicker = (title, extraClass = '') => {
-          const picker = document.createElement('div');
+        const createPicker = (title, extraClass = "") => {
+          const picker = document.createElement("div");
           picker.className = `popup booking-popup hotel-popup border rounded-4 shadow-lg ${extraClass}`;
-          picker.setAttribute('popover', 'auto');
-          picker.setAttribute('role', 'dialog');
-          picker.setAttribute('aria-label', title);
-          const heading = document.createElement('div'); heading.className = 'hotel-popup-heading';
-          const name = document.createElement('h2'); name.textContent = title;
-          const close = document.createElement('button'); close.type = 'button'; close.className = 'hotel-popup-close'; close.setAttribute('aria-label', `Close ${title}`); close.textContent = '×';
-          close.addEventListener('click', () => picker.hidePopover());
+          picker.setAttribute("popover", "auto");
+          picker.setAttribute("role", "dialog");
+          picker.setAttribute("aria-label", title);
+          const heading = document.createElement("div");
+          heading.className = "hotel-popup-heading";
+          const name = document.createElement("h2");
+          name.textContent = title;
+          const close = document.createElement("button");
+          close.type = "button";
+          close.className = "hotel-popup-close";
+          close.setAttribute("aria-label", `Close ${title}`);
+          close.textContent = "×";
+          close.addEventListener("click", () => picker.hidePopover());
           heading.append(name, close);
-          const body = document.createElement('div'); body.className = 'hotel-popup-body';
-          picker.append(heading, body); form.append(picker); pickers.push(picker);
+          const body = document.createElement("div");
+          body.className = "hotel-popup-body";
+          picker.append(heading, body);
+          form.append(picker);
+          pickers.push(picker);
           return { picker, body };
         };
         const positionPicker = (picker, trigger) => {
@@ -3588,107 +3692,293 @@
           const height = picker.offsetHeight;
           const below = window.innerHeight - rect.bottom - 12;
           const above = rect.top - 12;
-          const top = below >= Math.min(height, 240) || below >= above ? rect.bottom + 6 : Math.max(12, rect.top - height - 6);
+          const top =
+            below >= Math.min(height, 240) || below >= above
+              ? rect.bottom + 6
+              : Math.max(12, rect.top - height - 6);
           picker.style.width = `${width}px`;
           picker.style.left = `${Math.max(16, Math.min(rect.left, window.innerWidth - width - 16))}px`;
           picker.style.top = `${Math.max(12, Math.min(top, window.innerHeight - Math.min(height, window.innerHeight - 24) - 12))}px`;
         };
         const connectPicker = (picker, trigger, render) => {
-          trigger.setAttribute('aria-expanded', 'false');
-          picker.addEventListener('toggle', () => trigger.setAttribute('aria-expanded', String(picker.matches(':popover-open'))));
+          trigger.setAttribute("aria-expanded", "false");
+          picker.addEventListener("toggle", () =>
+            trigger.setAttribute(
+              "aria-expanded",
+              String(picker.matches(":popover-open")),
+            ),
+          );
           const open = () => {
             closeRoomsDropdown();
-            if (picker.matches(':popover-open')) return;
+            if (picker.matches(":popover-open")) return;
             if (render) render();
-            picker.showPopover(); positionPicker(picker, trigger.closest('.hotel-field') || trigger);
+            picker.showPopover();
+            positionPicker(picker, trigger.closest(".hotel-field") || trigger);
           };
           return open;
         };
         const optionButton = (label, selected, action) => {
-          const button = document.createElement('button'); button.type = 'button';
-          button.className = 'service-picker-option'; button.textContent = label;
-          button.setAttribute('aria-pressed', String(selected)); button.addEventListener('click', action);
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "service-picker-option";
+          button.textContent = label;
+          button.setAttribute("aria-pressed", String(selected));
+          button.addEventListener("click", action);
           return button;
         };
-        const destinationPicker = createPicker('Choose destination', 'service-picker');
+        const destinationPicker = createPicker(
+          "Choose destination",
+          "service-picker",
+        );
         let destinationWasTyped = false;
         let restoreDestinationFocus = false;
         const renderDestinations = () => {
-          destinationPicker.body.replaceChildren(); destinationPicker.body.classList.add('hotel-popup-options');
-          ['Karachi', 'Lahore', 'Islamabad', 'Dubai'].filter(city => !destinationWasTyped || city.toLowerCase().includes(destinationInput.value.trim().toLowerCase())).forEach(city => {
-            destinationPicker.body.append(optionButton(city, destinationInput.value.toLowerCase() === city.toLowerCase(), () => { destinationInput.value = city; destinationPicker.picker.hidePopover(); restoreDestinationFocus = true; destinationInput.focus(); }));
-          });
+          destinationPicker.body.replaceChildren();
+          destinationPicker.body.classList.add("hotel-popup-options");
+          ["Karachi", "Lahore", "Islamabad", "Dubai"]
+            .filter(
+              (city) =>
+                !destinationWasTyped ||
+                city
+                  .toLowerCase()
+                  .includes(destinationInput.value.trim().toLowerCase()),
+            )
+            .forEach((city) => {
+              destinationPicker.body.append(
+                optionButton(
+                  city,
+                  destinationInput.value.toLowerCase() === city.toLowerCase(),
+                  () => {
+                    destinationInput.value = city;
+                    destinationPicker.picker.hidePopover();
+                    restoreDestinationFocus = true;
+                    destinationInput.focus();
+                  },
+                ),
+              );
+            });
           if (!destinationPicker.body.childElementCount) {
-            const hint = document.createElement('p'); hint.textContent = 'Enter a city, hotel or area.'; destinationPicker.body.append(hint);
+            const hint = document.createElement("p");
+            hint.textContent = "Enter a city, hotel or area.";
+            destinationPicker.body.append(hint);
           }
-          if (destinationPicker.picker.matches(':popover-open')) positionPicker(destinationPicker.picker, destinationInput.closest('.hotel-field'));
+          if (destinationPicker.picker.matches(":popover-open"))
+            positionPicker(
+              destinationPicker.picker,
+              destinationInput.closest(".hotel-field"),
+            );
         };
-        const openDestination = connectPicker(destinationPicker.picker, destinationInput, renderDestinations);
-        destinationInput.addEventListener('focus', () => { if (restoreDestinationFocus) { restoreDestinationFocus = false; return; } destinationWasTyped = false; openDestination(); });
-        destinationInput.addEventListener('click', () => { if (!destinationPicker.picker.matches(':popover-open')) openDestination(); });
-        destinationInput.addEventListener('input', () => { destinationWasTyped = true; if (destinationPicker.picker.matches(':popover-open')) renderDestinations(); else openDestination(); });
-        destinationInput.addEventListener('keydown', (event) => { if (event.key === 'ArrowDown') { event.preventDefault(); openDestination(); } });
-        const nightPicker = createPicker('Select stay length', 'service-picker');
+        const openDestination = connectPicker(
+          destinationPicker.picker,
+          destinationInput,
+          renderDestinations,
+        );
+        destinationInput.addEventListener("focus", () => {
+          if (restoreDestinationFocus) {
+            restoreDestinationFocus = false;
+            return;
+          }
+          destinationWasTyped = false;
+          openDestination();
+        });
+        destinationInput.addEventListener("click", () => {
+          if (!destinationPicker.picker.matches(":popover-open"))
+            openDestination();
+        });
+        destinationInput.addEventListener("input", () => {
+          destinationWasTyped = true;
+          if (destinationPicker.picker.matches(":popover-open"))
+            renderDestinations();
+          else openDestination();
+        });
+        destinationInput.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            openDestination();
+          }
+        });
+        const nightPicker = createPicker(
+          "Select stay length",
+          "service-picker",
+        );
         const renderNights = () => {
-          nightPicker.body.replaceChildren(); nightPicker.body.classList.add('hotel-popup-options');
-          [...nightsSelect.options].forEach(option => nightPicker.body.append(optionButton(option.textContent, option.value === nightsSelect.value, () => {
-            nightsSelect.value = option.value; nightsSelect.dispatchEvent(new Event('change', { bubbles: true })); nightPicker.picker.hidePopover(); nightTrigger.focus();
-          })));
+          nightPicker.body.replaceChildren();
+          nightPicker.body.classList.add("hotel-popup-options");
+          [...nightsSelect.options].forEach((option) =>
+            nightPicker.body.append(
+              optionButton(
+                option.textContent,
+                option.value === nightsSelect.value,
+                () => {
+                  nightsSelect.value = option.value;
+                  nightsSelect.dispatchEvent(
+                    new Event("change", { bubbles: true }),
+                  );
+                  nightPicker.picker.hidePopover();
+                  nightTrigger.focus();
+                },
+              ),
+            ),
+          );
         };
-        const openNights = connectPicker(nightPicker.picker, nightTrigger, renderNights);
-        nightTrigger.addEventListener('click', openNights);
-        const syncNightLabel = () => { nightTrigger.querySelector('strong').textContent = nightsSelect.selectedOptions[0].textContent; };
-        nightsSelect.addEventListener('change', syncNightLabel);
-        checkin.addEventListener('change', syncNightLabel);
-        checkout.addEventListener('change', syncNightLabel);
-        const calendar = createPicker('Choose date', 'calendar-popup');
+        const openNights = connectPicker(
+          nightPicker.picker,
+          nightTrigger,
+          renderNights,
+        );
+        nightTrigger.addEventListener("click", openNights);
+        const syncNightLabel = () => {
+          nightTrigger.querySelector("strong").textContent =
+            nightsSelect.selectedOptions[0].textContent;
+        };
+        nightsSelect.addEventListener("change", syncNightLabel);
+        checkin.addEventListener("change", syncNightLabel);
+        checkout.addEventListener("change", syncNightLabel);
+        const calendar = createPicker("Choose date", "calendar-popup");
         let calendarInput, calendarTrigger, calendarMonth;
         const renderCalendar = () => {
           calendar.body.replaceChildren();
-          const monthHeading = document.createElement('div'); monthHeading.className = 'hotel-month-heading';
-          const previous = document.createElement('button'); previous.type = 'button'; previous.className = 'hotel-month-nav'; previous.setAttribute('aria-label', 'Previous month'); previous.textContent = '‹';
-          const next = document.createElement('button'); next.type = 'button'; next.className = 'hotel-month-nav'; next.setAttribute('aria-label', 'Next month'); next.textContent = '›';
-          const month = document.createElement('strong'); month.textContent = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' }).format(calendarMonth);
-          previous.addEventListener('click', () => { calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1); renderCalendar(); });
-          next.addEventListener('click', () => { calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1); renderCalendar(); });
-          monthHeading.append(previous, month, next); calendar.body.append(monthHeading);
-          const grid = document.createElement('div'); grid.className = 'calendar-grid';
-          ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].forEach(day => { const item = document.createElement('span'); item.className = 'calendar-weekday'; item.textContent = day; grid.append(item); });
-          const first = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), 1);
-          for (let i = 0; i < (first.getDay() + 6) % 7; i++) grid.append(document.createElement('span'));
-          const days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+          const monthHeading = document.createElement("div");
+          monthHeading.className = "hotel-month-heading";
+          const previous = document.createElement("button");
+          previous.type = "button";
+          previous.className = "hotel-month-nav";
+          previous.setAttribute("aria-label", "Previous month");
+          previous.textContent = "‹";
+          const next = document.createElement("button");
+          next.type = "button";
+          next.className = "hotel-month-nav";
+          next.setAttribute("aria-label", "Next month");
+          next.textContent = "›";
+          const month = document.createElement("strong");
+          month.textContent = new Intl.DateTimeFormat("en", {
+            month: "long",
+            year: "numeric",
+          }).format(calendarMonth);
+          previous.addEventListener("click", () => {
+            calendarMonth = new Date(
+              calendarMonth.getFullYear(),
+              calendarMonth.getMonth() - 1,
+              1,
+            );
+            renderCalendar();
+          });
+          next.addEventListener("click", () => {
+            calendarMonth = new Date(
+              calendarMonth.getFullYear(),
+              calendarMonth.getMonth() + 1,
+              1,
+            );
+            renderCalendar();
+          });
+          monthHeading.append(previous, month, next);
+          calendar.body.append(monthHeading);
+          const grid = document.createElement("div");
+          grid.className = "calendar-grid";
+          ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].forEach((day) => {
+            const item = document.createElement("span");
+            item.className = "calendar-weekday";
+            item.textContent = day;
+            grid.append(item);
+          });
+          const first = new Date(
+            calendarMonth.getFullYear(),
+            calendarMonth.getMonth(),
+            1,
+          );
+          for (let i = 0; i < (first.getDay() + 6) % 7; i++)
+            grid.append(document.createElement("span"));
+          const days = new Date(
+            first.getFullYear(),
+            first.getMonth() + 1,
+            0,
+          ).getDate();
           for (let day = 1; day <= days; day++) {
-            const date = new Date(first.getFullYear(), first.getMonth(), day); const value = toDateInputValue(date);
-            const button = document.createElement('button'); button.type = 'button'; button.className = 'hotel-calendar-day'; button.textContent = String(day);
-            button.setAttribute('aria-label', new Intl.DateTimeFormat('en', { dateStyle: 'full' }).format(date));
-            button.setAttribute('aria-pressed', String(value === calendarInput.value));
-            button.disabled = Boolean((calendarInput.min && value < calendarInput.min) || (calendarInput.max && value > calendarInput.max));
-            button.addEventListener('click', () => { calendarInput.value = value; calendarInput.dispatchEvent(new Event('change', { bubbles: true })); calendar.picker.hidePopover(); calendarTrigger.focus(); });
+            const date = new Date(first.getFullYear(), first.getMonth(), day);
+            const value = toDateInputValue(date);
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "hotel-calendar-day";
+            button.textContent = String(day);
+            button.setAttribute(
+              "aria-label",
+              new Intl.DateTimeFormat("en", { dateStyle: "full" }).format(date),
+            );
+            button.setAttribute(
+              "aria-pressed",
+              String(value === calendarInput.value),
+            );
+            button.disabled = Boolean(
+              (calendarInput.min && value < calendarInput.min) ||
+              (calendarInput.max && value > calendarInput.max),
+            );
+            button.addEventListener("click", () => {
+              calendarInput.value = value;
+              calendarInput.dispatchEvent(
+                new Event("change", { bubbles: true }),
+              );
+              calendar.picker.hidePopover();
+              calendarTrigger.focus();
+            });
             grid.append(button);
           }
           calendar.body.append(grid);
         };
-        dateTriggers.forEach(trigger => {
-          trigger.setAttribute('aria-expanded', 'false');
-          trigger.addEventListener('click', () => {
-            closeRoomsDropdown(); calendarInput = trigger.dataset.dateTrigger === 'checkin' ? checkin : checkout; calendarTrigger = trigger;
-            const current = new Date(`${calendarInput.value}T12:00:00`); calendarMonth = new Date(current.getFullYear(), current.getMonth(), 1);
-            calendar.picker.querySelector('h2').textContent = calendarInput === checkin ? 'Check-in date' : 'Check-out date';
-            renderCalendar(); if (!calendar.picker.matches(':popover-open')) calendar.picker.showPopover(); positionPicker(calendar.picker, trigger.closest('.hotel-field'));
-            dateTriggers.forEach(item => item.setAttribute('aria-expanded', String(item === trigger)));
+        dateTriggers.forEach((trigger) => {
+          trigger.setAttribute("aria-expanded", "false");
+          trigger.addEventListener("click", () => {
+            closeRoomsDropdown();
+            calendarInput =
+              trigger.dataset.dateTrigger === "checkin" ? checkin : checkout;
+            calendarTrigger = trigger;
+            const current = new Date(`${calendarInput.value}T12:00:00`);
+            calendarMonth = new Date(
+              current.getFullYear(),
+              current.getMonth(),
+              1,
+            );
+            calendar.picker.querySelector("h2").textContent =
+              calendarInput === checkin ? "Check-in date" : "Check-out date";
+            renderCalendar();
+            if (!calendar.picker.matches(":popover-open"))
+              calendar.picker.showPopover();
+            positionPicker(calendar.picker, trigger.closest(".hotel-field"));
+            dateTriggers.forEach((item) =>
+              item.setAttribute("aria-expanded", String(item === trigger)),
+            );
           });
         });
-        calendar.picker.addEventListener('toggle', () => { if (!calendar.picker.matches(':popover-open')) dateTriggers.forEach(item => item.setAttribute('aria-expanded', 'false')); });
-        window.addEventListener('resize', () => { pickers.forEach(picker => { if (picker.matches(':popover-open')) picker.hidePopover(); }); });
+        calendar.picker.addEventListener("toggle", () => {
+          if (!calendar.picker.matches(":popover-open"))
+            dateTriggers.forEach((item) =>
+              item.setAttribute("aria-expanded", "false"),
+            );
+        });
+        window.addEventListener("resize", () => {
+          pickers.forEach((picker) => {
+            if (picker.matches(":popover-open")) picker.hidePopover();
+          });
+        });
 
         const updateRoomSummary = () => {
           const rooms = [...roomList.querySelectorAll(".hotel-room")];
           const adults = rooms.reduce(
-            (total, room) => total + Number(room.querySelector('[data-counter="adults"] [data-count-value]').textContent),
+            (total, room) =>
+              total +
+              Number(
+                room.querySelector('[data-counter="adults"] [data-count-value]')
+                  .textContent,
+              ),
             0,
           );
           const children = rooms.reduce(
-            (total, room) => total + Number(room.querySelector('[data-counter="children"] [data-count-value]').textContent),
+            (total, room) =>
+              total +
+              Number(
+                room.querySelector(
+                  '[data-counter="children"] [data-count-value]',
+                ).textContent,
+              ),
             0,
           );
           roomSummary.textContent = `${rooms.length} ${rooms.length === 1 ? "room" : "rooms"}, ${adults} ${adults === 1 ? "adult" : "adults"}${children ? `, ${children} ${children === 1 ? "child" : "children"}` : ""}`;
@@ -3696,9 +3986,12 @@
             const title = `Room ${index + 1}`;
             room.setAttribute("aria-label", title);
             room.querySelector("[data-room-title]").textContent = title;
-            room.querySelector(".hotel-remove-room").hidden = rooms.length === 1;
+            room.querySelector(".hotel-remove-room").hidden =
+              rooms.length === 1;
             room.querySelectorAll(".hotel-counter").forEach((counter) => {
-              const value = Number(counter.querySelector("[data-count-value]").textContent);
+              const value = Number(
+                counter.querySelector("[data-count-value]").textContent,
+              );
               counter.querySelector('[data-count-action="decrease"]').disabled =
                 value <= (counter.dataset.counter === "adults" ? 1 : 0);
               counter.querySelector('[data-count-action="increase"]').disabled =
@@ -3711,7 +4004,9 @@
           updateRoomSummary();
         };
         addRoom();
-        document.getElementById("hotel-add-room").addEventListener("click", addRoom);
+        document
+          .getElementById("hotel-add-room")
+          .addEventListener("click", addRoom);
         roomTrigger.addEventListener("click", () => {
           if (isRoomsDropdownOpen()) {
             closeRoomsDropdown();
@@ -3721,11 +4016,18 @@
             roomTrigger.setAttribute("aria-expanded", "true");
           }
         });
-        document.getElementById("hotel-rooms-done").addEventListener("click", () => {
-          closeRoomsDropdown();
-          roomTrigger.focus();
-        });
-        document.getElementById('hotel-rooms-close').addEventListener('click', () => { closeRoomsDropdown(); roomTrigger.focus(); });
+        document
+          .getElementById("hotel-rooms-done")
+          .addEventListener("click", () => {
+            closeRoomsDropdown();
+            roomTrigger.focus();
+          });
+        document
+          .getElementById("hotel-rooms-close")
+          .addEventListener("click", () => {
+            closeRoomsDropdown();
+            roomTrigger.focus();
+          });
         roomList.addEventListener("click", (event) => {
           event.stopPropagation();
           const button = event.target.closest("button");
@@ -3743,7 +4045,10 @@
           const maximum = counter.dataset.counter === "adults" ? 8 : 6;
           const change = button.dataset.countAction === "increase" ? 1 : -1;
           valueElement.textContent = String(
-            Math.min(maximum, Math.max(minimum, Number(valueElement.textContent) + change)),
+            Math.min(
+              maximum,
+              Math.max(minimum, Number(valueElement.textContent) + change),
+            ),
           );
           updateRoomSummary();
         });
@@ -3768,15 +4073,30 @@
             'input[name="hotelMode"]:checked',
           );
           const rooms = [...roomList.querySelectorAll(".hotel-room")];
-          const count = (type) => rooms.reduce((total, room) => total + Number(room.querySelector(`[data-counter="${type}"] [data-count-value]`).textContent), 0);
+          const count = (type) =>
+            rooms.reduce(
+              (total, room) =>
+                total +
+                Number(
+                  room.querySelector(
+                    `[data-counter="${type}"] [data-count-value]`,
+                  ).textContent,
+                ),
+              0,
+            );
           const params = new URLSearchParams({
-            destination: document.getElementById("hotel-destination").value.trim(),
+            destination: document
+              .getElementById("hotel-destination")
+              .value.trim(),
             checkin: checkin.value,
             checkout: checkout.value,
             rooms: String(rooms.length),
             adults: String(count("adults")),
             children: String(count("children")),
-            type: selectedHotelMode.value === "Serviced apartment" ? "apartment" : selectedHotelMode.value.toLowerCase(),
+            type:
+              selectedHotelMode.value === "Serviced apartment"
+                ? "apartment"
+                : selectedHotelMode.value.toLowerCase(),
             cancellation: String(form.elements.freeCancellation.checked),
           });
           window.location.href = `hotel-listing.html?${params}`;
