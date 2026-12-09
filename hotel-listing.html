@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Explore a thoughtful selection of hotel stays with Sparrow Flights." />
+  <link rel="icon" href="images/icon.png?v=2" />
+  <title>Find your stay | Sparrow Flights</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/search-flight.css" />
+  <link rel="stylesheet" href="css/hotel-listing.css" />
+</head>
+<body class="flight-results-page hotel-listing-page" data-mobile-nav>
+  <input type="radio" name="service" id="service-hotels" checked hidden />
+  <a class="results-skip-link" href="#hotel-results">Skip to hotel results</a>
+  <iframe class="shared-navbar-frame static-navbar" src="components/navbar.html" title="Site navigation" scrolling="no"></iframe>
+  <main>
+    <section class="results-hero">
+      <div class="container">
+        <p class="eyebrow">THE CALM STAY</p>
+        <h1>A stay that fits your plans.</h1>
+        <p>Thoughtful places. Clear choices. A better way to stay.</p>
+      </div>
+    </section>
+    <div class="container results-main">
+      <section class="search-shell" aria-label="Search hotels">
+        <div class="service-dock trip-dock bg-white rounded-4 shadow d-flex hotel-stay-tabs" role="group" aria-label="Stay type">
+          <label class="dock-service"><input type="radio" name="stay-type" value="hotel" checked form="hotel-search" /> Hotels</label>
+          <label class="dock-service"><input type="radio" name="stay-type" value="apartment" form="hotel-search" /> Apartments</label>
+          <label class="dock-service"><input type="radio" name="stay-type" value="resort" form="hotel-search" /> Resorts</label>
+        </div>
+        <form id="hotel-search" class="static-booking bg-white rounded-3 shadow p-3 p-lg-4 hotel-search-panel">
+          <div class="journey-grid hotel-search-grid border rounded-3 position-relative">
+            <label class="journey-cell hotel-search-cell"><span>Destination</span><input id="destination" value="Karachi" required /><small>City, area or hotel</small></label>
+            <label class="journey-cell hotel-search-cell hotel-search-date-cell"><span>Check-in</span><input id="check-in" type="date" value="2026-12-18" required /><strong class="hotel-search-date" data-date-display="check-in" aria-hidden="true"></strong><small>Arrival date</small></label>
+            <label class="journey-cell hotel-search-cell hotel-search-date-cell"><span>Check-out</span><input id="check-out" type="date" value="2026-12-20" required /><strong class="hotel-search-date" data-date-display="check-out" aria-hidden="true"></strong><small>Departure date</small></label>
+            <label class="journey-cell hotel-search-cell"><span>Rooms</span><select id="rooms"><option>1</option><option>2</option><option>3</option><option>4</option></select><small>Rooms</small></label>
+            <label class="journey-cell hotel-search-cell"><span>Guests</span><select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><small>Adults</small></label>
+            <label class="journey-cell hotel-search-cell"><span>Nationality</span><select id="nationality"><option>Pakistan</option><option>United Kingdom</option><option>United Arab Emirates</option><option>Other</option></select><small>Guest nationality</small></label>
+          </div>
+          <div class="search-form-footer"><button class="btn btn-primary rounded-pill" type="submit">SEARCH HOTELS <span aria-hidden="true">→</span></button></div>
+          <p class="form-error" id="search-error" role="alert"></p>
+        </form>
+      </section>
+      <div class="listing-heading" id="hotel-results">
+        <p class="hotel-results-status" id="results-summary" aria-live="polite"></p>
+        <button type="button" class="btn btn-outline-primary mobile-filter-trigger filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="hotel-filters"><i class="bi bi-sliders" aria-hidden="true"></i> Filters</button>
+      </div>
+      <div class="results-layout">
+        <aside class="filters-column" aria-label="Filter hotels"><div class="filter-overlay" id="filter-overlay"></div><div class="filter-panel" id="hotel-filters">
+          <div class="filter-heading"><h2><i class="bi bi-sliders" aria-hidden="true"></i> Filters</h2><button type="button" id="reset-filters">Reset all</button></div>
+          <div class="filter-group"><label for="hotel-name">Search hotel name</label><input type="search" id="hotel-name" placeholder="Search hotel..." /></div>
+          <div class="filter-group"><label for="budget">Nightly budget <small>(per night)</small></label><input id="budget" type="range" min="15000" max="80000" step="1000" value="80000" /><div class="range-labels"><span>PKR 15,000</span><span id="budget-value">PKR 80,000</span></div></div>
+          <fieldset class="filter-group"><legend>Star rating</legend><label><input type="checkbox" name="stars" value="5" /> <span class="stars">★★★★★</span> 5 star</label><label><input type="checkbox" name="stars" value="4" /> <span class="stars">★★★★</span> 4 star</label><label><input type="checkbox" name="stars" value="3" /> <span class="stars">★★★</span> 3 star</label></fieldset>
+          <fieldset class="filter-group"><legend>Popular filters</legend><label><input type="checkbox" name="amenity" value="cancellation" /> Free cancellation</label><label><input type="checkbox" name="amenity" value="breakfast" /> Breakfast included</label><label><input type="checkbox" name="amenity" value="pool" /> Pool</label></fieldset>
+          <fieldset class="filter-group"><legend>Meal plan</legend><label><input type="checkbox" name="meal" value="room" /> Room only</label><label><input type="checkbox" name="meal" value="breakfast" /> Breakfast</label></fieldset>
+          <fieldset class="filter-group"><legend>Guest rating</legend><label><input type="radio" name="rating" value="9" /> Excellent · 9.0+</label><label><input type="radio" name="rating" value="8" /> Very good · 8.0+</label><label><input type="radio" name="rating" value="7" /> Good · 7.0+</label></fieldset>
+          <a class="map-link" href="https://www.google.com/maps/search/hotels+in+Karachi" target="_blank" rel="noopener noreferrer"><i class="bi bi-map" aria-hidden="true"></i> View Karachi map ↗</a>
+          <button class="btn btn-primary mobile-filter-done filter-done" type="button" id="filter-done">View stays</button>
+        </div></aside>
+        <section class="flight-list hotel-list" aria-label="Hotel search results">
+          <fieldset class="sort-options"><legend class="visually-hidden">Sort hotels</legend><label><input type="radio" name="sort" value="recommended" checked /><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i><span><strong>Recommended</strong><small>Our top picks for you</small></span></label><label><input type="radio" name="sort" value="price" /><i class="bi bi-tag" aria-hidden="true"></i><span><strong>Lowest price</strong><small>Best value stays</small></span></label><label><input type="radio" name="sort" value="rating" /><i class="bi bi-star" aria-hidden="true"></i><span><strong>Top rated</strong><small>Highest guest ratings</small></span></label></fieldset>
+          <div class="flight-cards hotel-cards" id="hotel-cards">
+            <article class="hotel-card flight-card itinerary-one" data-name="The Harbour Grand Karachi" data-city="karachi" data-type="hotel" data-price="51179" data-rating="8.7" data-stars="5" data-amenities="cancellation pool" data-meal="room" data-rank="1">
+              <div class="card-topline"><span class="card-trip-type">Recommended</span><span>Hotel stay</span></div><div class="flight-card-main hotel-card-main"><div class="hotel-photo"><img src="images/hotel-pool.png" alt="Hotel pool and palm trees" /></div><div class="hotel-info"><h3>The Harbour Grand Karachi</h3><div class="stars" aria-label="5 stars">★★★★★</div><p class="location"><i class="bi bi-geo-alt" aria-hidden="true"></i> Club Road · Karachi <a href="https://www.google.com/maps/search/Club+Road+Karachi" target="_blank" rel="noopener noreferrer">View location ↗</a></p><p class="rating"><strong>8.7</strong> <b>Excellent</b> · 426 reviews</p><p class="amenities"><span>⌁ Wi-Fi</span><span>♒ Pool</span><span>♧ Restaurant</span></p></div><div class="flight-price hotel-price"><small>2 nights · 1 room</small><strong><small>PKR</small> 102,357</strong><span>Includes taxes &amp; fees</span><button class="btn btn-primary room-button" type="button" data-hotel="The Harbour Grand Karachi" data-room="Classic King" data-price="102,357">Explore rooms →</button></div></div><div class="flight-perks card-perks"><span>▱ Classic King · 2 adults</span><span class="positive">✓ Free cancellation</span><span>♧ Breakfast available</span></div>
+            </article>
+            <article class="hotel-card flight-card itinerary-round" data-name="The Pearl Court Karachi" data-city="karachi" data-type="hotel" data-price="48400" data-rating="8.5" data-stars="5" data-amenities="breakfast pool" data-meal="breakfast" data-rank="2">
+              <div class="card-topline"><span class="card-trip-type">Great value</span><span>Hotel stay</span></div><div class="flight-card-main hotel-card-main"><div class="hotel-photo"><img src="images/hotel-room.png" alt="A warm, contemporary hotel bedroom" /></div><div class="hotel-info"><h3>The Pearl Court Karachi</h3><div class="stars" aria-label="5 stars">★★★★★</div><p class="location"><i class="bi bi-geo-alt" aria-hidden="true"></i> Civil Lines · Karachi <a href="https://www.google.com/maps/search/Civil+Lines+Karachi" target="_blank" rel="noopener noreferrer">View location ↗</a></p><p class="rating"><strong>8.5</strong> <b>Very good</b> · 392 reviews</p><p class="amenities"><span>⌁ Wi-Fi</span><span>♒ Pool</span><span>♧ Restaurant</span></p></div><div class="flight-price hotel-price"><small>2 nights · 1 room</small><strong><small>PKR</small> 96,800</strong><span>Includes taxes &amp; fees</span><button class="btn btn-primary room-button" type="button" data-hotel="The Pearl Court Karachi" data-room="Deluxe Twin" data-price="96,800">Explore rooms →</button></div></div><div class="flight-perks card-perks"><span>▱ Deluxe Twin · 2 adults</span><span class="positive">✓ Breakfast included</span></div>
+            </article>
+            <article class="hotel-card flight-card itinerary-one" data-name="Palm View Towers" data-city="karachi" data-type="hotel" data-price="55200" data-rating="9.1" data-stars="5" data-amenities="cancellation pool" data-meal="room" data-rank="3">
+              <div class="card-topline"><span class="card-trip-type">City favourite</span><span>Hotel stay</span></div><div class="flight-card-main hotel-card-main"><div class="hotel-photo"><img src="images/hotel-exterior.png" alt="A contemporary hotel exterior with palm trees" /></div><div class="hotel-info"><h3>Palm View Towers</h3><div class="stars" aria-label="5 stars">★★★★★</div><p class="location"><i class="bi bi-geo-alt" aria-hidden="true"></i> Clifton · Karachi <a href="https://www.google.com/maps/search/Clifton+Karachi" target="_blank" rel="noopener noreferrer">View location ↗</a></p><p class="rating"><strong>9.1</strong> <b>Excellent</b> · 618 reviews</p><p class="amenities"><span>⌁ Wi-Fi</span><span>♒ Pool</span><span>♧ Restaurant</span></p></div><div class="flight-price hotel-price"><small>2 nights · 1 room</small><strong><small>PKR</small> 110,400</strong><span>Includes taxes &amp; fees</span><button class="btn btn-primary room-button" type="button" data-hotel="Palm View Towers" data-room="Standard King" data-price="110,400">Explore rooms →</button></div></div><div class="flight-perks card-perks"><span>▱ Standard King · 2 adults</span><span class="positive">✓ Free cancellation</span><span>♧ Breakfast available</span></div>
+            </article>
+            <article class="hotel-card flight-card itinerary-one" data-name="The Garden Residence" data-city="karachi" data-type="apartment" data-price="32000" data-rating="8.3" data-stars="4" data-amenities="cancellation breakfast" data-meal="breakfast" data-rank="4">
+              <div class="card-topline"><span class="card-trip-type">Comfortable stay</span><span>Hotel stay</span></div><div class="flight-card-main hotel-card-main"><div class="hotel-photo"><img src="images/hotel-room.png" alt="A comfortable guest room" /></div><div class="hotel-info"><h3>The Garden Residence</h3><div class="stars" aria-label="4 stars">★★★★</div><p class="location"><i class="bi bi-geo-alt" aria-hidden="true"></i> Clifton · Karachi <a href="https://www.google.com/maps/search/Clifton+Karachi" target="_blank" rel="noopener noreferrer">View location ↗</a></p><p class="rating"><strong>8.3</strong> <b>Very good</b> · 184 reviews</p><p class="amenities"><span>⌁ Wi-Fi</span><span>♧ Breakfast</span><span>▱ Kitchenette</span></p></div><div class="flight-price hotel-price"><small>2 nights · 1 room</small><strong><small>PKR</small> 64,000</strong><span>Includes taxes &amp; fees</span><button class="btn btn-primary room-button" type="button" data-hotel="The Garden Residence" data-room="Studio Apartment" data-price="64,000">Explore rooms →</button></div></div><div class="flight-perks card-perks"><span>▱ Studio Apartment · 2 adults</span><span class="positive">✓ Free cancellation</span><span class="positive">✓ Breakfast included</span></div>
+            </article>
+          </div>
+          <div id="empty-results" class="empty-results" hidden><h3>No stays match your search</h3><p>Try another destination or adjust your filters.</p><button type="button" class="btn btn-outline-primary" id="empty-reset">Clear filters</button></div>
+          <p class="disclaimer">Illustrative stays and prices for design preview. Rates shown are for two nights and one room.</p>
+        </section>
+      </div>
+      <section class="support-banner"><i class="bi bi-headset" aria-hidden="true"></i><div><h2>Need a hand choosing your stay?</h2><p>Our travel experts are ready to help you find the right hotel.</p></div><a class="btn btn-outline-primary" href="contact-us.html">Contact support →</a></section>
+    </div>
+  </main>
+  <iframe class="shared-footer-frame" src="components/footer.html" title="Site footer" scrolling="no"></iframe>
+  <iframe class="shared-bottom-nav-frame" src="components/mobile-navigation.html#nav-explore" title="Mobile navigation" scrolling="no"></iframe>
+  <script src="js/hotel-search-pickers.js" defer></script>
+  <script src="js/hotel-listing.js" defer></script>
+</body>
+</html>

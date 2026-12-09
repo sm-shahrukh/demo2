@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Compare hotel room options with Sparrow Flights." />
+  <link rel="icon" href="images/icon.png?v=2" />
+  <title>Choose your room | Sparrow Flights</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/search-flight.css" />
+  <link rel="stylesheet" href="css/search-hotels.css" />
+  <link rel="stylesheet" href="css/hotel-listing.css" />
+  <link rel="stylesheet" href="css/hotel-options.css" />
+</head>
+<body class="flight-results-page hotel-listing-page hotel-options-page" data-mobile-nav>
+  <input type="radio" name="service" id="service-hotels" checked hidden />
+  <a class="results-skip-link" href="#hotel-options-content">Skip to room options</a>
+  <iframe class="shared-navbar-frame static-navbar" src="components/navbar.html" title="Site navigation" scrolling="no"></iframe>
+  <main>
+    <section class="results-hero">
+      <div class="container">
+        <p class="eyebrow">THE CALM STAY</p>
+        <h1>A stay that fits your plans.</h1>
+        <p>Thoughtful places. Clear choices. A better way to stay.</p>
+      </div>
+    </section>
+    <div class="container results-main options-main" id="hotel-options-content">
+    <section class="search-shell options-search" aria-label="Search hotels">
+      <div class="service-dock trip-dock bg-white rounded-4 shadow d-flex hotel-stay-tabs" role="group" aria-label="Stay type"><label class="dock-service"><input type="radio" name="options-type" value="hotel" form="options-search-form" checked /> Hotels</label><label class="dock-service"><input type="radio" name="options-type" value="apartment" form="options-search-form" /> Apartments</label><label class="dock-service"><input type="radio" name="options-type" value="resort" form="options-search-form" /> Resorts</label></div>
+      <form class="static-booking bg-white rounded-3 shadow p-3 p-lg-4 hotel-search-panel" id="options-search-form"><div class="journey-grid hotel-search-grid border rounded-3 position-relative">
+        <label class="journey-cell hotel-search-cell"><span>Destination</span><input id="options-destination" required /><small>City, area or hotel</small></label>
+        <label class="journey-cell hotel-search-cell hotel-search-date-cell"><span>Check-in</span><input id="options-checkin" type="date" required /><strong class="hotel-search-date" data-date-display="options-checkin" aria-hidden="true"></strong><small>Arrival date</small></label>
+        <label class="journey-cell hotel-search-cell hotel-search-date-cell"><span>Check-out</span><input id="options-checkout" type="date" required /><strong class="hotel-search-date" data-date-display="options-checkout" aria-hidden="true"></strong><small>Departure date</small></label>
+        <label class="journey-cell hotel-search-cell"><span>Rooms</span><select id="options-rooms"><option>1</option><option>2</option><option>3</option><option>4</option></select><small>Rooms</small></label>
+        <label class="journey-cell hotel-search-cell"><span>Guests</span><select id="options-adults"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><small>Adults</small></label>
+        <label class="journey-cell hotel-search-cell"><span>Nationality</span><select id="options-nationality"><option>Pakistan</option><option>United Kingdom</option><option>United Arab Emirates</option><option>Other</option></select><small>Guest nationality</small></label>
+      </div><div class="search-form-footer"><button class="btn btn-primary rounded-pill" type="submit">SEARCH HOTELS <span aria-hidden="true">→</span></button></div><p class="form-error" id="options-error" role="alert"></p></form>
+    </section>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a id="breadcrumb-results" href="hotel-listing.html">Hotels</a><span>›</span><span id="breadcrumb-hotel"></span></nav>
+    <header class="hotel-detail-heading"><p class="eyebrow">THE STAY DESK</p><h2>Every detail. One comfortable stay.</h2><div class="hotel-detail-title"><div><h3 id="hotel-name"></h3><span class="stars" id="hotel-stars" aria-label="Hotel star rating"></span><p id="hotel-location"></p></div><p class="rating"><strong id="hotel-score"></strong> <b id="hotel-rating"></b> · <span id="hotel-reviews"></span> reviews</p></div></header>
+    <section class="photo-gallery" aria-label="Hotel photos"><img src="images/hotel-room.png" alt="Hotel room" /><img src="images/hotel-pool.png" alt="Hotel pool and outdoor seating" /><img src="images/hotel-exterior.png" alt="Hotel exterior" /></section>
+    <div class="options-layout"><aside class="detail-rail"><p class="detail-rail-eyebrow">YOUR STAY</p><nav class="detail-tabs" role="tablist" aria-label="Hotel sections" aria-orientation="vertical">
+      <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="false" tabindex="-1"><span class="detail-tab-number">01</span><span class="detail-tab-copy"><strong>Overview</strong><small>Hotel, location &amp; rating</small></span><i class="bi bi-building" aria-hidden="true"></i></button>
+      <button type="button" role="tab" id="tab-rooms" aria-controls="panel-rooms" aria-selected="true"><span class="detail-tab-number">02</span><span class="detail-tab-copy"><strong>Room options</strong><small>Choose your room and rate</small></span><i class="bi bi-door-open" aria-hidden="true"></i></button>
+      <button type="button" role="tab" id="tab-amenities" aria-controls="panel-amenities" aria-selected="false" tabindex="-1"><span class="detail-tab-number">03</span><span class="detail-tab-copy"><strong>Amenities</strong><small>Comforts for your stay</small></span><i class="bi bi-stars" aria-hidden="true"></i></button>
+      <button type="button" role="tab" id="tab-policies" aria-controls="panel-policies" aria-selected="false" tabindex="-1"><span class="detail-tab-number">04</span><span class="detail-tab-copy"><strong>Policies</strong><small>Important arrival details</small></span><i class="bi bi-clipboard-check" aria-hidden="true"></i></button>
+    </nav><div class="detail-rail-highlights"><strong>Hotel highlights</strong><p><i class="bi bi-wifi" aria-hidden="true"></i> Wi-Fi</p><p><i class="bi bi-cup-hot" aria-hidden="true"></i> Restaurant</p><p><i class="bi bi-heart-pulse" aria-hidden="true"></i> Fitness facilities</p><a href="#price-summary">View price summary <span aria-hidden="true">→</span></a></div></aside>
+      <div>
+        <section class="room-section" id="panel-rooms" role="tabpanel" aria-labelledby="tab-rooms" tabindex="0"><h2>Choose the room that suits your stay.</h2><p>Compare space, meals and flexibility in one clear view.</p><div class="room-options" id="room-list"></div><details class="policy"><summary>Cancellation policy</summary><p>Cancellation terms vary by room. This is an illustrative preview; no booking is created.</p></details><p class="preview-note">Illustrative room availability and rates for two nights and one room.</p></section>
+        <section class="room-section detail-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0" hidden><h2>A comfortable base for your stay.</h2><p>Discover a welcoming stay with thoughtful service, comfortable rooms and convenient access to the city.</p><div class="detail-feature-grid"><div><strong>Location</strong><p id="overview-location"></p></div><div><strong>Guest rating</strong><p id="overview-rating"></p></div><div><strong>Stay details</strong><p>Check in from 14:00 and check out by 12:00.</p></div></div></section>
+        <section class="room-section detail-panel" id="panel-amenities" role="tabpanel" aria-labelledby="tab-amenities" tabindex="0" hidden><h2>Hotel amenities</h2><p>Everything you need for a comfortable stay.</p><div class="detail-feature-grid"><div><strong>Wi-Fi</strong><p>Stay connected throughout your visit.</p></div><div><strong>Restaurant</strong><p>Enjoy convenient dining during your stay.</p></div><div><strong>Fitness facilities</strong><p>Make time for your usual routine.</p></div></div></section>
+        <section class="room-section detail-panel" id="panel-policies" role="tabpanel" aria-labelledby="tab-policies" tabindex="0" hidden><h2>Hotel policies</h2><p>Review the details before you arrive.</p><div class="detail-feature-grid"><div><strong>Check-in and check-out</strong><p>Check in from 14:00 and check out by 12:00.</p></div><div><strong>Photo ID</strong><p>A valid government-issued ID is required for all guests.</p></div><div><strong>Cancellation</strong><p>Cancellation terms vary by room. Rates are illustrative.</p></div></div></section>
+      </div>
+    </div>
+    <section class="choice-summary" id="price-summary" aria-live="polite"><div><small>Your choice</small><strong id="chosen-room"></strong><span id="chosen-dates"></span></div><div><small>Illustrative total</small><strong id="chosen-price"></strong><span>Taxes &amp; fees included</span></div><button class="primary-button" id="continue-button" type="button">Continue to guest details →</button></section>
+    <p class="preview-message" id="preview-message" role="status" hidden>This is a static preview. Guest details and bookings are not available.</p>
+    <section class="arrival-info"><h2>Before you arrive</h2><div><strong>Check-in</strong><span>From 14:00</span></div><div><strong>Check-out</strong><span>By 12:00</span></div><div><strong>Photo ID required</strong><span>A valid government-issued ID for all guests.</span></div><div><strong>Secure booking</strong><span>Your information is protected.</span></div></section>
+    </div>
+  </main>
+  <iframe class="shared-footer-frame" src="components/footer.html" title="Site footer" scrolling="no"></iframe>
+  <iframe class="shared-bottom-nav-frame" src="components/mobile-navigation.html#nav-explore" title="Mobile navigation" scrolling="no"></iframe>
+  <script src="js/hotel-search-pickers.js" defer></script>
+  <script src="js/hotel-options.js" defer></script>
+</body>
+</html>
