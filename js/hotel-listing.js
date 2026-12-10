@@ -26,7 +26,11 @@
         event.preventDefault();
         event.stopImmediatePropagation();
         if (link.dataset.service === 'hotels') return;
-        window.location.href = link.dataset.service === 'flights' ? 'search-flight.html' : 'index.html';
+        window.location.href = link.dataset.service === 'flights'
+          ? 'search-flight.html'
+          : link.dataset.service === 'insurance'
+            ? 'insurance-listing.html'
+            : 'index.html';
       }, true);
     });
     const syncHeader = () => {

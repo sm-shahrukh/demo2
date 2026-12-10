@@ -5099,3 +5099,117 @@ body:has(#service-hotels:checked) .service-dock label[for="service-hotels"] > sp
     z-index: 2;
   }
 }
+
+/* Insurance search panel */
+#service-insurance:checked ~ main .insurance-panel {
+  display: block;
+  visibility: visible;
+  pointer-events: auto;
+}
+body:has(#service-insurance:checked) label[for="service-insurance"] {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-700);
+}
+body:has(#service-insurance:checked) label[for="service-insurance"]:after {
+  background: var(--color-accent);
+}
+body:has(#service-insurance:checked)
+  .service-dock
+  label[for="service-insurance"]
+  > span:last-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--color-accent);
+}
+body:has(#service-insurance:checked)
+  .home-navbar
+  label[for="service-insurance"] {
+  color: var(--color-primary);
+}
+.insurance-form {
+  position: relative;
+}
+.insurance-modes label:has(input:checked) {
+  background: var(--color-selected-bg);
+  font-weight: var(--font-weight-700);
+}
+.insurance-modes label:has(input:checked):before {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  box-shadow: var(--shadow-4);
+}
+.insurance-fields {
+  display: grid;
+  grid-template-columns: 1.45fr 1.45fr 1.15fr 1.15fr 1.15fr;
+  min-width: 0;
+  background: var(--color-white);
+}
+.insurance-fields > .journey-cell {
+  min-width: 0;
+}
+.insurance-fields > .journey-cell strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.insurance-fields > .journey-cell[aria-expanded="true"] {
+  background: var(--color-field-hover);
+}
+.insurance-search-error {
+  margin: 10px 0 0;
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.insurance-search-error:empty {
+  display: none;
+}
+.insurance-dob-selectors {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.insurance-dob-selectors select {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-white);
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+@media (max-width: 991px) {
+  .insurance-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .insurance-fields > .journey-cell {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .insurance-fields > .journey-cell:last-of-type {
+    grid-column: span 2;
+    border-right: 0;
+    border-bottom: 0;
+  }
+}
+@media (max-width: 767px) {
+  body:has(#service-insurance:checked) .insurance-fields {
+    grid-template-columns: 1fr;
+  }
+  body:has(#service-insurance:checked) .insurance-fields > .journey-cell {
+    grid-column: span 1;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  body:has(#service-insurance:checked)
+    .insurance-fields
+    > .journey-cell:last-of-type {
+    border-bottom: 0;
+  }
+}

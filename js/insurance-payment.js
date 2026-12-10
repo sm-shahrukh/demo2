@@ -1,0 +1,138 @@
+(() => {
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+  // Bind shared navbar iframe for active state and mobile drawer expansion.
+  const navbar = document.querySelector('.shared-navbar-frame');
+  const bindNavbar = () => {
+    const doc = navbar?.contentDocument;
+    const header = doc?.querySelector('.travel-header');
+    const drawer = doc?.getElementById('mobile-auth-drawer');
+    if (!doc || !header || header.dataset.insurancePaymentBound) return;
+    header.dataset.insurancePaymentBound = 'true';
+
+    doc.querySelectorAll('.travel-nav .nav-service').forEach((link) => {
+      const isInsurance = link.dataset.service === 'insurance';
+      link.classList.toggle('is-current', isInsurance);
+      if (isInsurance) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (isInsurance) {
+          window.location.href = 'insurance-listing.html';
+          return;
+        }
+        window.location.href =
+          link.dataset.service === 'flights'
+            ? 'search-flight.html'
+            : link.dataset.service === 'hotels'
+              ? 'hotel-listing.html'
+              : 'index.html';
+      }, true);
+    });
+
+    const syncHeader = () => {
+      const open = drawer && matchMedia('(max-width: 767px)').matches && drawer.matches(':popover-open');
+      navbar.style.position = open ? 'fixed' : '';
+      navbar.style.inset = open ? '0' : '';
+      navbar.style.height = open ? '100dvh' : `${Math.ceil(header.getBoundingClientRect().bottom)}px`;
+      navbar.style.zIndex = open ? '10000' : '';
+      document.body.classList.toggle('site-menu-open', Boolean(open));
+      doc.querySelector('.mobile-auth-menu-trigger')?.setAttribute('aria-expanded', String(Boolean(open)));
+    };
+    drawer?.addEventListener('toggle', syncHeader);
+    window.addEventListener('resize', syncHeader);
+    if ('ResizeObserver' in window) new ResizeObserver(syncHeader).observe(header);
+    syncHeader();
+  };
+  navbar?.addEventListener('load', bindNavbar);
+  if (navbar?.contentDocument?.readyState === 'complete') bindNavbar();
+
+  const formatNumber = (num) => new Intl.NumberFormat('en-PK').format(num);
+  const formatDate = (iso) => {
+    const d = new Date(`${iso}T12:00:00`);
+    if (Number.isNaN(d.getTime())) return iso;
+    return new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).format(d);
+  };
+
+  const REGION_LABELS = {
+    worldwide: 'Worldwide',
+    'worldwide-excl-usa': 'Worldwide (Excl. USA & Canada)',
+    schengen: 'Schengen Area',
+    'asia-middle-east': 'Asia & Middle East',
+    domestic: 'Domestic (Pakistan)',
+  };
+
+  const params = new URLSearchParams(location.search);
+  const planName = params.get('planName') || 'Sparrow Care Comprehensive';
+  const provider = params.get('provider') || 'EFU Allianz';
+  const planCode = params.get('planId') || 'SP-CARE-100';
+  const badge = params.get('badge') || 'Recommended';
+  const rating = params.get('rating') || '8.9';
+  const medical = Number(params.get('medical')) || 30000000;
+  const totalBase = Number(params.get('price')) || 18450;
+  const travelType = params.get('travelType') || 'schengen';
+  const regionLabel = REGION_LABELS[travelType] || 'Schengen Area';
+  const startDate = params.get('startDate') || '2026-11-24';
+  const endDate = params.get('endDate') || '2026-12-01';
+  const dob = params.get('dob') || '1995-08-14';
+  const coverage = params.get('coverage') || 'Individual';
+
+  $$('[data-plan-title]').forEach((el) => { el.textContent = planName; });
+  $$('[data-plan-provider]').forEach((el) => { el.textContent = provider; });
+  $$('[data-plan-code]').forEach((el) => { el.textContent = planCode; });
+  $$('[data-plan-badge]').forEach((el) => { el.textContent = badge; });
+  $$('[data-plan-rating]').forEach((el) => { el.textContent = rating; });
+  $$('[data-summary-region]').forEach((el) => { el.textContent = regionLabel; });
+  $$('[data-summary-coverage]').forEach((el) => { el.textContent = coverage; });
+  $$('[data-summary-medical]').forEach((el) => { el.textContent = `PKR ${formatNumber(medical)}`; });
+
+  const dateRangeText = `${formatDate(startDate)} – ${formatDate(endDate)}`;
+  $$('[data-summary-dates]').forEach((el) => { el.textContent = dateRangeText; });
+  $$('[data-summary-bar-meta]').forEach((el) => {
+    el.textContent = `${dateRangeText} · ${coverage} · ${regionLabel}`;
+  });
+
+  const dobInput = $('#checkout-dob');
+  if (dobInput) dobInput.value = formatDate(dob);
+
+  const taxes = Math.round((totalBase * 0.105) / 50) * 50;
+  const basePremium = Math.max(0, totalBase - taxes);
+  $('#summary-base').textContent = `PKR ${formatNumber(basePremium)}`;
+  $('#summary-taxes').textContent = `PKR ${formatNumber(taxes)}`;
+
+  const addonCheckboxes = $$('.addon-checkbox');
+  const updateTotals = () => {
+    const addonsTotal = addonCheckboxes.reduce(
+      (sum, box) => sum + (box.checked ? Number(box.dataset.addonPrice) || 0 : 0),
+      0,
+    );
+    const grandTotal = totalBase + addonsTotal;
+    $('#summary-addons').textContent = `PKR ${formatNumber(addonsTotal)}`;
+    $('#summary-total').textContent = `PKR ${formatNumber(grandTotal)}`;
+    $('#bottom-total').textContent = `PKR ${formatNumber(grandTotal)}`;
+    $('#pay-cta-label').textContent = `Pay PKR ${formatNumber(grandTotal)} & Issue Policy →`;
+  };
+  addonCheckboxes.forEach((box) => box.addEventListener('change', updateTotals));
+  updateTotals();
+
+  // Payment method tabs
+  const payTabs = $$('[data-pay-tab]');
+  payTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      payTabs.forEach((btn) => btn.classList.toggle('is-active', btn === tab));
+    });
+  });
+
+  // Checkout submit
+  const checkoutForm = $('#policy-checkout-form');
+  const handleCheckout = (event) => {
+    if (event) event.preventDefault();
+    if (checkoutForm && !checkoutForm.reportValidity()) return;
+    window.location.href = 'booking-confirmation.html';
+  };
+  checkoutForm?.addEventListener('submit', handleCheckout);
+  $('#bottom-pay-cta')?.addEventListener('click', () => checkoutForm?.requestSubmit());
+})();

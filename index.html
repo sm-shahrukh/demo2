@@ -50,6 +50,12 @@
       name="service"
       id="service-visa"
     />
+    <input
+      class="visually-hidden service-choice"
+      type="radio"
+      name="service"
+      id="service-insurance"
+    />
     <iframe
       class="shared-navbar-frame home-navbar"
       src="components/navbar.html#guest-header"
@@ -77,6 +83,9 @@
             >
             <label for="service-visa" class="dock-service"
               ><i class="bi bi-passport"></i><span>Visa</span></label
+            >
+            <label for="service-insurance" class="dock-service"
+              ><i class="bi bi-shield-check"></i><span>Insurance</span></label
             >
           </nav>
           <div
@@ -1258,6 +1267,226 @@
                   EXPLORE VISAS
                 </button>
               </div>
+            </section>
+            <section
+              class="static-panel insurance-panel"
+              aria-label="Travel insurance search"
+            >
+              <form class="insurance-form" id="insurance-search-form" novalidate>
+                <div
+                  class="trip-options d-flex align-items-center flex-wrap gap-3 mb-3 insurance-modes"
+                  role="radiogroup"
+                  aria-label="Coverage for"
+                >
+                  <label>
+                    <input
+                      class="visually-hidden"
+                      type="radio"
+                      name="insuranceCoverage"
+                      value="Individual"
+                      checked
+                    />
+                    <span>Individual</span>
+                  </label>
+                  <label>
+                    <input
+                      class="visually-hidden"
+                      type="radio"
+                      name="insuranceCoverage"
+                      value="Family"
+                    />
+                    <span>Family</span>
+                  </label>
+                  <label>
+                    <input
+                      class="visually-hidden"
+                      type="radio"
+                      name="insuranceCoverage"
+                      value="Student"
+                    />
+                    <span>Student</span>
+                  </label>
+                  <span class="ms-lg-auto text-secondary"
+                    >Instant travel protection &amp; e-policy</span
+                  >
+                </div>
+
+                <div class="journey-grid insurance-fields border rounded-3 position-relative" data-insurance-search>
+                  <input type="hidden" id="ins-package" name="package" value="" />
+                  <button
+                    type="button"
+                    id="ins-package-trigger"
+                    class="journey-cell text-start"
+                    data-ins-picker="package"
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                  >
+                    <small
+                      >Package
+                      <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i
+                    ></small>
+                    <strong data-ins-display="package">Select</strong>
+                    <span class="text-secondary" data-ins-caption="package">Choose coverage plan</span>
+                  </button>
+
+                  <input type="hidden" id="ins-travel-type" name="travelType" value="" />
+                  <button
+                    type="button"
+                    id="ins-travel-type-trigger"
+                    class="journey-cell text-start"
+                    data-ins-picker="travelType"
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                  >
+                    <small
+                      >Travel Type
+                      <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i
+                    ></small>
+                    <strong data-ins-display="travelType">Select</strong>
+                    <span class="text-secondary" data-ins-caption="travelType">Choose destination region</span>
+                  </button>
+
+                  <input type="hidden" id="ins-dob" name="dob" value="2008-12-10" />
+                  <button
+                    type="button"
+                    id="ins-dob-trigger"
+                    class="journey-cell text-start"
+                    data-ins-date="dob"
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                  >
+                    <small
+                      >Date of Birth
+                      <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i
+                    ></small>
+                    <strong data-ins-display="dob">10 <span>Dec ’08</span></strong>
+                    <span class="text-secondary" data-ins-caption="dob">Wednesday</span>
+                  </button>
+
+                  <input type="hidden" id="ins-start" name="startDate" value="2026-12-10" />
+                  <button
+                    type="button"
+                    id="ins-start-trigger"
+                    class="journey-cell text-start"
+                    data-ins-date="start"
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                  >
+                    <small
+                      >Start Date
+                      <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i
+                    ></small>
+                    <strong data-ins-display="start">10 <span>Dec ’26</span></strong>
+                    <span class="text-secondary" data-ins-caption="start">Thursday</span>
+                  </button>
+
+                  <input type="hidden" id="ins-end" name="endDate" value="2026-12-11" />
+                  <button
+                    type="button"
+                    id="ins-end-trigger"
+                    class="journey-cell text-start"
+                    data-ins-date="end"
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                  >
+                    <small
+                      >End Date
+                      <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i
+                    ></small>
+                    <strong data-ins-display="end">11 <span>Dec ’26</span></strong>
+                    <span class="text-secondary" data-ins-caption="end">Friday</span>
+                  </button>
+                </div>
+
+                <p
+                  class="insurance-search-error"
+                  id="insurance-search-error"
+                  role="alert"
+                ></p>
+
+                <div
+                  class="static-fares d-flex align-items-stretch gap-2 flex-wrap mt-4"
+                >
+                  <strong class="align-self-center me-3"
+                    >Select a<br />special cover</strong
+                  >
+                  <label class="border rounded-3 p-3"
+                    ><input
+                      class="visually-hidden"
+                      type="radio"
+                      name="insuranceSpecialCover"
+                      value="Regular"
+                      checked
+                    /><span>Regular</span><small>Standard cover</small></label
+                  >
+                  <label class="border rounded-3 p-3"
+                    ><input
+                      class="visually-hidden"
+                      type="radio"
+                      name="insuranceSpecialCover"
+                      value="Student"
+                    /><span>Student</span><small>Student travel cover</small></label
+                  >
+                  <label class="border rounded-3 p-3"
+                    ><input
+                      class="visually-hidden"
+                      type="radio"
+                      name="insuranceSpecialCover"
+                      value="Armed forces"
+                    /><span>Armed forces</span
+                    ><small>Service personnel cover</small></label
+                  >
+                  <label class="border rounded-3 p-3"
+                    ><input
+                      class="visually-hidden"
+                      type="radio"
+                      name="insuranceSpecialCover"
+                      value="Senior citizen"
+                    /><span>Senior citizen</span
+                    ><small>Senior medical cover</small></label
+                  >
+                  <label class="border rounded-3 p-3"
+                    ><input
+                      class="visually-hidden"
+                      type="radio"
+                      name="insuranceSpecialCover"
+                      value="Doctors & nurses"
+                    /><span>Doctors &amp; nurses</span
+                    ><small>Healthcare cover</small></label
+                  >
+                </div>
+
+                <div class="hotel-options insurance-options mt-3">
+                  <div
+                    class="travel-assurance border rounded-3 p-3 flex-grow-1 d-flex align-items-center gap-2"
+                  >
+                    <i
+                      class="bi bi-patch-check-fill text-primary fs-4"
+                      aria-hidden="true"
+                    ></i>
+                    <strong>Schengen &amp; Worldwide Approved</strong>
+                    <span class="text-secondary d-none d-md-inline"
+                      >24/7 emergency medical, baggage &amp; trip protection.</span
+                    >
+                  </div>
+                  <button
+                    class="btn btn-outline-secondary p-3 hotel-support-trigger"
+                    type="button"
+                    popovertarget="support"
+                  >
+                    <i class="bi bi-headset text-primary me-2"></i>Insurance support
+                  </button>
+                </div>
+
+                <div class="static-search-action text-center">
+                  <button
+                    class="btn btn-primary rounded-pill px-5 py-3 fw-bold"
+                    type="submit"
+                  >
+                    SEARCH INSURANCE
+                  </button>
+                </div>
+              </form>
             </section>
           </div>
           <div class="hero-explore text-center text-white">
@@ -4125,5 +4354,6 @@
         window.addEventListener("resize", fitMobileFooter);
       })();
     </script>
+    <script src="js/insurance-search.js" defer></script>
   </body>
 </html>
