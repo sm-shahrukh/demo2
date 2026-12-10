@@ -1,0 +1,523 @@
+/* Shared styles for the Hotel Booking Flow synchronized with Sparrow Flights theme.css */
+
+.hotel-flow-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+.hotel-flow-page .container {
+  width: 100%;
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding-inline: 12px;
+}
+
+@media (min-width: 576px) {
+  .hotel-flow-page .container {
+    max-width: 540px;
+  }
+}
+@media (min-width: 768px) {
+  .hotel-flow-page .container {
+    max-width: 720px;
+  }
+}
+@media (min-width: 992px) {
+  .hotel-flow-page .container {
+    max-width: 960px;
+  }
+}
+@media (min-width: 1200px) {
+  .hotel-flow-page .container {
+    max-width: 1140px;
+  }
+}
+@media (min-width: 1400px) {
+  .hotel-flow-page .container {
+    max-width: 1320px;
+  }
+}
+
+.hotel-flow-page .results-main {
+  flex: 1 0 auto;
+  padding-bottom: 44px;
+}
+
+.hotel-flow-main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hf-font-display {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hf-font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hf-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.hf-text-primary {
+  color: var(--color-primary) !important;
+}
+
+.hf-text-secondary {
+  color: var(--color-accent) !important;
+}
+
+.hf-text-muted {
+  color: var(--color-muted) !important;
+}
+
+.hf-text-success {
+  color: #15803d !important;
+}
+
+.hf-text-on-success {
+  color: #14532d !important;
+}
+
+.hf-stars {
+  color: var(--color-warning);
+  font-size: var(--font-size-flight-small);
+  letter-spacing: 0.04em;
+}
+
+/* Desk / Section Headings matching insurance-payment & hotel-listing */
+.hf-eyebrow {
+  margin: 0 0 4px;
+  color: var(--color-accent);
+  font-size: var(--font-size-flight-micro);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hf-page-title {
+  margin: 0 0 6px;
+  color: var(--color-primary);
+  font-size: var(--font-size-flight-hero);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.hf-section-title {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: var(--font-size-flight-subtitle);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+@media (max-width: 767px) {
+  .hf-page-title {
+    font-size: var(--font-size-flight-hero-mobile);
+  }
+  .hf-section-title {
+    font-size: 19px;
+  }
+}
+
+/* Breadcrumbs & Back Links */
+.hf-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 6px;
+  font-size: var(--font-size-flight-caption);
+  color: var(--color-muted);
+}
+
+.hf-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hf-breadcrumb a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.hf-breadcrumb .is-current {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.hf-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-flight-caption);
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.hf-back-link:hover {
+  text-decoration: underline;
+  color: var(--color-primary-hover);
+}
+
+/* Horizontal Progress Strip (matching policy-steps-strip in insurance-payment.css) */
+.hf-steps-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.hf-step-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.hf-step-item:hover {
+  background: var(--color-field-hover);
+  color: var(--color-primary);
+}
+
+.hf-step-item.is-active {
+  border-color: var(--color-primary);
+  background: var(--color-field-hover);
+}
+
+.hf-step-num {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #eaf0fb;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.hf-step-item.is-done .hf-step-num {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.hf-step-item.is-active .hf-step-num {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.hf-step-item strong {
+  display: block;
+  font-size: var(--font-size-flight-caption);
+  font-weight: 700;
+}
+
+.hf-step-item small {
+  display: block;
+  font-size: var(--font-size-flight-micro);
+  color: var(--color-muted);
+}
+
+@media (max-width: 991px) {
+  .hf-steps-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .hf-steps-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Blue & Red Card-View Surfaces matching .policy-card & .flight-card */
+.hf-card-view {
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.hf-card-view--blue,
+.hf-card-view--blue-vertical {
+  background: linear-gradient(135deg, #ffffff 0%, #f7f9fe 100%);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+}
+
+.hf-card-view--red {
+  background: linear-gradient(135deg, #ffffff 0%, #fff7f9 100%);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
+}
+
+.hf-card-top-strip {
+  padding: 0 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hf-ribbon-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  font-size: var(--font-size-flight-micro);
+  font-weight: 700;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.hf-ribbon-badge--primary {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.hf-ribbon-badge--secondary {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.hf-card-footer-strip {
+  background: var(--color-feature-bg);
+  border-top: 1px solid var(--color-border);
+  padding: 10px 22px;
+  font-size: var(--font-size-flight-caption);
+}
+
+/* Bold Dates Timeline */
+.hf-dates-timeline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--color-feature-border);
+  padding-top: 16px;
+}
+
+.hf-dates-timeline.is-bordered-both {
+  border-bottom: 1px solid var(--color-feature-border);
+  padding-bottom: 16px;
+}
+
+.hf-timeline-date {
+  font-size: var(--font-size-flight-time);
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.hf-timeline-connector {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 90px;
+}
+
+.hf-timeline-line-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hf-timeline-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-border-focus);
+  flex-shrink: 0;
+}
+
+.hf-timeline-dash {
+  flex: 1;
+  border-top: 1px dashed var(--color-border);
+}
+
+.hf-dashed-price-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+@media (min-width: 768px) {
+  .hf-dashed-price-col {
+    border-left: 1px dashed var(--color-border);
+    padding-left: 24px;
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+/* Primary & Secondary Buttons matching .btn-primary & .btn-outline-primary */
+.hotel-flow-page .hf-btn-primary {
+  background: var(--gradient-3);
+  border: 1px solid var(--color-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: var(--font-size-button-desktop);
+  border-radius: var(--radius-control);
+  padding: 9px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  box-shadow: var(--shadow-5);
+  transition: transform 0.15s ease, filter 0.15s ease;
+  cursor: pointer;
+}
+
+.hotel-flow-page .hf-btn-primary:hover,
+.hotel-flow-page .hf-btn-primary:focus-visible {
+  background: var(--gradient-3);
+  filter: brightness(1.06);
+  color: #ffffff;
+}
+
+.hotel-flow-page .hf-btn-primary.is-lg {
+  padding: 11px 28px;
+}
+
+.hotel-flow-page .hf-btn-primary.is-pill {
+  border-radius: 9999px;
+  padding: 9px 22px;
+}
+
+.hotel-flow-page .hf-btn-secondary-outline {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-accent);
+  font-weight: 700;
+  font-size: var(--font-size-flight-caption);
+  border-radius: 9999px;
+  padding: 9px 22px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+}
+
+.hotel-flow-page .hf-btn-secondary-outline:hover {
+  background-color: #fff0f1;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.hf-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #dcfce7;
+  color: #14532d;
+  font-size: var(--font-size-flight-micro);
+  font-weight: 700;
+}
+
+.hf-status-badge.is-pill {
+  border-radius: 9999px;
+  padding: 5px 12px;
+}
+
+.hf-rating-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-fare-selected);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  font-weight: 800;
+  border-radius: var(--radius-control);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Form Controls matching .policy-field */
+.hf-input,
+.hf-select {
+  width: 100%;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  padding: 10px 12px;
+  font-size: var(--font-size-flight-small);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+}
+
+.hf-input:focus,
+.hf-select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(29, 58, 120, 0.14);
+}
+
+.hf-input.is-invalid {
+  border-color: var(--color-accent);
+}
+
+.hf-surface-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.hf-sticky-sidebar {
+  position: sticky;
+  top: 24px;
+}
+
+/* Compatibility tokens for hotel-options.css */
+.hotel-flow-page {
+  --hf-primary: var(--color-primary);
+  --hf-primary-dark: var(--color-primary-hover);
+  --hf-secondary: var(--color-accent);
+  --hf-surface-lowest: var(--color-surface);
+  --hf-surface-low: var(--color-field-hover);
+  --hf-surface-container: var(--color-feature-border);
+  --hf-on-surface: var(--color-text);
+  --hf-on-surface-variant: var(--color-muted);
+  --hf-outline-variant: var(--color-border);
+}
+
+@media print {
+  .shared-navbar-frame,
+  .shared-footer-frame,
+  .shared-bottom-nav-frame,
+  .results-hero,
+  .no-print {
+    display: none !important;
+  }
+  .hotel-flow-page {
+    background: #ffffff !important;
+  }
+}

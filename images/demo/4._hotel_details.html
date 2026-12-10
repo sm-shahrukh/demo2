@@ -1,0 +1,677 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Details — Sparrow Flights</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1A366B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#102E63',
+        'primary-dark': '#0F295C',
+        'on-primary-dark': '#FFFFFF',
+        'secondary': '#C81E2B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDEB',
+        'on-secondary-container': '#68000C',
+        'surface': '#F4F6FA',
+        'on-surface': '#191C1F',
+        'on-surface-variant': '#44464F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF1F5',
+        'surface-container': '#E0E3E6',
+        'surface-container-high': '#D9E2FF',
+        'outline': '#747780',
+        'outline-variant': '#E0E3E6',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'star': '#B45309',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-gradient-to-b from-surface via-primary-container/25 to-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-primary-dark text-on-primary-dark py-gutter-xs px-gutter-lg text-center">
+    <p class="font-body text-body-sm">
+      Your journey begins with Sparrow Flights.
+      <a href="#flights" class="underline font-label ml-gutter-xs hover:opacity-90">Find your next flight</a>
+    </p>
+  </div>
+
+  <!-- Logged-in Navigation Header -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-xl">
+        <a href="#home" class="flex items-center gap-gutter-sm shrink-0">
+          <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M4 22L18 8L32 14L20 18L14 28L4 22Z" fill="#1A366B"></path>
+            <path d="M12 16L28 8L20 18L12 16Z" fill="#C81E2B"></path>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-label text-label-sm tracking-wider text-on-surface-variant uppercase">Flights</span>
+            <span class="font-headline text-title-lg text-primary">Sparrow</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Primary services">
+          <a href="#flights" class="flex items-center gap-gutter-xs py-gutter-md font-label text-label-lg text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">flight</span>
+            <span>Flights</span>
+          </a>
+          <a href="#hotels" aria-current="page" class="flex items-center gap-gutter-xs py-gutter-md font-label text-label-lg text-primary border-b-2 border-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+            <span>Hotels</span>
+          </a>
+          <a href="#umrah" class="flex items-center gap-gutter-xs py-gutter-md font-label text-label-lg text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mosque</span>
+            <span>Umrah</span>
+          </a>
+          <a href="#visa" class="flex items-center gap-gutter-xs py-gutter-md font-label text-label-lg text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+            <span>Visa</span>
+          </a>
+          <a href="#insurance" class="flex items-center gap-gutter-xs py-gutter-md font-label text-label-lg text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span>Insurance</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-lg shrink-0">
+        <a href="#trips" class="hidden sm:flex items-center gap-gutter-xs text-on-surface hover:text-primary">
+          <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">luggage</span>
+          <div class="flex flex-col leading-tight">
+            <span class="font-label text-label-md">My trips</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Manage your bookings</span>
+          </div>
+        </a>
+        <a href="#wishlist" class="hidden md:flex items-center gap-gutter-xs text-on-surface hover:text-primary">
+          <span class="material-symbols-outlined text-title-lg text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          <div class="flex flex-col leading-tight">
+            <span class="font-label text-label-md">Wishlist</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Save your favourites</span>
+          </div>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRjQjjM2BSn6oexMmatjq5WjooRhnrxCjmAYRdoQj_sLcLhW4cbXZPrLSAHpe5xBxv4ApphzjcrzV5IRF5HdLxKyVNCKzHWizh_MiUOIxcIBpO2KiNIJ5267FjfhRPSKxJYyJ0SWU34pSX4XZP6nugudPxUksqhC7ktfDFmF6dC-7EkFwaxe8daoUpnInORrZzKWfqlUY0j0ZNx_-E5NPAgib7dpgW7lNgOSMV8EobG9Ly" alt="Ali Ahmed" class="w-9 h-9 rounded-full object-cover border border-outline-variant">
+          <div class="hidden sm:flex flex-col leading-tight">
+            <span class="font-label text-label-md text-on-surface">My account</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Ali Ahmed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Soft Light-Gradient Editorial Banner -->
+  <section class="bg-gradient-to-r from-surface-container-lowest via-primary-container/60 to-secondary-container/30 border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+      <div>
+        <p class="font-label text-label-sm uppercase tracking-widest text-secondary mb-gutter-xs">THE CALM STAY</p>
+        <h2 class="font-display text-display-lg-mobile md:text-display-lg text-primary">A stay that fits your plans.</h2>
+        <p class="font-body text-body-lg text-on-surface-variant mt-gutter-xs">Thoughtful places. Clear choices. A better way to stay.</p>
+      </div>
+      <div class="inline-flex items-center gap-gutter-sm bg-surface-container-lowest border border-outline-variant rounded-full px-gutter-md py-gutter-xs shadow-sm">
+        <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">verified</span>
+        <span class="font-label text-label-md text-primary">Verified TGS Live Rates</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compact Search Summary Bar overlapping Light Hero -->
+  <div class="max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-lg -mt-6 relative z-10">
+    <div class="bg-gradient-to-r from-surface-container-lowest via-primary-container/30 to-surface-container-lowest border border-outline-variant rounded-xl p-gutter-md shadow-md grid grid-cols-2 md:grid-cols-6 gap-gutter-md items-center">
+      <div>
+        <span class="font-body text-body-sm text-on-surface-variant block">Destination</span>
+        <span class="font-title text-title-md text-primary">Karachi</span>
+      </div>
+      <div>
+        <span class="font-body text-body-sm text-on-surface-variant block">Check-in</span>
+        <span class="font-headline text-title-md text-primary tabular-nums">10 Dec ‘26</span>
+      </div>
+      <div>
+        <span class="font-body text-body-sm text-on-surface-variant block">Check-out</span>
+        <span class="font-headline text-title-md text-primary tabular-nums">11 Dec ‘26</span>
+      </div>
+      <div>
+        <span class="font-body text-body-sm text-on-surface-variant block">Rooms &amp; Guests</span>
+        <span class="font-title text-title-md text-primary">1 room · 1 adult</span>
+      </div>
+      <div>
+        <span class="font-body text-body-sm text-on-surface-variant block">Nationality</span>
+        <span class="font-title text-title-md text-primary">Pakistan</span>
+      </div>
+      <div class="text-right">
+        <a href="#listing" class="inline-flex items-center justify-center rounded-full bg-primary hover:bg-primary-dark text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change">
+          Modify search →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+      <a href="#home" class="hover:text-primary">Home</a>
+      <span>›</span>
+      <a href="#hotels" class="hover:text-primary">Hotels</a>
+      <span>›</span>
+      <span class="text-primary font-label">Mövenpick Hotel Karachi</span>
+    </nav>
+
+    <!-- Editorial Hotel Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+      <div>
+        <p class="font-label text-label-sm uppercase tracking-widest text-secondary mb-gutter-xs">THE STAY DESK</p>
+        <h1 class="font-headline text-headline-lg text-primary">Every detail. One comfortable stay.</h1>
+        <div class="flex flex-wrap items-center gap-gutter-sm mt-gutter-xs">
+          <span class="font-title text-title-lg text-primary">Mövenpick Hotel Karachi</span>
+          <span class="text-star text-body-md" aria-label="5 stars">★★★★★</span>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Box 3918 Club Road 0 Karachi, Pakistan</p>
+      </div>
+      <div class="flex items-center gap-gutter-sm bg-surface-container-lowest border border-outline-variant rounded-xl px-gutter-md py-gutter-sm shadow-sm">
+        <span class="bg-primary/10 text-primary border border-primary/20 font-label text-label-md px-gutter-sm py-gutter-xs rounded tabular-nums">9.1</span>
+        <div>
+          <span class="font-label text-label-md text-primary block">Excellent</span>
+          <span class="font-body text-body-sm text-on-surface-variant">426 verified reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Asymmetric 5-Photo Gallery -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm rounded-xl overflow-hidden shadow-sm">
+      <div class="md:col-span-6">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDeLFNSub-0rfsdvcE_HTnQBbn3s_gZzj0lHystlntFgXx52uxqRfEThJ46BuO8j33REwTpWJCSH5DWa4dhZzV30l7A16hkRCqCztJFRleZ2ZZQtqiJzO2cGItumVQibVOpxVj8fNrXmroRBb2T8jAvjPG37fsHIK8BoCP3eKovLKJyjAfaGTmqjehUh2whqQxbfAz6187FrDkDo0SvOxmeSnT3ylSTPCXmk4CXQiIRjVgI-6VrzIno" alt="Mövenpick Hotel Karachi Exterior" class="w-full h-72 md:h-96 object-cover">
+      </div>
+      <div class="md:col-span-6 grid grid-cols-2 grid-rows-2 gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2lwUUAI20u_pA5luTNBtZl9BklmVDO9wy8PBXd-kMxDzGObPqXJk2Geh9-DvXjjAzXfWtkc_lF9O8qpEoNyhS322ZpN6OONBTP-VEJXZp8v7wLlSGAaMdq570S7je5Ec4PZyYRkBkebR0XVWIszTxOnxVFU0x-pYcYGTYd-hRUc0UhLxUNyfYv23my3AZcCZQF0iGmfbo51m1d-6HiNSnffpOe7DevZmQ2QZv9BwpNPVcXRjuSmtkSg" alt="Mövenpick King Suite" class="w-full h-36 md:h-44 object-cover">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2wfMj0wkzVXsYA3vPv-93ULzcyunVbs-mEgb5qYQUNdTb3kfv9de_79qC2oeuDRwDdfbujJsaf8WpThc1dEfwYqInqTePoHON8Dmm-0LBgP8hHw-JHcdyosq-y69mOGzRRfdoO94UYkm9b7J9ZU_BvduXfsdvmmLPy3VMpq5kvHnE84rlBNbbZyd_SxU0HAptAPidc9W7wanJ804EEhL2ehNBF7aqswJ6SXWU17djdpeTVu42IGQtcCjzUA" alt="Outdoor Swimming Pool" class="w-full h-36 md:h-44 object-cover">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAEf7rtXUp4fRqz3SoTD7Gz_-0pypyaeGVZV3Cu8HN-JIhAAugSUBjVpmUblk2jaIbmaCK-qB8Zhh6NtkXIb6zFBD0R7PRcAyht3OE4BAkwRrT7C5-WEhIcmDgcOhhJlOyc62O-BhvgyD7jmbKSm2uccAWMkYI1t9N75xIBsfwiOLBluSdxaS3Cm7EzdymCv1BV1IH1XJaYEtQW1NTqKFv_V4hCc2pan37fhaPvjZVCbx_sQPe1NMDX3Q" alt="Hotel Entrance &amp; Lobby" class="w-full h-36 md:h-44 object-cover">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7OIk1fdfx2mSb_WZqVswHOI668rdhkzyT8x_3kULwHCbpVGt2GGLBl-bawTbN_FXk4a80iXe3u2n74DgQVfL76evbfpp6HO1LCZdYUu5Q9DEMRnnibVp6-oDrnxRtcpNnIwN5ckokQFa1yoLw-I3v0GZ0T_tflECMQcjZmd8_VDHyTrBXe_o0vxbFIg4fOGt9bqj5CWL8rilkXNxD9HNSVdSOjxWpeg-KCwh_aMU79XgtIvE8F_sck1Y" alt="Deluxe Twin Bedroom" class="w-full h-36 md:h-44 object-cover">
+      </div>
+    </section>
+
+    <!-- Sparrow 2-Column Layout: YOUR STAY Left Rail + Main Content -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left Rail (YOUR STAY) -->
+      <aside class="lg:col-span-3 bg-gradient-to-b from-surface-container-lowest to-primary-container/25 border border-outline-variant rounded-xl p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <p class="font-label text-label-sm uppercase tracking-widest text-secondary px-gutter-sm">YOUR STAY</p>
+
+        <nav aria-label="Hotel sections" class="flex flex-col gap-gutter-xs">
+          <a href="#overview" class="flex items-center justify-between gap-gutter-sm rounded-md px-gutter-sm py-gutter-sm hover:bg-surface-container-low">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-label-md text-on-surface-variant">01</span>
+              <div>
+                <span class="font-label text-label-md text-primary block">Overview</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Hotel, location &amp; rating</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">apartment</span>
+          </a>
+
+          <a href="#rooms" class="flex items-center justify-between gap-gutter-sm rounded-md border-2 border-primary bg-surface-container-lowest shadow-sm px-gutter-sm py-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-label-md text-secondary">02</span>
+              <div>
+                <span class="font-label text-label-md text-primary block">Room options</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Compare rooms &amp; rates</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">bed</span>
+          </a>
+
+          <a href="#amenities" class="flex items-center justify-between gap-gutter-sm rounded-md px-gutter-sm py-gutter-sm hover:bg-surface-container-low">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-label-md text-on-surface-variant">03</span>
+              <div>
+                <span class="font-label text-label-md text-primary block">Amenities</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Comforts for your stay</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">auto_awesome</span>
+          </a>
+
+          <a href="#location" class="flex items-center justify-between gap-gutter-sm rounded-md px-gutter-sm py-gutter-sm hover:bg-surface-container-low">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-label-md text-on-surface-variant">04</span>
+              <div>
+                <span class="font-label text-label-md text-primary block">Location &amp; map</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Club Road, Karachi</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">location_on</span>
+          </a>
+        </nav>
+
+        <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-xs px-gutter-sm">
+          <h3 class="font-label text-label-md text-primary mb-gutter-xs">Hotel highlights</h3>
+          <span class="font-body text-body-sm text-on-surface-variant flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">wifi</span>Free Wi-Fi</span>
+          <span class="font-body text-body-sm text-on-surface-variant flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">support_agent</span>24-hour front desk</span>
+          <span class="font-body text-body-sm text-on-surface-variant flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">family_restroom</span>Family rooms</span>
+          <span class="font-body text-body-sm text-on-surface-variant flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">airport_shuttle</span>Airport shuttle</span>
+          <span class="font-body text-body-sm text-on-surface-variant flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">pool</span>Outdoor swimming pool</span>
+        </div>
+      </aside>
+
+      <!-- Right Main Content -->
+      <div class="lg:col-span-9 flex flex-col gap-gutter-lg">
+
+        <!-- About This Hotel -->
+        <section id="overview" class="bg-gradient-to-br from-surface-container-lowest to-primary-container/25 border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-primary">About this hotel</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Pamper yourself with a visit to the spa, which offers massages. If you&#39;re looking for recreational opportunities, you&#39;ll find an outdoor pool, a spa tub, and an outdoor tennis court. Additional amenities at this hotel include complimentary wireless internet access, concierge services, and gift shops/newsstands.
+          </p>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Grab dinner at The Pakistani, a restaurant that specializes in Pakistani cuisine. Dining is also available at the coffee shop/cafe, and 24-hour room service is provided. A roundtrip airport shuttle is complimentary (available 24 hours) across 407 air-conditioned rooms featuring minibars and LCD televisions.
+          </p>
+        </section>
+
+        <!-- Card-View Style Room List (Blue & Red Light-Gradient Cards with Bold Dates) -->
+        <section id="rooms" class="flex flex-col gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-primary">Choose the room that suits your stay.</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-balance tabular-nums">Compare space, meals and flexibility in one clear view · 10 Dec – 11 Dec 2026 (1 night · 1 adult)</p>
+          </div>
+
+          <!-- Card 1 (Red Accent Card-View: Most Popular / Selected) -->
+          <article class="bg-gradient-to-r from-surface-container-lowest via-secondary-container/20 to-secondary-container/45 border border-secondary/30 border-t-2 border-t-secondary rounded-xl shadow-sm overflow-hidden">
+            <div class="px-gutter-lg flex flex-wrap items-center gap-gutter-md">
+              <span class="bg-secondary text-on-secondary font-label text-label-sm px-gutter-md py-gutter-xs rounded-b-lg">Most popular</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Half Board · #DLX-KNG · Instant confirmation</span>
+            </div>
+
+            <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+              <div class="md:col-span-8 flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2lwUUAI20u_pA5luTNBtZl9BklmVDO9wy8PBXd-kMxDzGObPqXJk2Geh9-DvXjjAzXfWtkc_lF9O8qpEoNyhS322ZpN6OONBTP-VEJXZp8v7wLlSGAaMdq570S7je5Ec4PZyYRkBkebR0XVWIszTxOnxVFU0x-pYcYGTYd-hRUc0UhLxUNyfYv23my3AZcCZQF0iGmfbo51m1d-6HiNSnffpOe7DevZmQ2QZv9BwpNPVcXRjuSmtkSg" alt="Deluxe King" class="w-16 h-12 rounded-md object-cover border border-outline-variant shrink-0">
+                    <div>
+                      <h3 class="font-title text-title-md text-primary">Deluxe King</h3>
+                      <p class="font-body text-body-sm text-on-surface-variant">King bed · Half Board · 1 adult</p>
+                    </div>
+                  </div>
+                  <div class="hidden sm:flex items-center gap-gutter-xs">
+                    <span class="bg-primary/10 text-primary border border-primary/20 font-label text-label-sm px-gutter-sm py-gutter-xs rounded tabular-nums">9.1</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Selected</span>
+                  </div>
+                </div>
+
+                <!-- Bold Dates Timeline -->
+                <div class="flex items-center justify-between gap-gutter-md border-t border-outline-variant/60 pt-gutter-md">
+                  <div>
+                    <p class="font-headline text-headline-md text-primary tabular-nums">10 Dec</p>
+                    <span class="font-body text-body-sm text-on-surface-variant">Check-in</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                    <span class="font-body text-body-sm text-on-surface-variant">1 Night · Half Board</span>
+                    <div class="w-full flex items-center gap-gutter-xs">
+                      <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                      <div class="flex-1 border-t border-dashed border-outline"></div>
+                      <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">bed</span>
+                      <div class="flex-1 border-t border-dashed border-outline"></div>
+                      <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                    </div>
+                    <span class="font-body text-body-sm text-on-surface-variant">Instant hotel voucher</span>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-headline text-headline-md text-primary tabular-nums">11 Dec</p>
+                    <span class="font-body text-body-sm text-on-surface-variant">Check-out</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dashed Price & CTA Column -->
+              <div class="md:col-span-4 md:border-l md:border-dashed md:border-outline-variant md:pl-gutter-lg flex flex-col items-start md:items-end gap-gutter-xs">
+                <p class="font-body text-body-sm text-on-surface-variant">PKR <strong class="font-headline text-headline-md text-primary tabular-nums">60,666</strong></p>
+                <span class="font-body text-body-sm text-on-surface-variant">1 night · 1 adult · taxes included</span>
+                <button type="button" class="mt-gutter-xs w-full md:w-auto bg-primary hover:bg-primary-dark text-on-primary rounded-md px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change">
+                  ✓ Selected
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-lowest/70 border-t border-outline-variant/60 px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-md font-body text-body-sm">
+                <span class="text-on-success-container font-label">✓ Free cancellation</span>
+                <span class="text-on-surface-variant">✓ Free Wi-Fi</span>
+                <span class="text-on-surface-variant">✓ Half Board included</span>
+              </div>
+              <span class="font-label text-label-sm text-primary">Rate &amp; conditions ↓</span>
+            </div>
+          </article>
+
+          <!-- Card 2 (Blue Accent Card-View: Essential · Classic Twin) -->
+          <article class="bg-gradient-to-r from-surface-container-lowest via-primary-container/25 to-primary-container/50 border border-primary/25 border-t-2 border-t-primary rounded-xl shadow-sm overflow-hidden">
+            <div class="px-gutter-lg flex flex-wrap items-center gap-gutter-md">
+              <span class="bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-b-lg">Recommended value</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Room Only · #CLS-TWN · Best base fare</span>
+            </div>
+
+            <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+              <div class="md:col-span-8 flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7OIk1fdfx2mSb_WZqVswHOI668rdhkzyT8x_3kULwHCbpVGt2GGLBl-bawTbN_FXk4a80iXe3u2n74DgQVfL76evbfpp6HO1LCZdYUu5Q9DEMRnnibVp6-oDrnxRtcpNnIwN5ckokQFa1yoLw-I3v0GZ0T_tflECMQcjZmd8_VDHyTrBXe_o0vxbFIg4fOGt9bqj5CWL8rilkXNxD9HNSVdSOjxWpeg-KCwh_aMU79XgtIvE8F_sck1Y" alt="Classic Twin" class="w-16 h-12 rounded-md object-cover border border-outline-variant shrink-0">
+                    <div>
+                      <h3 class="font-title text-title-md text-primary">Classic Twin</h3>
+                      <p class="font-body text-body-sm text-on-surface-variant">Twin beds · Room Only · 1 adult</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-md border-t border-outline-variant/60 pt-gutter-md">
+                  <div>
+                    <p class="font-headline text-headline-md text-primary tabular-nums">10 Dec</p>
+                    <span class="font-body text-body-sm text-on-surface-variant">Check-in</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                    <span class="font-body text-body-sm text-on-surface-variant">1 Night · Room Only</span>
+                    <div class="w-full flex items-center gap-gutter-xs">
+                      <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                      <div class="flex-1 border-t border-dashed border-outline"></div>
+                      <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">bed</span>
+                      <div class="flex-1 border-t border-dashed border-outline"></div>
+                      <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                    </div>
+                    <span class="font-body text-body-sm text-on-surface-variant">Non-refundable rate</span>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-headline text-headline-md text-primary tabular-nums">11 Dec</p>
+                    <span class="font-body text-body-sm text-on-surface-variant">Check-out</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="md:col-span-4 md:border-l md:border-dashed md:border-outline-variant md:pl-gutter-lg flex flex-col items-start md:items-end gap-gutter-xs">
+                <p class="font-body text-body-sm text-on-surface-variant">PKR <strong class="font-headline text-headline-md text-primary tabular-nums">52,685</strong></p>
+                <span class="font-body text-body-sm text-on-surface-variant">1 night · 1 adult · taxes included</span>
+                <button type="button" class="mt-gutter-xs w-full md:w-auto bg-primary hover:bg-primary-dark text-on-primary rounded-md px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change">
+                  Select room →
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-lowest/70 border-t border-outline-variant/60 px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-md font-body text-body-sm">
+                <span class="text-secondary font-label">• Non-refundable</span>
+                <span class="text-on-surface-variant">✓ Free Wi-Fi</span>
+                <span class="text-on-surface-variant">✓ Pay now</span>
+              </div>
+              <span class="font-label text-label-sm text-primary">Rate &amp; conditions ↓</span>
+            </div>
+          </article>
+
+          <!-- Card 3 (Blue Accent Card-View: Classic King) -->
+          <article class="bg-gradient-to-r from-surface-container-lowest via-primary-container/25 to-primary-container/50 border border-primary/25 border-t-2 border-t-primary rounded-xl shadow-sm overflow-hidden">
+            <div class="px-gutter-lg flex flex-wrap items-center gap-gutter-md">
+              <span class="bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-b-lg">Breakfast included</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Bed &amp; Breakfast · #CLS-KNG · Flexible</span>
+            </div>
+
+            <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+              <div class="md:col-span-8 flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2lwUUAI20u_pA5luTNBtZl9BklmVDO9wy8PBXd-kMxDzGObPqXJk2Geh9-DvXjjAzXfWtkc_lF9O8qpEoNyhS322ZpN6OONBTP-VEJXZp8v7wLlSGAaMdq570S7je5Ec4PZyYRkBkebR0XVWIszTxOnxVFU0x-pYcYGTYd-hRUc0UhLxUNyfYv23my3AZcCZQF0iGmfbo51m1d-6HiNSnffpOe7DevZmQ2QZv9BwpNPVcXRjuSmtkSg" alt="Classic King" class="w-16 h-12 rounded-md object-cover border border-outline-variant shrink-0">
+                  <div>
+                    <h3 class="font-title text-title-md text-primary">Classic King</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant">King bed · Breakfast · 1 adult</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-md border-t border-outline-variant/60 pt-gutter-md">
+                  <div>
+                    <p class="font-headline text-headline-md text-primary tabular-nums">10 Dec</p>
+                    <span class="font-body text-body-sm text-on-surface-variant">Check-in</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                    <span class="font-body text-body-sm text-on-surface-variant">1 Night · Breakfast</span>
+                    <div class="w-full flex items-center gap-gutter-xs">
+                      <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                      <div class="flex-1 border-t border-dashed border-outline"></div>
+                      <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">restaurant</span>
+                      <div class="flex-1 border-t border-dashed border-outline"></div>
+                      <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                    </div>
+                    <span class="font-body text-body-sm text-on-surface-variant">Free cancellation</span>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-headline text-headline-md text-primary tabular-nums">11 Dec</p>
+                    <span class="font-body text-body-sm text-on-surface-variant">Check-out</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="md:col-span-4 md:border-l md:border-dashed md:border-outline-variant md:pl-gutter-lg flex flex-col items-start md:items-end gap-gutter-xs">
+                <p class="font-body text-body-sm text-on-surface-variant">PKR <strong class="font-headline text-headline-md text-primary tabular-nums">55,876</strong></p>
+                <span class="font-body text-body-sm text-on-surface-variant">1 night · 1 adult · taxes included</span>
+                <button type="button" class="mt-gutter-xs w-full md:w-auto bg-primary hover:bg-primary-dark text-on-primary rounded-md px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change">
+                  Select room →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Additional Rates Strip (Deluxe Twin & Executive King) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="rounded-xl border border-primary/25 border-t-2 border-t-primary bg-gradient-to-r from-surface-container-lowest to-primary-container/35 p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+              <div>
+                <h3 class="font-title text-title-md text-primary">Deluxe Twin</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Breakfast included · Free cancellation</p>
+              </div>
+              <div class="flex items-center gap-gutter-md shrink-0">
+                <div class="text-right">
+                  <p class="font-headline text-title-md text-primary tabular-nums">PKR 63,860</p>
+                  <span class="font-body text-body-sm text-on-surface-variant">total stay</span>
+                </div>
+                <button type="button" class="rounded-md bg-primary hover:bg-primary-dark text-on-primary px-gutter-md py-gutter-xs font-label text-label-md">Select</button>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-secondary/30 border-t-2 border-t-secondary bg-gradient-to-r from-surface-container-lowest to-secondary-container/35 p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+              <div>
+                <h3 class="font-title text-title-md text-primary">Executive King</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Room Only · City view &amp; lounge</p>
+              </div>
+              <div class="flex items-center gap-gutter-md shrink-0">
+                <div class="text-right">
+                  <p class="font-headline text-title-md text-primary tabular-nums">PKR 71,841</p>
+                  <span class="font-body text-body-sm text-on-surface-variant">total stay</span>
+                </div>
+                <button type="button" class="rounded-md bg-primary hover:bg-primary-dark text-on-primary px-gutter-md py-gutter-xs font-label text-label-md">Select</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Location on Map -->
+        <section id="location" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-primary">Location on Map</h2>
+            <span class="font-body text-body-sm text-on-surface-variant">Box 3918 Club Road 0 Karachi, Pakistan</span>
+          </div>
+          <div class="relative rounded-lg overflow-hidden border border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbqHjwJS6X0dQi6VuIlo_7tmrBBVAhVC1rwE28bQuhzuiABdttgNI3Fbg3V7slhmCLugzyWGu0wguwqvCE1Ad-CFEjBuBaC9a8wco087-kKFKBPkYv3Bd4wKbhwWQji35YrRENucn-EdpfL4KtTA2v7b1tWZFV0GtpvVdfJQq0v9YqA01yxNporaGj-ef9UHR6Eb8Az5Tjt_66zbTOp5ZivKDyb5JRm3JtqctGzix70f68w7c" alt="Map of Karachi Club Road" class="w-full h-60 object-cover">
+            <div class="absolute bottom-4 left-4 bg-surface-container-lowest border border-outline-variant rounded-md px-gutter-md py-gutter-sm shadow-md flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+              <div>
+                <p class="font-label text-label-md text-primary">Mövenpick Hotel Karachi</p>
+                <p class="font-body text-body-sm text-on-surface-variant">1.2 km from Karachi city centre</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Bottom Your Choice Summary Bar -->
+    <section class="bg-gradient-to-r from-surface-container-lowest via-primary-container/40 to-secondary-container/30 border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+      <div>
+        <span class="font-body text-body-sm text-on-surface-variant block">Your choice</span>
+        <p class="font-title text-title-md text-primary">Deluxe King · Half Board</p>
+        <span class="font-body text-body-sm text-on-surface-variant tabular-nums">10 Dec 2026 – 11 Dec 2026 · 1 room · 1 adult</span>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
+        <div class="sm:text-right">
+          <span class="font-body text-body-sm text-on-surface-variant block">Total for stay</span>
+          <p class="font-headline text-headline-md text-primary tabular-nums">PKR 60,666.00</p>
+          <span class="font-body text-body-sm text-on-surface-variant">Taxes &amp; fees included</span>
+        </div>
+        <button data-component-id="button-primary-card" data-component-type="button" data-component-variant="primary" type="button" class="bg-primary hover:bg-primary-dark text-on-primary rounded-md px-gutter-xl py-gutter-sm font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Reserve →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Before You Arrive 4-Column Strip -->
+    <section id="amenities" class="bg-gradient-to-r from-surface-container-lowest to-primary-container/25 border border-outline-variant rounded-xl p-gutter-lg shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-center">
+      <div>
+        <h2 class="font-title text-title-md text-primary">Before you arrive</h2>
+      </div>
+      <div>
+        <span class="font-label text-label-md text-primary block">Check-in</span>
+        <span class="font-body text-body-sm text-on-surface-variant tabular-nums">From 14:00</span>
+      </div>
+      <div>
+        <span class="font-label text-label-md text-primary block">Check-out</span>
+        <span class="font-body text-body-sm text-on-surface-variant tabular-nums">By 12:00</span>
+      </div>
+      <div>
+        <span class="font-label text-label-md text-primary block">Photo ID required</span>
+        <span class="font-body text-body-sm text-on-surface-variant">Valid government-issued ID for all guests.</span>
+      </div>
+      <div>
+        <span class="font-label text-label-md text-primary block">Secure booking</span>
+        <span class="font-body text-body-sm text-on-surface-variant">Your information is protected.</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="bg-surface-container-low border-t border-outline-variant mt-auto">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+      <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M4 22L18 8L32 14L20 18L14 28L4 22Z" fill="#1A366B"></path>
+            <path d="M12 16L28 8L20 18L12 16Z" fill="#C81E2B"></path>
+          </svg>
+          <span class="font-headline text-title-lg text-primary">Sparrow Flights</span>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant">Journeys for a brighter tomorrow.</p>
+      </div>
+      <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+        <h3 class="font-label text-label-lg text-on-surface mb-gutter-xs">Useful links</h3>
+        <a href="#flights" class="font-body text-body-md text-on-surface-variant hover:text-primary">Search flights</a>
+        <a href="#bookings" class="font-body text-body-md text-on-surface-variant hover:text-primary">My bookings</a>
+        <a href="#help" class="font-body text-body-md text-on-surface-variant hover:text-primary">Help centre</a>
+        <a href="#about" class="font-body text-body-md text-on-surface-variant hover:text-primary">About us</a>
+      </div>
+      <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+        <h3 class="font-label text-label-lg text-on-surface mb-gutter-xs">Follow us</h3>
+        <div class="flex items-center gap-gutter-sm text-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">public</span>
+          <span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
+          <span class="material-symbols-outlined" aria-hidden="true">play_circle</span>
+        </div>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+        <h3 class="font-label text-label-lg text-on-surface">Subscribe to our newsletter</h3>
+        <div class="flex items-center gap-gutter-sm">
+          <input type="email" placeholder="Your email address" class="flex-1 rounded-full bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+          <button type="button" class="rounded-full bg-primary hover:bg-primary-dark text-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-outline-variant py-gutter-md px-gutter-md md:px-gutter-lg">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-body-sm text-on-surface-variant">
+        <span>© 2026 Sparrow Flights. The calm journey.</span>
+        <span>Hotel Details Module</span>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

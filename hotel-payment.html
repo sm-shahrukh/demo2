@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Review guest details and complete your hotel payment with Sparrow Flights." />
+  <link rel="icon" href="images/icon.png?v=2" />
+  <title>Hotel Payment — Sparrow Flights</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/search-flight.css" />
+  <link rel="stylesheet" href="css/hotel-flow.css" />
+  <link rel="stylesheet" href="css/hotel-checkout.css" />
+</head>
+<body class="flight-results-page hotel-listing-page hotel-flow-page" data-mobile-nav>
+  <input type="radio" name="service" id="service-hotels" checked hidden />
+  <iframe class="shared-navbar-frame static-navbar" src="components/navbar.html" title="Site navigation" scrolling="no"></iframe>
+
+  <main>
+    <!-- Standard Site Hero -->
+    <section class="results-hero">
+      <div class="container">
+        <p class="eyebrow">THE CALM STAY · STEP 3 OF 4</p>
+        <h1>Review and complete your payment.</h1>
+        <p>Confirm your guest details and select Card or Pay at Branch to lock in your stay.</p>
+      </div>
+    </section>
+
+    <div class="container results-main hotel-flow-main">
+      <!-- Horizontal 4-Step Progress Strip -->
+      <nav aria-label="Booking progress" class="hf-steps-strip">
+        <a href="hotel-details.html" class="hf-step-item is-done">
+          <span class="hf-step-num">✓</span>
+          <div>
+            <strong>01. Room</strong>
+            <small>Selected room &amp; rate</small>
+          </div>
+        </a>
+        <a href="hotel-book.html" class="hf-step-item is-done">
+          <span class="hf-step-num">✓</span>
+          <div>
+            <strong>02. Guests</strong>
+            <small>Lead guest &amp; contact</small>
+          </div>
+        </a>
+        <span class="hf-step-item is-active" aria-current="step">
+          <span class="hf-step-num">03</span>
+          <div>
+            <strong>03. Payment</strong>
+            <small>Card or Pay at Branch</small>
+          </div>
+        </span>
+        <span class="hf-step-item">
+          <span class="hf-step-num">04</span>
+          <div>
+            <strong>04. Confirmed</strong>
+            <small>Instant e-voucher</small>
+          </div>
+        </span>
+      </nav>
+
+      <!-- Breadcrumb & Back link -->
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <nav aria-label="Breadcrumb" class="hf-breadcrumb m-0">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">›</span>
+          <a href="hotel-listing.html">Hotels</a>
+          <span aria-hidden="true">›</span>
+          <a href="hotel-book.html">Guest Details</a>
+          <span aria-hidden="true">›</span>
+          <span class="is-current">Payment</span>
+        </nav>
+        <a href="hotel-book.html" class="hf-back-link">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span>Back to guest details</span>
+        </a>
+      </div>
+
+      <!-- 2-Column Payment Flow + Card-View YOUR STAY Summary -->
+      <div class="row g-4 align-items-start">
+        <!-- Left Column -->
+        <div class="col-12 col-lg-8 d-flex flex-column gap-4">
+          <!-- Red Card-View: Rate Hold & Guest Summary -->
+          <section class="hf-card-view hf-card-view--red">
+            <div class="hf-card-top-strip">
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                <span id="hold-timer-badge" class="hf-ribbon-badge hf-ribbon-badge--secondary hf-tabular">Held for 06:33</span>
+                <span class="small hf-text-muted">Complete payment before timer expires</span>
+              </div>
+              <a href="hotel-book.html" class="fw-bold hf-text-primary text-decoration-underline pt-1" style="font-size: 13px;">Edit guest details</a>
+            </div>
+
+            <div class="p-4 row g-3 m-0">
+              <div class="col-12 col-sm-4 mt-0">
+                <span class="small hf-text-muted d-block">Room 1 · Lead Guest</span>
+                <span class="fw-bold hf-text-primary" data-stay="leadGuest">MR Ali Ahmed</span>
+              </div>
+              <div class="col-12 col-sm-4 mt-0">
+                <span class="small hf-text-muted d-block">Contact Email</span>
+                <span class="fw-semibold" style="font-size: 13px;" data-stay="email">ali.ahmed@sparrow.pk</span>
+              </div>
+              <div class="col-12 col-sm-4 mt-0">
+                <span class="small hf-text-muted d-block">Contact Phone</span>
+                <span class="fw-semibold hf-tabular" style="font-size: 13px;" data-stay="phone">+92 300 4128910</span>
+              </div>
+            </div>
+
+            <div class="hf-card-footer-strip d-flex align-items-center justify-content-between">
+              <span class="fw-bold hf-text-on-success">✓ Rate locked &amp; verified</span>
+              <span id="hold-timer-remaining" class="hf-font-mono hf-text-primary" style="font-size: 13px;">Remaining: 06:33</span>
+            </div>
+          </section>
+
+          <!-- Blue Card-View: Payment Method Selector -->
+          <section class="hf-card-view hf-card-view--blue">
+            <div class="hf-card-top-strip">
+              <div class="d-flex align-items-center gap-3">
+                <span class="hf-ribbon-badge hf-ribbon-badge--primary">Payment method</span>
+                <span class="small hf-text-muted">Select Card or Pay at Branch</span>
+              </div>
+            </div>
+
+            <div class="p-4 d-flex flex-column gap-3">
+              <div class="row g-3">
+                <div class="col-12 col-sm-6">
+                  <label class="hc-pay-option is-selected" data-pay-method="Card">
+                    <span class="hc-pay-icon">
+                      <i class="bi bi-credit-card" aria-hidden="true"></i>
+                    </span>
+                    <div class="flex-grow-1">
+                      <span class="fw-bold hf-text-primary d-block">Card</span>
+                      <span class="small hf-text-muted">Debit / Credit card</span>
+                    </div>
+                    <input type="radio" name="pay-way" value="Card" checked class="form-check-input mt-0" />
+                  </label>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                  <label class="hc-pay-option" data-pay-method="Pay at Branch">
+                    <span class="hc-pay-icon">
+                      <i class="bi bi-shop" aria-hidden="true"></i>
+                    </span>
+                    <div class="flex-grow-1">
+                      <span class="fw-bold hf-text-primary d-block">Pay at Branch</span>
+                      <span class="small hf-text-muted">Select your branch</span>
+                    </div>
+                    <input type="radio" name="pay-way" value="Pay at Branch" class="form-check-input mt-0" />
+                  </label>
+                </div>
+              </div>
+
+              <div id="pay-card-info" class="hc-pay-info-box d-flex flex-column gap-1">
+                <p class="mb-0" style="font-size: 14px;">Continue to the payment provider to enter your card details and complete payment.</p>
+                <p class="mb-0 small hf-text-on-success fw-semibold d-flex align-items-center gap-1">
+                  <i class="bi bi-lock-fill" aria-hidden="true"></i>
+                  <span>Your card details are entered on the payment provider's checkout.</span>
+                </p>
+              </div>
+
+              <div id="pay-branch-info" class="hc-pay-info-box d-flex flex-column gap-2" hidden>
+                <label class="d-flex flex-column gap-1">
+                  <span class="fw-bold hf-text-primary" style="font-size: 13px;">Select Sparrow Flights Branch</span>
+                  <select id="branch-select" class="hf-select">
+                    <option value="Karachi — Shahrah-e-Faisal Branch">Karachi — Shahrah-e-Faisal Branch</option>
+                    <option value="Lahore — Gulberg III Branch">Lahore — Gulberg III Branch</option>
+                    <option value="Islamabad — Blue Area Branch">Islamabad — Blue Area Branch</option>
+                  </select>
+                </label>
+                <p class="mb-0 small hf-text-muted">Pay in cash or card at your selected branch within the hold window to issue your hotel voucher.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Terms & Conditions -->
+          <div class="hf-surface-box p-3">
+            <label class="d-flex align-items-start gap-2 mb-0" style="cursor: pointer;">
+              <input id="terms-checkbox" type="checkbox" checked class="form-check-input mt-1 flex-shrink-0" />
+              <span class="hf-text-muted" style="font-size: 14px;">
+                I have checked the guest names, dates, selected room and rate conditions, and agree to the
+                <a href="about-us.html" class="hf-text-primary fw-bold text-decoration-underline">Sparrow Flights Terms &amp; Conditions</a>.
+              </span>
+            </label>
+            <p id="payment-terms-error" class="hc-form-error mb-0 mt-2" role="alert"></p>
+          </div>
+
+          <!-- Pay Now CTA Bar -->
+          <div class="hc-action-bar d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+            <div>
+              <span class="small hf-text-muted d-block">Total for your stay</span>
+              <p class="hf-section-title hf-tabular mb-0" data-stay="priceDecimals">PKR 60,666.00</p>
+              <span class="small hf-text-muted">Time remaining: <strong id="cta-timer-remaining" class="hf-font-mono hf-text-primary">06:33</strong></span>
+            </div>
+            <button type="button" id="pay-now-btn" class="hf-btn-primary is-lg">
+              <i class="bi bi-lock-fill" aria-hidden="true"></i>
+              <span>Pay <span data-stay="priceDecimals">PKR 60,666.00</span> →</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Sticky Card-View YOUR STAY Sidebar -->
+        <aside class="col-12 col-lg-4">
+          <section class="hf-card-view hf-card-view--blue-vertical hf-sticky-sidebar">
+            <div class="hf-card-top-strip">
+              <span class="hf-ribbon-badge hf-ribbon-badge--primary">Your stay</span>
+              <span class="small hf-text-muted" data-stay="nightsSummary">1 night · 1 room</span>
+            </div>
+
+            <div class="p-4 d-flex flex-column gap-3">
+              <img src="images/hotel-exterior.png" alt="Mövenpick Hotel Karachi" class="hc-sidebar-photo" />
+
+              <div>
+                <h2 class="hf-font-display hf-text-primary mb-0" style="font-size: 20px;" data-stay="hotel">Mövenpick Hotel Karachi</h2>
+                <span class="hf-stars d-block mt-1" aria-label="5 stars">★★★★★</span>
+                <p class="small hf-text-muted mb-0 mt-1" data-stay="address">Box 3918 Club Road 0 Karachi, Pakistan</p>
+              </div>
+
+              <!-- Bold Dates Timeline -->
+              <div class="hf-dates-timeline is-bordered-both">
+                <div>
+                  <p class="hf-timeline-date" data-stay="checkinShort">10 Dec</p>
+                  <span class="small hf-text-muted">Check-in</span>
+                </div>
+                <div class="hf-timeline-connector">
+                  <span class="small hf-text-muted" data-stay="nightTitle">1 Night</span>
+                  <div class="hf-timeline-line-row">
+                    <span class="hf-timeline-dot"></span>
+                    <div class="hf-timeline-dash"></div>
+                    <i class="bi bi-door-closed hf-text-primary" aria-hidden="true"></i>
+                    <div class="hf-timeline-dash"></div>
+                    <span class="hf-timeline-dot"></span>
+                  </div>
+                </div>
+                <div class="text-end">
+                  <p class="hf-timeline-date" data-stay="checkoutShort">11 Dec</p>
+                  <span class="small hf-text-muted">Check-out</span>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center justify-content-between">
+                <div>
+                  <p class="fw-bold hf-text-primary mb-0" style="font-size: 14px;" data-stay="roomName">Deluxe King</p>
+                  <span class="small hf-text-muted" data-stay="boardAdult">Half Board · 1 adult</span>
+                </div>
+                <div class="text-end">
+                  <span class="small hf-text-muted d-block">Total</span>
+                  <span class="hf-font-display hf-text-primary hf-tabular" style="font-size: 22px;" data-stay="price">PKR 60,666</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hf-card-footer-strip fw-bold hf-text-on-success" data-stay="cancellationFooter">
+              ✓ Free cancellation · Taxes included
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <iframe class="shared-footer-frame" src="components/footer.html" title="Site footer" scrolling="no"></iframe>
+  <iframe class="shared-bottom-nav-frame" src="components/mobile-navigation.html#nav-explore" title="Mobile navigation" scrolling="no"></iframe>
+
+  <script src="js/hotel-flow.js" defer></script>
+  <script src="js/hotel-payment.js" defer></script>
+</body>
+</html>

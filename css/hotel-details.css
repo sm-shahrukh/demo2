@@ -1,0 +1,212 @@
+/* Page 4: Hotel Details synchronized with Sparrow Flights design system */
+
+.hd-search-summary-bar {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 16px 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.hd-search-summary-bar .hd-summary-label {
+  display: block;
+  font-size: var(--font-size-flight-micro);
+  color: var(--color-muted);
+  margin-bottom: 2px;
+}
+
+.hd-search-summary-bar .hd-summary-value {
+  font-size: var(--font-size-flight-small);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.hd-gallery {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  background: var(--color-surface);
+  padding: 8px;
+}
+
+.hd-gallery-main {
+  width: 100%;
+  height: 288px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.hd-gallery-thumb {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .hd-gallery-main {
+    height: 368px;
+  }
+  .hd-gallery-thumb {
+    height: 180px;
+  }
+}
+
+.hd-left-rail {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f8fd 100%);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.hd-rail-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.hd-rail-link:hover {
+  background: var(--color-field-hover);
+}
+
+.hd-rail-link.is-active {
+  background: var(--color-field-hover);
+  border-color: var(--color-primary);
+}
+
+.hd-about-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f7f9fe 100%);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.hd-about-card p {
+  font-size: var(--font-size-flight-small);
+  line-height: 1.55;
+}
+
+.hd-room-thumb {
+  width: 68px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.hd-rate-strip-card {
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.hd-rate-strip-card.is-blue {
+  background: linear-gradient(135deg, #ffffff 0%, #f7f9fe 100%);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+}
+
+.hd-rate-strip-card.is-red {
+  background: linear-gradient(135deg, #ffffff 0%, #fff7f9 100%);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
+}
+
+.hd-map-canvas {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  height: 240px;
+  background:
+    radial-gradient(circle at 65% 42%, rgba(29, 58, 120, 0.14) 0, rgba(29, 58, 120, 0.03) 90px, transparent 140px),
+    repeating-linear-gradient(0deg, rgba(29, 58, 120, 0.05) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, rgba(29, 58, 120, 0.05) 0 1px, transparent 1px 40px),
+    linear-gradient(135deg, #e9eff8 0%, #f4f7fc 55%, #e3ebf7 100%);
+}
+
+.hd-map-road {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(29, 58, 120, 0.12);
+}
+
+.hd-map-road.road-1 {
+  top: 46%;
+  left: -5%;
+  right: -5%;
+  height: 12px;
+  transform: rotate(-4deg);
+}
+
+.hd-map-road.road-2 {
+  top: -10%;
+  bottom: -10%;
+  left: 58%;
+  width: 10px;
+  transform: rotate(12deg);
+}
+
+.hd-map-pin-marker {
+  position: absolute;
+  top: 38%;
+  left: 59%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(237, 28, 46, 0.35);
+  border: 3px solid #ffffff;
+}
+
+.hd-map-overlay-card {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hd-choice-bar {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f4fb 100%);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.hd-before-arrive {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+}

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="View your confirmed Sparrow Flights hotel booking voucher and details." />
+  <link rel="icon" href="images/icon.png?v=2" />
+  <title>Hotel Booking Details — Sparrow Flights</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/search-flight.css" />
+  <link rel="stylesheet" href="css/hotel-flow.css" />
+  <link rel="stylesheet" href="css/hotel-booking-details.css" />
+</head>
+<body class="flight-results-page hotel-listing-page hotel-flow-page" data-mobile-nav>
+  <input type="radio" name="service" id="service-hotels" checked hidden />
+  <iframe class="shared-navbar-frame static-navbar" src="components/navbar.html" title="Site navigation" scrolling="no"></iframe>
+
+  <main>
+    <!-- Standard Site Hero -->
+    <section class="results-hero">
+      <div class="container">
+        <p class="eyebrow">THE CALM STAY · STEP 4 OF 4</p>
+        <h1>Your stay is confirmed.</h1>
+        <p>Instant e-voucher issued. Review your booking details and arrival guidance below.</p>
+      </div>
+    </section>
+
+    <div class="container results-main hotel-flow-main">
+      <!-- Horizontal 4-Step Progress Strip -->
+      <nav aria-label="Booking progress" class="hf-steps-strip no-print">
+        <a href="hotel-details.html" class="hf-step-item is-done">
+          <span class="hf-step-num">✓</span>
+          <div>
+            <strong>01. Room</strong>
+            <small>Selected room &amp; rate</small>
+          </div>
+        </a>
+        <a href="hotel-book.html" class="hf-step-item is-done">
+          <span class="hf-step-num">✓</span>
+          <div>
+            <strong>02. Guests</strong>
+            <small>Lead guest &amp; contact</small>
+          </div>
+        </a>
+        <a href="hotel-payment.html" class="hf-step-item is-done">
+          <span class="hf-step-num">✓</span>
+          <div>
+            <strong>03. Payment</strong>
+            <small>Payment verified</small>
+          </div>
+        </a>
+        <span class="hf-step-item is-active" aria-current="step">
+          <span class="hf-step-num">✓</span>
+          <div>
+            <strong>04. Confirmed</strong>
+            <small>Voucher A47979</small>
+          </div>
+        </span>
+      </nav>
+
+      <!-- Confirmation Header & Action Bar -->
+      <section class="hbd-confirm-bar d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+          <div id="booking-hero-badge" class="hf-status-badge is-pill mb-2">
+            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+            <span>BOOKING CONFIRMED</span>
+          </div>
+          <h2 id="booking-hero-title" class="hf-page-title mb-1">Your stay is confirmed.</h2>
+          <p class="mb-0 hf-text-muted" style="font-size: 14px;">
+            Booking ID <strong class="hf-font-mono hf-text-primary">A47979</strong> ·
+            Supplier Ref <strong class="hf-font-mono hf-text-primary">CDEF34</strong> ·
+            <span data-stay="hotel">Mövenpick Hotel Karachi</span>
+          </p>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2 flex-shrink-0 no-print">
+          <button type="button" id="cancel-booking-btn" class="hf-btn-secondary-outline">
+            Cancel Booking
+          </button>
+          <button type="button" id="download-pdf-btn" class="hf-btn-primary is-pill">
+            <i class="bi bi-download" aria-hidden="true"></i>
+            <span>Download PDF</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Blue Card-View: Confirmed Voucher Hero Card -->
+      <section class="hf-card-view hf-card-view--blue">
+        <div class="hf-card-top-strip">
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <span class="hf-ribbon-badge hf-ribbon-badge--primary">Confirmed · A47979</span>
+            <span class="small hf-text-muted">Supplier Booking ID: CDEF34 · Instant e-voucher</span>
+          </div>
+          <span id="voucher-status-pill" class="hf-status-badge is-pill mt-1">Booked</span>
+        </div>
+
+        <div class="p-4 row g-4 align-items-center m-0">
+          <div class="col-12 col-md-8 mt-0 d-flex flex-column gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <img src="images/hotel-exterior.png" alt="Mövenpick Hotel Karachi" class="hbd-voucher-photo" />
+              <div>
+                <h2 class="hf-section-title" data-stay="hotel">Mövenpick Hotel Karachi</h2>
+                <p class="small hf-text-muted mb-0 text-uppercase">BOX 3918 CLUB ROAD 0 KARACHI, PAKISTAN</p>
+              </div>
+            </div>
+
+            <!-- Bold Dates Timeline -->
+            <div class="hf-dates-timeline">
+              <div>
+                <p class="hf-timeline-date" data-stay="checkinShort">10 Dec</p>
+                <span class="small hf-text-muted">Check-in · <span data-stay="checkinSlash">10/12/2026</span></span>
+              </div>
+              <div class="hf-timeline-connector">
+                <span class="small hf-text-muted"><span data-stay="nightTitle">1 Night</span> · <span data-stay="roomName">Deluxe King</span></span>
+                <div class="hf-timeline-line-row">
+                  <span class="hf-timeline-dot"></span>
+                  <div class="hf-timeline-dash"></div>
+                  <i class="bi bi-patch-check-fill hf-text-primary" aria-hidden="true"></i>
+                  <div class="hf-timeline-dash"></div>
+                  <span class="hf-timeline-dot"></span>
+                </div>
+                <span class="small hf-text-muted" data-stay="boardAdult">Half Board · 1 adult</span>
+              </div>
+              <div class="text-end">
+                <p class="hf-timeline-date" data-stay="checkoutShort">11 Dec</p>
+                <span class="small hf-text-muted">Check-out · <span data-stay="checkoutSlash">11/12/2026</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashed Price Column -->
+          <div class="col-12 col-md-4 mt-0 hf-dashed-price-col">
+            <span class="small hf-text-muted">Total Paid</span>
+            <p class="small hf-text-muted mb-0">PKR <strong class="hf-section-title hf-tabular" data-stay="priceNumberDecimals">60,666.00</strong></p>
+            <span class="small hf-text-muted"><span data-stay="nightsSummary">1 night · 1 room</span> · taxes included</span>
+          </div>
+        </div>
+
+        <div class="hf-card-footer-strip d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <span class="fw-bold hf-text-on-success">✓ Voucher issued</span>
+            <span class="hf-text-muted">✓ Payment by Booking Office</span>
+            <span class="hf-text-muted">✓ 24/7 global assistance</span>
+          </div>
+          <span class="fw-bold hf-text-primary">Ref: <span data-stay="reference">Corporate Karachi Stay — Ali Ahmed</span></span>
+        </div>
+      </section>
+
+      <!-- 2-Column Card-View Detail Cards (Blue & Red) -->
+      <div class="row g-4 align-items-stretch">
+        <!-- Blue Card-View: Accommodation Details -->
+        <div class="col-12 col-lg-6">
+          <section class="hf-card-view hf-card-view--blue h-100 d-flex flex-column">
+            <div class="hf-card-top-strip">
+              <div class="d-flex align-items-center gap-3">
+                <span class="hf-ribbon-badge hf-ribbon-badge--primary">Accommodation details</span>
+                <span class="small hf-text-muted">Booking &amp; contact</span>
+              </div>
+            </div>
+
+            <div class="p-4 row g-3 m-0">
+              <div class="col-6 mt-0">
+                <div class="hbd-info-tile h-100">
+                  <span class="small hf-text-muted d-block">Booking ID</span>
+                  <span class="hf-font-mono hf-text-primary">A47979</span>
+                </div>
+              </div>
+              <div class="col-6 mt-0">
+                <div class="hbd-info-tile h-100">
+                  <span class="small hf-text-muted d-block">Supplier Booking ID</span>
+                  <span class="hf-font-mono">CDEF34</span>
+                </div>
+              </div>
+              <div class="col-12">
+                <span class="small hf-text-muted d-block">Booking Time</span>
+                <span class="fw-bold hf-tabular" style="font-size: 13px;">Thursday, Dec 10, 2026 5:27:10 PM</span>
+              </div>
+              <div class="col-6">
+                <span class="small hf-text-muted d-block">Contact Email</span>
+                <span class="fw-bold text-truncate d-block" style="font-size: 13px;" data-stay="email">ali.ahmed@sparrow.pk</span>
+              </div>
+              <div class="col-6">
+                <span class="small hf-text-muted d-block">Contact Phone</span>
+                <span class="fw-bold hf-tabular" style="font-size: 13px;" data-stay="phone">+92 300 4128910</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Red Card-View: Room & Guest Details -->
+        <div class="col-12 col-lg-6">
+          <section class="hf-card-view hf-card-view--red h-100 d-flex flex-column">
+            <div class="hf-card-top-strip">
+              <div class="d-flex align-items-center gap-3">
+                <span class="hf-ribbon-badge hf-ribbon-badge--secondary">Room &amp; guest details</span>
+                <span class="small hf-text-muted">Occupancy &amp; board</span>
+              </div>
+            </div>
+
+            <div class="p-4 d-flex flex-column gap-3 flex-grow-1">
+              <div class="hbd-info-tile d-flex align-items-center justify-content-between gap-2">
+                <div>
+                  <span class="small hf-text-muted d-block">Room Name</span>
+                  <span class="fw-bold hf-text-primary" style="font-size: 17px;" data-stay="roomName">Deluxe King</span>
+                </div>
+                <span class="hbd-room-pill" data-stay="board">Half Board</span>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-12 col-sm-4">
+                  <span class="small hf-text-muted d-block">Guests</span>
+                  <span class="fw-bold" style="font-size: 13px;"><span data-stay="leadGuest">MR Ali Ahmed</span> (Lead)</span>
+                </div>
+                <div class="col-6 col-sm-4">
+                  <span class="small hf-text-muted d-block">Adults</span>
+                  <span class="fw-bold hf-tabular" style="font-size: 13px;" data-stay="adults">1</span>
+                </div>
+                <div class="col-6 col-sm-4">
+                  <span class="small hf-text-muted d-block">Childs</span>
+                  <span class="fw-bold hf-tabular" style="font-size: 13px;" data-stay="children">0</span>
+                </div>
+              </div>
+
+              <div class="border-top pt-2 mt-auto" style="border-color: var(--color-border) !important;">
+                <span class="small hf-text-muted d-block">Customer Reference</span>
+                <span class="fw-bold hf-text-primary" style="font-size: 13px;" data-stay="reference">Corporate Karachi Stay — Ali Ahmed</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Payment Details & Important Information -->
+      <div class="row g-4 align-items-stretch">
+        <div class="col-12 col-md-6">
+          <section class="hf-surface-box p-4 h-100 d-flex flex-column gap-2">
+            <h2 class="hf-section-title" style="font-size: 19px;">Payment Details</h2>
+            <div class="hbd-payment-box flex-grow-1 d-flex flex-column gap-1">
+              <p class="fw-bold hf-text-primary mb-0" style="font-size: 13px;">PAYMENT BY BOOKING OFFICE</p>
+              <p class="mb-0 hf-text-muted" style="font-size: 14px;">This voucher is valid as payment only for the above mentioned services. Any extra cost will be paid directly by the client.</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <section class="hf-surface-box p-4 h-100 d-flex flex-column gap-2">
+            <h2 class="hf-section-title" style="font-size: 19px;">Important Information</h2>
+            <div class="hbd-note-box flex-grow-1 d-flex flex-column gap-2 small hf-text-muted">
+              <p class="mb-0">Should be paid to the hotel directly if applicable: Municipal / Tourism Fee.</p>
+              <p class="mb-0">Infants 0–2 year(s) stay for free if using existing bedding. Children 3–6 year(s) stay for free if using existing bedding. Guests 7 years and older are considered adults.</p>
+              <p class="mb-0">A local tourism tax may be charged directly at the property where applicable.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Additional Information -->
+      <section class="hf-surface-box p-4 d-flex flex-column gap-3">
+        <h2 class="hf-section-title" style="font-size: 19px;">Additional Information</h2>
+        <div class="row g-3 small hf-text-muted">
+          <div class="col-12 col-md-6">
+            <div class="hbd-note-box h-100">
+              <p class="fw-bold hf-text-primary mb-1" style="font-size: 13px;">Late Check-in</p>
+              <p class="mb-0">If late arrival is expected please inform the booking office as some hotels have limited reception services after 21:00 hours. Failing to inform the hotel can result in the space being released.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="hbd-note-box h-100">
+              <p class="fw-bold hf-text-primary mb-1" style="font-size: 13px;">Requests</p>
+              <p class="mb-0">Specific room types, smoking preferences and bedding types cannot be guaranteed and are subject to availability at the time of check-in.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="hbd-note-box h-100">
+              <p class="fw-bold hf-text-primary mb-1" style="font-size: 13px;">Hotel Charges</p>
+              <p class="mb-0">Additional hotel services, resort fees and city taxes must be paid to the hotel directly. Sparrow Flights is not responsible for hidden hotel fees.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="hbd-note-box h-100">
+              <p class="fw-bold hf-text-primary mb-1" style="font-size: 13px;">Early Check-out</p>
+              <p class="mb-0">Any early check-out is liable to full charges. In the event of an early check-out please obtain an early check-out slip from the hotel.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking Office Contact Number -->
+      <section class="hbd-support-banner d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+        <div>
+          <h2 class="fw-bold hf-text-primary mb-0" style="font-size: 17px;">Booking Office 24/7 Support</h2>
+          <p class="small mb-0 mt-1 hf-text-primary">
+            In the case of an issue or emergency with your booking when your agency is not reachable, please call our 24/7 Support Desk before check-out.
+          </p>
+        </div>
+        <a href="tel:+923132365214" class="hbd-support-phone hf-font-mono flex-shrink-0">+92 313 2365214</a>
+      </section>
+    </div>
+  </main>
+
+  <!-- Cancel Booking Confirmation Modal -->
+  <div class="modal fade" id="cancelBookingModal" tabindex="-1" aria-labelledby="cancelBookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom">
+          <h2 class="modal-title h6 fw-bold hf-text-primary mb-0" id="cancelBookingModalLabel">Cancel Hotel Booking?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0 hf-text-muted">Are you sure you want to cancel booking <strong class="hf-font-mono hf-text-primary">A47979</strong> for <span data-stay="hotel">Mövenpick Hotel Karachi</span>?</p>
+        </div>
+        <div class="modal-footer border-top-0">
+          <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Keep booking</button>
+          <button type="button" id="confirm-cancel-btn" class="hf-btn-secondary-outline">Confirm cancellation</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <iframe class="shared-footer-frame" src="components/footer.html" title="Site footer" scrolling="no"></iframe>
+  <iframe class="shared-bottom-nav-frame" src="components/mobile-navigation.html#nav-explore" title="Mobile navigation" scrolling="no"></iframe>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/hotel-flow.js" defer></script>
+  <script src="js/hotel-booking-details.js" defer></script>
+</body>
+</html>
