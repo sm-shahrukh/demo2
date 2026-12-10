@@ -257,6 +257,12 @@
   display: none !important;
 }
 
+.flight-results-page.insurance-listing-page .insurance-card.itinerary-one {
+  background: linear-gradient(135deg, #ffffff 0%, #f3f7fd 58%, #e8effb 100%) !important;
+}
+.flight-results-page.insurance-listing-page .insurance-card.itinerary-round {
+  background: linear-gradient(135deg, #ffffff 0%, #fff5f7 58%, #fdecef 100%) !important;
+}
 .flight-results-page.insurance-listing-page .insurance-card > .card-topline:not(.card-leg-heading) {
   padding-left: 160px;
 }
