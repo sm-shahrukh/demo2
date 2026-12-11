@@ -1,7 +1,7 @@
 body.navbar-component {
   margin: 0;
   width: 100%;
-  overflow: hidden;
+  overflow: visible;
   padding-bottom: 0;
 }
 
@@ -136,6 +136,8 @@ body.navbar-component {
 .navbar-component .travel-header {
   position: relative !important;
   top: auto !important;
+  box-shadow: none !important;
+  overflow: visible !important;
 }
 
 .navbar-component .travel-nav .nav-service {
@@ -204,6 +206,125 @@ body.navbar-component {
   border: 1px solid var(--color-border);
   border-radius: 50%;
   object-fit: cover;
+}
+
+.navbar-component .account-menu-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 1300;
+}
+.navbar-component .account-menu-trigger {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+.navbar-component .account-menu-trigger:focus-visible {
+  outline: 3px solid rgba(29, 58, 120, 0.18);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.navbar-component .account-menu-trigger .bi-chevron-down {
+  transition: transform 0.15s ease;
+}
+.navbar-component .account-menu-wrap.is-open .account-menu-trigger .bi-chevron-down {
+  transform: rotate(180deg);
+}
+.navbar-component .account-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1200;
+  width: 220px;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: none;
+  filter: none;
+}
+.navbar-component .account-dropdown[hidden] {
+  display: none;
+}
+.navbar-component .account-dropdown:not([hidden]) {
+  display: block;
+}
+.navbar-component .account-dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.navbar-component .account-dropdown a .bi {
+  width: 18px;
+  text-align: center;
+  color: var(--color-primary);
+  font-size: 16px;
+}
+.navbar-component .account-dropdown a:hover,
+.navbar-component .account-dropdown a:focus-visible {
+  background: var(--color-selected-bg);
+  color: var(--color-accent);
+}
+.navbar-component .account-dropdown a:hover .bi,
+.navbar-component .account-dropdown a:focus-visible .bi {
+  color: var(--color-accent) !important;
+  -webkit-text-fill-color: var(--color-accent) !important;
+}
+.navbar-component .account-dropdown-logout {
+  margin-top: 5px;
+  border: 0;
+  border-radius: 8px !important;
+  background: var(--color-primary);
+  color: #ffffff !important;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+.navbar-component .account-dropdown-logout .bi {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.navbar-component .account-dropdown-logout:hover,
+.navbar-component .account-dropdown-logout:focus-visible {
+  background: var(--color-accent) !important;
+  color: #ffffff !important;
+  transform: translateX(2px);
+}
+.navbar-component .account-dropdown-logout:hover .bi,
+.navbar-component .account-dropdown-logout:focus-visible .bi {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.navbar-component .account-dropdown,
+.navbar-component .account-dropdown * {
+  box-shadow: none !important;
+  text-shadow: none;
+  filter: none;
+}
+.navbar-component .account-menu-wrap.is-open .account-dropdown {
+  animation: account-dropdown-enter 0.16s ease-out both;
+}
+@keyframes account-dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+  color: var(--color-accent) !important;
 }
 
 .navbar-component .header-action:hover strong,
@@ -399,7 +520,19 @@ body.navbar-component {
   .navbar-component:not(:has(#guest-header:target)) .guest-header-controls {
     display: none !important;
   }
-  .navbar-component:not(:has(#guest-header:target)) .signed-in-nav.account-action {
+  .navbar-component:not(:has(#guest-header:target)) .signed-in-nav.account-action,
+  .navbar-component:not(:has(#guest-header:target)) .account-menu-wrap.signed-in-nav {
     display: flex !important;
+  }
+  .navbar-component .account-menu-wrap {
+    margin-left: auto;
+  }
+  .navbar-component .account-menu-trigger {
+    display: flex;
+  }
+  .navbar-component .account-dropdown {
+    top: calc(100% + 10px);
+    right: 0;
+    width: min(220px, calc(100vw - 24px));
   }
 }

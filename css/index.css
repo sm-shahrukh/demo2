@@ -3774,6 +3774,7 @@ footer .footer-logo-brand {
 }
 .shared-navbar-frame {
   height: 96px;
+  overflow: visible !important;
 }
 .shared-footer-frame {
   height: 248px;

@@ -854,6 +854,66 @@ textarea:focus {
 }
 
 /* Shared component frames use the same fixed responsive height on every page. */
+.account-dropdown {
+  box-sizing: border-box;
+  width: 220px;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: none;
+  overflow: visible;
+}
+.account-dropdown[hidden] {
+  display: none;
+}
+.account-dropdown:not([hidden]) {
+  display: block;
+}
+.account-dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.account-dropdown a .bi {
+  width: 18px;
+  color: var(--color-primary);
+  font-size: 16px;
+  text-align: center;
+}
+.account-dropdown a:hover,
+.account-dropdown a:focus-visible {
+  background: var(--color-selected-bg);
+  color: var(--color-accent);
+}
+.account-dropdown-logout {
+  margin-top: 5px;
+  border: 0;
+  border-radius: 8px !important;
+  background: var(--color-primary) !important;
+  color: #ffffff !important;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+.account-dropdown-logout:hover,
+.account-dropdown-logout:focus-visible {
+  background: var(--color-accent) !important;
+  color: #ffffff !important;
+  transform: translateX(2px);
+}
+.account-dropdown-logout .bi,
+.account-dropdown-logout:hover .bi,
+.account-dropdown-logout:focus-visible .bi {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
 .shared-navbar-frame,
 .shared-footer-frame {
   display: block;
@@ -862,6 +922,7 @@ textarea:focus {
 }
 .shared-navbar-frame {
   height: 96px;
+  overflow: visible !important;
 }
 iframe.shared-navbar-frame,
 .booking-page > iframe.booking-header-frame {
