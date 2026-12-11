@@ -53,8 +53,18 @@
 }
 
 .hc-pay-option.is-selected .hc-pay-icon {
-  background: var(--gradient-3);
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-on-primary, #ffffff);
+}
+
+.hc-pay-option.is-selected .hc-pay-icon > i {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+
+.hotel-flow-page .hf-btn-primary > .bi {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
 }
 
 .hc-pay-info-box {

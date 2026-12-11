@@ -127,16 +127,41 @@
   gap: 20px;
 }
 .policy-card {
-  padding: 22px;
+  position: relative;
+  padding: 56px 22px 22px;
   background: linear-gradient(135deg, #ffffff 0%, #f7f9fe 100%);
   border: 1px solid var(--color-border);
-  border-top: 3px solid var(--color-primary);
+  border-top: 3px solid var(--color-brand-blue-light);
   border-radius: 14px;
   box-shadow: var(--shadow-card);
 }
 .policy-card.is-accent-top {
   border-top-color: var(--color-accent);
   background: linear-gradient(135deg, #ffffff 0%, #fff7f9 100%);
+}
+.policy-card-ribbon {
+  position: absolute;
+  top: 0;
+  left: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 7px;
+  border-radius: 0 0 11px 11px;
+  background: linear-gradient(115deg, var(--color-brand-blue-light), var(--color-primary));
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--color-primary) 18%, transparent);
+  color: #ffffff;
+  font-size: var(--font-size-flight-micro);
+  font-weight: 700;
+}
+.policy-card-ribbon--red {
+  background: linear-gradient(115deg, var(--color-brand-red), var(--color-brand-red-dark));
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--color-brand-red) 20%, transparent);
+}
+.policy-card-ribbon .bi {
+  color: #ffffff !important;
+  background-image: none !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
 .policy-card-head {
   display: flex;
@@ -179,10 +204,19 @@
   flex-direction: column;
   gap: 5px;
 }
-.policy-field span {
+.policy-field > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: var(--font-size-flight-caption);
   font-weight: 600;
   color: var(--color-primary);
+}
+.policy-field > span .bi {
+  flex: 0 0 auto;
+  color: var(--color-primary) !important;
+  background-image: none !important;
+  -webkit-text-fill-color: var(--color-primary) !important;
 }
 .policy-field input {
   width: 100%;
@@ -357,12 +391,20 @@
   margin-bottom: 10px;
 }
 .certificate-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 3px 10px;
-  border-radius: 6px;
-  background: var(--color-accent);
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(115deg, var(--color-brand-red), var(--color-brand-red-dark));
   color: white;
   font-size: 11px;
   font-weight: 700;
+}
+.certificate-badge .bi {
+  color: #ffffff !important;
+  background-image: none !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
 .certificate-code {
   color: #b1c5ff;
@@ -371,6 +413,7 @@
 }
 .certificate-header h3 {
   margin: 0 0 2px;
+  color: #ffffff;
   font-size: var(--font-size-flight-title);
   font-weight: 800;
 }
@@ -430,22 +473,27 @@
   border-radius: 12px;
   background: white;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 15px;
   font-size: 13px;
   color: var(--color-primary);
 }
 .trust-signal-item {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
 }
 .trust-signal-item .bi {
-  font-size: 17px;
-  color: var(--color-primary);
+  flex: 0 0 auto;
+  font-size: 15px;
+  color: var(--color-primary) !important;
+  background-image: none !important;
+  -webkit-text-fill-color: var(--color-primary) !important;
 }
 .trust-signal-item .bi-shield-check {
-  color: #15803d;
+  color: #15803d !important;
+  -webkit-text-fill-color: #15803d !important;
 }
 
 .policy-bottom-bar {

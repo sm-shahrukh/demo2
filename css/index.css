@@ -4550,25 +4550,30 @@ body:has(#service-hotels:checked) .service-dock label[for="service-hotels"] > sp
 #hotel-mode-apartment:checked
   ~ .hotel-stay-modes
   label[for="hotel-mode-apartment"] {
-  background: var(--color-selected-bg);
+  background: var(--gradient-3);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-5);
+  color: #fff;
   font-weight: var(--font-weight-700);
 }
-#hotel-mode-hotel:checked
-  ~ .hotel-stay-modes
-  label[for="hotel-mode-hotel"]:before,
-#hotel-mode-resort:checked
-  ~ .hotel-stay-modes
-  label[for="hotel-mode-resort"]:before,
-#hotel-mode-apartment:checked
-  ~ .hotel-stay-modes
-  label[for="hotel-mode-apartment"]:before {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  box-shadow: var(--shadow-4);
+.hotel-stay-modes label {
+  padding: 8px 18px;
+  transition: background 160ms ease, box-shadow 160ms ease, color 160ms ease;
 }
-.hotel-form > input[type="radio"]:focus-visible ~ .hotel-stay-modes {
+.hotel-stay-modes label:before {
+  display: none;
+}
+#hotel-mode-hotel:focus-visible
+  ~ .hotel-stay-modes
+  label[for="hotel-mode-hotel"],
+#hotel-mode-resort:focus-visible
+  ~ .hotel-stay-modes
+  label[for="hotel-mode-resort"],
+#hotel-mode-apartment:focus-visible
+  ~ .hotel-stay-modes
+  label[for="hotel-mode-apartment"] {
   outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 .hotel-fields {
   display: grid;
@@ -5134,13 +5139,22 @@ body:has(#service-insurance:checked)
   position: relative;
 }
 .insurance-modes label:has(input:checked) {
-  background: var(--color-selected-bg);
+  background: var(--gradient-3);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-5);
+  color: #fff;
   font-weight: var(--font-weight-700);
 }
-.insurance-modes label:has(input:checked):before {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  box-shadow: var(--shadow-4);
+.insurance-modes label:before {
+  display: none;
+}
+.insurance-modes label {
+  padding: 8px 18px;
+  transition: background 160ms ease, box-shadow 160ms ease, color 160ms ease;
+}
+.insurance-modes label:has(input:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
 }
 .insurance-fields {
   display: grid;

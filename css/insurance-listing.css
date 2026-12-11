@@ -1,6 +1,8 @@
-/* Insurance listing page styles matching the Sparrow design system and demo layout. */
+/* Insurance Listing page matching Sparrow Flights theme.css & Demo design */
+
 .insurance-listing-page .container {
   width: 100%;
+  box-sizing: border-box;
   margin-inline: auto;
   padding-inline: 12px;
 }
@@ -10,6 +12,11 @@
 @media (min-width: 1200px) { .insurance-listing-page .container { max-width: 1140px; } }
 @media (min-width: 1400px) { .insurance-listing-page .container { max-width: 1320px; } }
 
+.insurance-listing-page .results-main {
+  padding-bottom: 48px;
+}
+
+/* Existing Search Form Shell & Trip Dock (Preserved) */
 .insurance-listing-page .insurance-stay-tabs {
   display: flex;
   min-height: 64px;
@@ -20,7 +27,7 @@
 }
 .insurance-listing-page .insurance-stay-tabs .dock-service {
   min-width: 0;
-  padding: 10px 12px;
+  padding: 10px 14px;
   cursor: pointer;
 }
 .insurance-listing-page .insurance-stay-tabs input {
@@ -32,463 +39,634 @@
   font-weight: 700;
   border-bottom: 3px solid var(--color-accent);
 }
-
 .insurance-listing-page .insurance-search-panel {
-  position: relative;
   display: block;
-  padding: 22px 22px 42px !important;
+  position: relative;
   background: white;
   border-radius: 12px;
   box-shadow: var(--shadow-card);
+  padding: 22px 22px 42px !important;
 }
-.insurance-listing-page .insurance-fields > .journey-cell {
+.insurance-listing-page .insurance-fields {
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr 1fr 1fr 1fr;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: white;
+}
+.insurance-listing-page .insurance-fields .journey-cell {
   display: flex;
   flex-direction: column;
   justify-content: center;
   min-width: 0;
+  padding: 12px 14px;
+  border: 0;
+  border-right: 1px solid var(--color-border);
+  background: transparent;
+  cursor: pointer;
 }
-.insurance-listing-page .insurance-fields > .journey-cell > small {
+.insurance-listing-page .insurance-fields .journey-cell:last-child {
+  border-right: 0;
+}
+.insurance-listing-page .insurance-fields .journey-cell:hover,
+.insurance-listing-page .insurance-fields .journey-cell[aria-expanded="true"] {
+  background: var(--color-field-hover);
+}
+.insurance-listing-page .insurance-fields .journey-cell small {
   color: var(--color-label);
-  font-size: var(--font-size-16px);
-}
-.insurance-listing-page .insurance-fields > .journey-cell > strong {
-  margin: 9px 0 5px;
-  color: var(--color-primary);
-  font-size: var(--font-size-28px);
-  font-weight: var(--font-weight-800);
-  line-height: var(--line-height-1-2);
-}
-.insurance-listing-page .insurance-fields > .journey-cell > strong span {
-  font-size: var(--font-size-19px);
-  font-weight: var(--font-weight-normal);
-}
-.insurance-listing-page .insurance-fields > .journey-cell > span {
-  color: var(--color-muted);
   font-size: var(--font-size-flight-caption);
+  font-weight: 600;
+}
+.insurance-listing-page .insurance-fields .journey-cell strong {
+  margin: 6px 0 4px;
+  color: var(--color-primary);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.insurance-listing-page .insurance-fields .journey-cell strong span {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-text);
+}
+.insurance-listing-page .insurance-fields .journey-cell > span {
+  font-size: var(--font-size-flight-micro);
 }
 .insurance-listing-page .search-floating-cta {
-  position: absolute;
-  left: 50%;
-  bottom: -21px;
-  transform: translateX(-50%);
-  z-index: 2;
-}
-.insurance-listing-page .search-floating-cta .btn {
-  min-width: 210px;
-  padding: 10px 26px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  box-shadow: 0 8px 18px rgba(29, 58, 120, 0.24);
-}
-
-/* 7-option duration & premium quick-compare strip */
-.duration-strip {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 38px;
-  margin-bottom: 22px;
-  padding: 8px 10px;
-  background: white;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(20, 42, 80, 0.06);
-}
-.duration-strip > .duration-nav-icon {
-  flex: 0 0 28px;
-  display: grid;
-  place-items: center;
-  color: var(--color-muted);
-  font-size: 18px;
-}
-.duration-options {
-  display: grid;
-  flex: 1;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
-  min-width: 0;
-}
-.duration-option {
-  min-width: 0;
-  padding: 8px 6px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--color-primary);
-  text-align: center;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-}
-.duration-option:hover {
-  background: var(--color-selected-bg);
-}
-.duration-option[aria-pressed="true"] {
-  border-color: rgba(29, 58, 120, 0.32);
-  background: linear-gradient(180deg, #edf2fa 0%, #f7f9fd 100%);
-}
-.duration-option span {
-  display: block;
-  font-size: var(--font-size-flight-caption);
-  color: var(--color-muted);
-}
-.duration-option[aria-pressed="true"] span {
-  color: var(--color-primary);
-  font-weight: 600;
-}
-.duration-option strong {
-  display: block;
-  margin-top: 2px;
-  font-size: var(--font-size-flight-small);
-  font-weight: 700;
-  color: var(--color-primary);
-  font-variant-numeric: tabular-nums;
-}
-
-.insurance-listing-page .listing-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 12px;
-}
-.insurance-listing-page .insurance-results-status {
-  margin: 0;
-  color: var(--color-muted);
-  font-size: var(--font-size-flight-caption);
-  font-weight: 600;
-}
-.insurance-listing-page .btn {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  cursor: pointer;
-  text-decoration: none;
+  margin-top: 16px;
+  margin-bottom: -62px;
 }
-.insurance-listing-page .btn-primary {
-  border-color: var(--color-primary);
+.insurance-listing-page .search-floating-cta .btn-primary {
+  min-height: 44px;
+  padding: 10px 28px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   background: var(--gradient-3);
-  color: white;
-}
-.insurance-listing-page .btn-outline-primary {
-  padding: 8px 12px;
   border-color: var(--color-primary);
-  background: white;
-  color: var(--color-primary);
+  box-shadow: var(--shadow-5);
 }
-.insurance-listing-page .mobile-filter-trigger,
-.insurance-listing-page .mobile-filter-done {
+.insurance-listing-page .insurance-search-error {
+  margin: 10px 0 0;
+  color: var(--color-accent);
+  font-size: var(--font-size-flight-caption);
+  font-weight: 600;
+}
+.insurance-listing-page .insurance-search-error:empty {
   display: none;
 }
 
-.insurance-listing-page .filter-panel {
-  box-shadow: var(--shadow-card);
-}
-.insurance-listing-page .filter-heading h2 {
-  font-size: var(--font-size-flight-title);
-}
-.insurance-listing-page .filter-group {
-  min-width: 0;
+/* Search Picker Dialog Popups */
+.insurance-listing-popup {
+  position: fixed;
+  inset: auto;
+  z-index: 1200;
+  width: min(350px, calc(100vw - 32px));
+  max-height: min(70vh, 520px);
+  overflow: auto;
   margin: 0;
-  border: 0;
-  border-top: 1px solid var(--color-divider);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-popup);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-popup);
 }
-.insurance-listing-page .filter-group legend,
-.insurance-listing-page .filter-group > label:first-child {
-  display: block;
-  float: none;
-  width: auto;
-  margin: 0 0 8px;
-  font-size: var(--font-size-flight-body);
-  font-weight: 600;
-}
-.insurance-listing-page .filter-group label:not(:first-child) {
+.insurance-listing-popup::backdrop { background: transparent; }
+.insurance-picker-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 7px;
-  min-height: 36px;
-  font-size: var(--font-size-flight-filter);
-  cursor: pointer;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
 }
-.insurance-listing-page .filter-group label .filter-check-label {
+.insurance-picker-heading h2 {
+  margin: 0;
+  font-size: var(--font-size-dropdown-heading);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+.insurance-picker-close,
+.insurance-picker-month button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 22px;
+  line-height: 1;
+}
+.insurance-picker-body {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+}
+.insurance-picker-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-dropdown-item);
+  background: white;
+  color: var(--color-primary);
+  text-align: left;
+  font-weight: 600;
+}
+.insurance-picker-option:hover,
+.insurance-picker-option[aria-pressed="true"] {
+  background: var(--color-selected-bg);
+  border-color: var(--color-primary);
+}
+.insurance-picker-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.insurance-picker-weekdays,
+.insurance-picker-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.insurance-picker-weekdays span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+.insurance-picker-day {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.insurance-picker-day:hover:not(:disabled) { background: var(--color-selected-bg); }
+.insurance-picker-day[aria-pressed="true"] { background: var(--color-primary); color: white; }
+.insurance-picker-day:disabled { opacity: 0.35; cursor: not-allowed; }
+.insurance-picker-selects {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.insurance-picker-selects select {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  color: var(--color-primary);
+  font-weight: 600;
+  background: white;
+}
+
+/* Updated Demo Layout (below Search Form) */
+.ins-main-grid {
+  margin-top: 34px;
+}
+
+/* 3-Tab Sort Bar */
+.ins-sort-tab {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.ins-sort-tab:hover {
+  background: var(--color-field-hover);
+}
+.ins-sort-tab.is-active {
+  border: 2px solid var(--color-primary);
+  background: var(--color-fare-selected);
+}
+.ins-sort-tab .bi {
+  font-size: 20px;
+  color: var(--color-muted);
+}
+.ins-sort-tab.is-active .bi {
+  color: var(--color-primary);
+}
+.ins-sort-tab strong {
+  display: block;
+  font-size: var(--font-size-flight-caption);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+.ins-sort-tab small {
+  display: block;
+  font-size: var(--font-size-flight-micro);
+  color: var(--color-muted);
+}
+
+/* Card-View Surfaces matching theme.css */
+.ins-card-view {
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.ins-card-view--blue {
+  background: linear-gradient(135deg, #ffffff 0%, #f7f9fe 100%);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-brand-blue-light);
+}
+.ins-card-view--red {
+  background: linear-gradient(135deg, #ffffff 0%, #fff7f9 100%);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
+}
+.ins-form-section {
+  position: relative;
+  padding-top: 56px !important;
+}
+.ins-section-ribbon {
+  position: absolute;
+  top: 0;
+  left: 22px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  padding: 5px 12px 7px;
+  border-radius: 0 0 11px 11px;
+  background: linear-gradient(115deg, var(--color-brand-blue-light), var(--color-primary));
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--color-primary) 18%, transparent);
+  color: #ffffff;
+  font-size: var(--font-size-flight-micro);
+  font-weight: 700;
 }
-.insurance-listing-page .filter-price-hint {
-  color: var(--color-muted);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
+.ins-section-ribbon--red {
+  background: linear-gradient(115deg, var(--color-brand-red), var(--color-brand-red-dark));
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--color-brand-red) 20%, transparent);
 }
-.insurance-listing-page .filter-group input[type="radio"],
-.insurance-listing-page .filter-group input[type="checkbox"],
-.insurance-listing-page .filter-group input[type="range"] {
-  accent-color: var(--color-primary);
-}
-.insurance-listing-page .filter-group input[type="search"] {
-  width: 100%;
-  padding: 9px 10px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-}
-.insurance-listing-page .filter-group input[type="range"] {
-  width: 100%;
+.ins-section-ribbon .bi {
+  color: #ffffff !important;
+  background-image: none !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
 
-.insurance-listing-page .sort-options .bi {
-  color: var(--color-primary);
-  font-size: 19px;
-}
-.insurance-listing-page .sort-options label > span {
-  display: grid;
-  gap: 3px;
-}
-.insurance-listing-page .sort-options input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-.insurance-card[hidden],
-.insurance-listing-page .empty-results[hidden] {
-  display: none !important;
-}
-
-.flight-results-page.insurance-listing-page .insurance-card.itinerary-one {
-  background: linear-gradient(135deg, #ffffff 0%, #f3f7fd 58%, #e8effb 100%) !important;
-}
-.flight-results-page.insurance-listing-page .insurance-card.itinerary-round {
-  background: linear-gradient(135deg, #ffffff 0%, #fff5f7 58%, #fdecef 100%) !important;
-}
-.flight-results-page.insurance-listing-page .insurance-card > .card-topline:not(.card-leg-heading) {
-  padding-left: 160px;
-}
-
-.insurance-card-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 200px;
-  gap: 20px;
-  align-items: center;
-  padding: 18px 20px;
-}
-.insurance-card-header {
+.ins-ribbon-strip {
+  padding: 0 22px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
 }
-.insurance-monogram {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  background: var(--color-selected-bg);
-  border: 1px solid var(--color-border);
-  color: var(--color-primary);
-  font-size: var(--font-size-flight-small);
-  font-weight: 800;
+.ins-ribbon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 7px;
+  font-size: var(--font-size-flight-micro);
+  font-weight: 700;
+  border-radius: 0 0 11px 11px;
+  background: linear-gradient(115deg, var(--color-brand-blue-light), var(--color-primary));
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--color-primary) 18%, transparent);
+  color: #ffffff;
 }
-.insurance-monogram.is-red {
-  color: var(--color-accent);
+.ins-ribbon-badge .bi {
+  color: #ffffff !important;
+  background-image: none !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
-.insurance-info h3 {
-  margin: 0 0 2px;
-  font-size: var(--font-size-flight-title);
-  font-weight: 800;
-  color: var(--color-primary);
-}
-.insurance-provider-name {
-  margin: 0;
-  color: var(--color-muted);
-  font-size: var(--font-size-flight-caption);
-}
-.insurance-rating-pill {
-  margin-left: auto;
+.ins-rating-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: var(--font-size-flight-caption);
-  color: var(--color-muted);
+  padding-top: 6px;
 }
-.insurance-rating-pill strong {
-  display: inline-block;
-  padding: 3px 9px;
-  border-radius: 6px;
+.ins-rating-score {
   background: var(--color-primary);
   color: #ffffff;
-  font-size: var(--font-size-flight-caption);
+  font-size: 12px;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border-radius: 5px;
 }
 
-/* Dotted coverage timeline matching the demo */
-.coverage-timeline {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+.ins-monogram {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-fare-selected);
+  color: var(--color-primary);
+  font-weight: 800;
+  font-size: 15px;
+  display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 6px 0 12px;
+  justify-content: center;
+  flex-shrink: 0;
 }
-.coverage-timeline-date strong {
-  display: block;
+
+.ins-dates-timeline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ins-timeline-date {
   font-size: var(--font-size-flight-time);
   font-weight: 800;
   color: var(--color-primary);
   font-variant-numeric: tabular-nums;
+  margin: 0;
 }
-.coverage-timeline-date small {
-  display: block;
-  font-size: var(--font-size-flight-caption);
-  color: var(--color-muted);
-}
-.coverage-timeline-track {
+.ins-timeline-connector {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  min-width: 90px;
 }
-.coverage-timeline-track span {
-  font-size: var(--font-size-flight-caption);
-  color: var(--color-muted);
-}
-.coverage-timeline-line {
+.ins-timeline-line-row {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 6px;
-  width: 100%;
 }
-.coverage-timeline-dot {
+.ins-timeline-dot {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
-  background: var(--color-border);
-  flex: 0 0 auto;
+  border-radius: 9999px;
+  background: var(--color-border-focus);
 }
-.coverage-timeline-dashes {
+.ins-timeline-dash {
   flex: 1;
   border-top: 1px dashed var(--color-border);
 }
-.coverage-timeline-line .bi {
-  color: var(--color-primary);
-  font-size: 16px;
-}
 
-.insurance-limits-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 20px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(184, 201, 231, 0.55);
-  font-size: var(--font-size-flight-caption);
-  color: var(--color-muted);
-}
-.insurance-limits-row strong {
-  color: var(--color-primary);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.insurance-price {
+.ins-price-col {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
+  align-items: flex-start;
   gap: 4px;
-  padding-left: 20px;
-  border-left: 1px dashed var(--color-border);
-  text-align: right;
 }
-.insurance-price > strong {
-  font-size: var(--font-size-flight-price);
-  line-height: 1.2;
-  color: var(--color-primary);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.insurance-price > strong small {
-  font-size: var(--font-size-flight-caption);
-  font-weight: 400;
-  color: var(--color-muted);
-}
-.insurance-price > span {
-  color: var(--color-muted);
-  font-size: var(--font-size-flight-caption);
-}
-.insurance-price .select-plan-btn {
-  margin-top: 8px;
-  padding: 10px 18px;
-  font-size: var(--font-size-button);
-  font-weight: 700;
-  white-space: nowrap;
+@media (min-width: 768px) {
+  .ins-price-col {
+    border-left: 1px solid var(--color-border);
+    padding-left: 22px;
+    align-items: flex-end;
+    text-align: right;
+  }
 }
 
-.insurance-card-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 20px;
-  padding: 10px 20px;
-  border-top: 1px solid var(--color-border);
-  background: linear-gradient(90deg, rgba(237, 242, 250, 0.65) 0%, #ffffff 50%, rgba(237, 242, 250, 0.65) 100%);
-  font-size: var(--font-size-flight-caption);
+.ins-benefits-grid {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 14px 16px;
 }
-.insurance-perks-list {
+.ins-benefit-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--color-feature-border);
+  font-size: var(--font-size-flight-micro);
+}
+.ins-benefit-row.is-last {
+  border-bottom: 0;
+}
+.ins-benefit-val {
+  font-weight: 700;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  flex-shrink: 0;
+}
+.ins-benefit-val.is-unlimited {
+  color: #14532d;
+}
+
+.ins-card-footer-strip {
+  background: var(--color-feature-bg);
+  border-top: 1px solid var(--color-border);
+  padding: 10px 22px;
+  font-size: var(--font-size-flight-micro);
+}
+.ins-card-footer-strip .bi {
+  color: var(--color-primary) !important;
+  background-image: none !important;
+  -webkit-text-fill-color: var(--color-primary) !important;
+}
+.ins-card-footer-strip .bi-shield-check {
+  color: #14532d !important;
+  -webkit-text-fill-color: #14532d !important;
+}
+
+/* Numbered Form Sections (01, 02, 03) */
+.ins-step-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(237, 28, 46, 0.35);
+  background: #fff0f1;
+  color: var(--color-accent);
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ins-field-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-flight-caption);
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 5px;
+}
+.ins-field-label .bi {
+  flex: 0 0 auto;
+  color: var(--color-primary) !important;
+  background-image: none !important;
+  -webkit-text-fill-color: var(--color-primary) !important;
+}
+.ins-input,
+.ins-select {
+  width: 100%;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 9px 12px;
+  font-size: var(--font-size-flight-caption);
+  color: var(--color-primary);
+}
+.ins-input:focus,
+.ins-select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(29, 58, 120, 0.14);
+}
+.ins-input[readonly] {
+  background: var(--color-feature-bg);
   color: var(--color-muted);
 }
-.insurance-perks-list .positive {
-  color: #19763a;
-  font-weight: 700;
+
+.ins-family-block {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 16px;
 }
-.insurance-schedule-link {
+
+/* Individual / Family Mode Toggle Pill */
+.ins-mode-switch {
+  display: inline-flex;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  padding: 4px;
+  gap: 4px;
+}
+.insurance-listing-page .ins-mode-btn {
+  border-radius: 9999px;
+  padding: 6px 14px;
+  font-size: var(--font-size-flight-micro);
+  font-weight: 700;
+  color: var(--color-muted);
+  background: transparent;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.insurance-listing-page .ins-mode-btn.is-active {
+  background: var(--gradient-3);
+  color: #ffffff;
+}
+.insurance-listing-page .ins-mode-btn.is-active .bi {
+  color: #ffffff !important;
+  background-image: none !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Buttons overriding index.css button:not(.btn) */
+.insurance-listing-page .ins-btn-primary {
+  background: var(--gradient-3);
+  border: 1px solid var(--color-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: var(--font-size-button-desktop);
+  border-radius: var(--radius-control);
+  padding: 10px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: var(--shadow-5);
+  cursor: pointer;
+}
+.insurance-listing-page .ins-btn-primary:hover {
+  background: var(--gradient-3);
+  filter: brightness(1.06);
+  color: #ffffff;
+}
+.insurance-listing-page .ins-btn-outline {
+  background: var(--color-surface);
+  border: 1px solid var(--color-primary);
   color: var(--color-primary);
   font-weight: 700;
-  text-decoration: none;
+  font-size: var(--font-size-flight-caption);
+  border-radius: var(--radius-control);
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
 }
-.insurance-schedule-link:hover {
-  text-decoration: underline;
+.insurance-listing-page .ins-btn-outline:hover {
+  background: var(--color-field-hover);
+}
+
+/* Sticky Dark-Header Policy Summary Sidebar */
+.ins-sidebar-sticky {
+  position: sticky;
+  top: 24px;
+}
+.ins-sidebar-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.ins-sidebar-header {
+  background: linear-gradient(105deg, var(--color-brand-blue-dark), var(--color-brand-blue));
+  color: #ffffff;
+  padding: 20px 22px;
+}
+.ins-sidebar-rec-pill {
+  background: var(--color-accent);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 9999px;
+}
+.ins-sidebar-breakdown {
+  background: linear-gradient(135deg, var(--color-feature-bg) 0%, var(--color-fare-selected) 100%);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.ins-trust-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
 }
 
 @media (max-width: 991px) {
-  .duration-options {
-    min-width: 640px;
+  .insurance-listing-page .insurance-fields {
+    grid-template-columns: repeat(2, 1fr);
   }
-  .duration-strip {
-    overflow-x: auto;
+  .insurance-listing-page .insurance-fields .journey-cell {
+    border-bottom: 1px solid var(--color-border);
   }
-  .insurance-card-body {
-    grid-template-columns: 1fr;
+  .insurance-listing-page .insurance-fields .journey-cell:nth-child(2n),
+  .insurance-listing-page .insurance-fields .journey-cell:last-child {
+    border-right: 0;
   }
-  .insurance-price {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    padding-left: 0;
-    padding-top: 14px;
-    border-left: 0;
-    border-top: 1px dashed var(--color-border);
-    text-align: left;
+  .insurance-listing-page .insurance-fields .journey-cell:last-child {
+    grid-column: span 2;
+    border-bottom: 0;
   }
-  .insurance-listing-page .mobile-filter-trigger,
-  .insurance-listing-page .mobile-filter-done {
-    display: inline-flex;
+  .ins-sidebar-sticky {
+    position: static;
   }
 }
+
 @media (max-width: 575px) {
-  .insurance-rating-pill {
-    margin-left: 0;
-    width: 100%;
+  .insurance-listing-page .insurance-fields {
+    grid-template-columns: 1fr;
   }
-  .coverage-timeline {
-    gap: 10px;
+  .insurance-listing-page .insurance-fields .journey-cell {
+    border-right: 0;
+  }
+  .insurance-listing-page .insurance-fields .journey-cell:last-child {
+    grid-column: span 1;
   }
 }

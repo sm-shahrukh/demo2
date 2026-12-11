@@ -137,6 +137,7 @@
         <form id="policy-checkout-form" class="policy-form-stack">
           <!-- Step 01 -->
           <section id="step-travellers" class="policy-card">
+            <span class="policy-card-ribbon"><i class="bi bi-person-vcard" aria-hidden="true"></i>Traveller details</span>
             <div class="policy-card-head">
               <span class="policy-card-step">01</span>
               <div>
@@ -147,23 +148,23 @@
 
             <div class="policy-form-grid">
               <label class="policy-field">
-                <span>Primary traveller full name</span>
+                <span><i class="bi bi-person" aria-hidden="true"></i>Primary traveller full name</span>
                 <input type="text" value="Ali Ahmed" required />
               </label>
               <label class="policy-field">
-                <span>Passport number</span>
+                <span><i class="bi bi-person-vcard" aria-hidden="true"></i>Passport number</span>
                 <input type="text" value="PK8492014" required />
               </label>
               <label class="policy-field">
-                <span>Date of birth</span>
+                <span><i class="bi bi-calendar3" aria-hidden="true"></i>Date of birth</span>
                 <input type="text" id="checkout-dob" value="14 Aug 1995" required />
               </label>
               <label class="policy-field">
-                <span>Mobile number</span>
+                <span><i class="bi bi-telephone" aria-hidden="true"></i>Mobile number</span>
                 <input type="tel" value="+92 300 4829104" inputmode="tel" required />
               </label>
               <label class="policy-field is-full">
-                <span>Policy delivery email</span>
+                <span><i class="bi bi-envelope" aria-hidden="true"></i>Policy delivery email</span>
                 <div class="policy-input-icon-wrap">
                   <i class="bi bi-envelope" aria-hidden="true"></i>
                   <input type="email" value="ali.ahmed@sparrow.pk" inputmode="email" required />
@@ -183,6 +184,7 @@
 
           <!-- Step 02 -->
           <section id="step-addons" class="policy-card is-accent-top">
+            <span class="policy-card-ribbon policy-card-ribbon--red"><i class="bi bi-shield-plus" aria-hidden="true"></i>Cover add-ons</span>
             <div class="policy-card-head">
               <span class="policy-card-step">02</span>
               <div>
@@ -218,6 +220,7 @@
 
           <!-- Step 03 -->
           <section id="step-payment" class="policy-card">
+            <span class="policy-card-ribbon"><i class="bi bi-credit-card" aria-hidden="true"></i>Secure payment</span>
             <div class="policy-card-head">
               <span class="policy-card-step">03</span>
               <div>
@@ -243,19 +246,19 @@
 
             <div class="policy-form-grid" id="card-payment-fields">
               <label class="policy-field is-full">
-                <span>Card number</span>
+                <span><i class="bi bi-credit-card-2-front" aria-hidden="true"></i>Card number</span>
                 <input type="text" placeholder="4532 •••• •••• 8841" inputmode="numeric" />
               </label>
               <label class="policy-field">
-                <span>Expiry date</span>
+                <span><i class="bi bi-calendar3" aria-hidden="true"></i>Expiry date</span>
                 <input type="text" placeholder="09 / 29" inputmode="numeric" />
               </label>
               <label class="policy-field">
-                <span>Security code (CVV)</span>
+                <span><i class="bi bi-shield-lock" aria-hidden="true"></i>Security code (CVV)</span>
                 <input type="password" placeholder="•••" inputmode="numeric" />
               </label>
               <label class="policy-field is-full">
-                <span>Name on card</span>
+                <span><i class="bi bi-person-vcard" aria-hidden="true"></i>Name on card</span>
                 <input type="text" value="ALI AHMED" />
               </label>
             </div>
@@ -277,7 +280,7 @@
           <div class="certificate-card">
             <div class="certificate-header">
               <div class="certificate-header-top">
-                <span class="certificate-badge" data-plan-badge>Recommended</span>
+                <span class="certificate-badge"><i class="bi bi-shield-check" aria-hidden="true"></i><span data-plan-badge>Recommended</span></span>
                 <span class="certificate-code">#<span data-plan-code>SP-CARE-100</span></span>
               </div>
               <h3 data-plan-title>Sparrow Care Comprehensive</h3>

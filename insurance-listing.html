@@ -28,47 +28,48 @@
     </section>
 
     <div class="container results-main">
+      <!-- Existing Working Insurance Search Form (Preserved) -->
       <section class="search-shell" aria-label="Search insurance plans">
         <div class="service-dock trip-dock bg-white rounded-4 shadow d-flex insurance-stay-tabs" role="group" aria-label="Trip coverage mode">
-          <label class="dock-service"><input type="radio" name="insuranceCoverage" value="Individual" form="insurance-search-form" checked /> Individual</label>
-          <label class="dock-service"><input type="radio" name="insuranceCoverage" value="Family" form="insurance-search-form" /> Family</label>
+          <label class="dock-service"><input type="radio" name="insuranceCoverage" value="Individual" form="insurance-search-form" /> Individual</label>
+          <label class="dock-service"><input type="radio" name="insuranceCoverage" value="Family" form="insurance-search-form" checked /> Family</label>
           <label class="dock-service"><input type="radio" name="insuranceCoverage" value="Student" form="insurance-search-form" /> Student</label>
         </div>
 
         <form id="insurance-search-form" class="static-booking insurance-search-panel" novalidate>
           <div class="journey-grid insurance-fields border rounded-3 position-relative" data-insurance-search>
-            <input type="hidden" id="ins-package" name="package" value="single-trip" />
+            <input type="hidden" id="ins-package" name="package" value="worldwide" />
             <button type="button" id="ins-package-trigger" class="journey-cell text-start" data-ins-picker="package" aria-haspopup="dialog" aria-expanded="false">
               <small>Package <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i></small>
-              <strong data-ins-display="package">Single Trip</strong>
+              <strong data-ins-display="package">WorldWide</strong>
               <span class="text-secondary" data-ins-caption="package">Selected package</span>
             </button>
 
-            <input type="hidden" id="ins-travel-type" name="travelType" value="schengen" />
+            <input type="hidden" id="ins-travel-type" name="travelType" value="worldwide" />
             <button type="button" id="ins-travel-type-trigger" class="journey-cell text-start" data-ins-picker="travelType" aria-haspopup="dialog" aria-expanded="false">
               <small>Travel Type <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i></small>
-              <strong data-ins-display="travelType">Schengen</strong>
+              <strong data-ins-display="travelType">International</strong>
               <span class="text-secondary" data-ins-caption="travelType">Selected region</span>
             </button>
 
-            <input type="hidden" id="ins-dob" name="dob" value="1995-08-14" />
+            <input type="hidden" id="ins-dob" name="dob" value="2008-12-16" />
             <button type="button" id="ins-dob-trigger" class="journey-cell text-start" data-ins-date="dob" aria-haspopup="dialog" aria-expanded="false">
               <small>Date of Birth <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i></small>
-              <strong data-ins-display="dob">14 <span>Aug ’95</span></strong>
-              <span class="text-secondary" data-ins-caption="dob">Monday</span>
+              <strong data-ins-display="dob">16 <span>Dec ’08</span></strong>
+              <span class="text-secondary" data-ins-caption="dob">Tuesday</span>
             </button>
 
-            <input type="hidden" id="ins-start" name="startDate" value="2026-11-24" />
+            <input type="hidden" id="ins-start" name="startDate" value="2027-01-27" />
             <button type="button" id="ins-start-trigger" class="journey-cell text-start" data-ins-date="start" aria-haspopup="dialog" aria-expanded="false">
               <small>Start Date <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i></small>
-              <strong data-ins-display="start">24 <span>Nov ’26</span></strong>
-              <span class="text-secondary" data-ins-caption="start">Tuesday</span>
+              <strong data-ins-display="start">27 <span>Jan ’27</span></strong>
+              <span class="text-secondary" data-ins-caption="start">Wednesday</span>
             </button>
 
-            <input type="hidden" id="ins-end" name="endDate" value="2026-12-01" />
+            <input type="hidden" id="ins-end" name="endDate" value="2030-01-01" />
             <button type="button" id="ins-end-trigger" class="journey-cell text-start" data-ins-date="end" aria-haspopup="dialog" aria-expanded="false">
               <small>End Date <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i></small>
-              <strong data-ins-display="end">01 <span>Dec ’26</span></strong>
+              <strong data-ins-display="end">01 <span>Jan ’30</span></strong>
               <span class="text-secondary" data-ins-caption="end">Tuesday</span>
             </button>
           </div>
@@ -79,477 +80,539 @@
         </form>
       </section>
 
-      <!-- 7-Option Duration & Premium Quick-Compare Strip -->
-      <section class="duration-strip" aria-label="Quick compare trip durations">
-        <span class="duration-nav-icon" aria-hidden="true"><i class="bi bi-chevron-left"></i></span>
-        <div class="duration-options" id="duration-options">
-          <button type="button" class="duration-option" data-days="5" aria-pressed="false"><span>5 Days</span><strong>PKR 14,200</strong></button>
-          <button type="button" class="duration-option" data-days="7" aria-pressed="false"><span>7 Days</span><strong>PKR 16,800</strong></button>
-          <button type="button" class="duration-option" data-days="8" aria-pressed="true"><span>8 Days</span><strong>PKR 18,450</strong></button>
-          <button type="button" class="duration-option" data-days="14" aria-pressed="false"><span>14 Days</span><strong>PKR 23,900</strong></button>
-          <button type="button" class="duration-option" data-days="30" aria-pressed="false"><span>30 Days</span><strong>PKR 34,500</strong></button>
-          <button type="button" class="duration-option" data-days="90" aria-pressed="false"><span>90 Days</span><strong>PKR 52,000</strong></button>
-          <button type="button" class="duration-option" data-days="365" aria-pressed="false"><span>Annual</span><strong>PKR 78,000</strong></button>
+      <!-- 2-Column Main Content + Sticky Your Cover Sidebar (Demo Design) -->
+      <div id="insurance-results" class="row g-4 align-items-start ins-main-grid">
+        <!-- Left Column: Plan Selection & Traveller Forms -->
+        <div class="col-12 col-lg-8 d-flex flex-column gap-4">
+
+          <!-- Sparrow 3-Tab Sort Bar (shown in Family / available plans mode) -->
+          <div id="sort-bar-section" class="row g-2">
+            <div class="col-12 col-sm-4">
+              <button type="button" class="ins-sort-tab is-active" data-sort-tab="recommended" aria-pressed="true">
+                <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
+                <div>
+                  <strong>Recommended</strong>
+                  <small>Our top picks for you</small>
+                </div>
+              </button>
+            </div>
+            <div class="col-12 col-sm-4">
+              <button type="button" class="ins-sort-tab" data-sort-tab="price" aria-pressed="false">
+                <i class="bi bi-tag" aria-hidden="true"></i>
+                <div>
+                  <strong>Lowest price</strong>
+                  <small>Best value plans</small>
+                </div>
+              </button>
+            </div>
+            <div class="col-12 col-sm-4">
+              <button type="button" class="ins-sort-tab" data-sort-tab="cover" aria-pressed="false">
+                <i class="bi bi-shield-check" aria-hidden="true"></i>
+                <div>
+                  <strong>Highest cover</strong>
+                  <small>Maximum medical limit</small>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Individual / Empty State Card (from insurance_listing_individual.html) -->
+          <section id="individual-empty-card" class="ins-card-view ins-card-view--red p-4 d-flex flex-column gap-3" hidden>
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+              <div>
+                <h2 class="h4 fw-bold text-primary mb-1">Pick a plan</h2>
+                <p class="mb-0 text-muted" style="font-size: 14px;">Compare the available cover for your journey.</p>
+              </div>
+              <div class="ins-mode-switch align-self-start" role="group" aria-label="Cover type">
+                <button type="button" class="ins-mode-btn is-active" data-mode-switch="Individual">
+                  <i class="bi bi-person" aria-hidden="true"></i>
+                  <span>Individual</span>
+                </button>
+                <button type="button" class="ins-mode-btn" data-mode-switch="Family">
+                  <i class="bi bi-people" aria-hidden="true"></i>
+                  <span>Family</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white border rounded-3 p-3 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2" style="border-color: var(--color-border) !important;">
+              <div class="d-flex align-items-start gap-2">
+                <i class="bi bi-info-circle-fill text-danger mt-1" aria-hidden="true"></i>
+                <p class="mb-0 text-muted" style="font-size: 14px;">
+                  No plans are available for this traveller type. Try <strong class="text-primary">Family</strong> or modify your search.
+                </p>
+              </div>
+              <button type="button" class="btn btn-link p-0 fw-bold text-primary text-decoration-underline flex-shrink-0" style="font-size: 13px;" data-bs-toggle="modal" data-bs-target="#benefitsModal">
+                Compare all benefits (limits in PKR)
+              </button>
+            </div>
+          </section>
+
+          <!-- Family Plan Card: GOLDPLUS International (from insurance_listing.html) -->
+          <section id="family-plan-card" class="ins-card-view ins-card-view--blue">
+            <div class="ins-ribbon-strip">
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                <span class="ins-ribbon-badge"><i class="bi bi-shield-check" aria-hidden="true"></i>Recommended</span>
+                <span class="small text-muted" id="plan-meta">International Travel · #SP-GOLD-100 · <span id="plan-days-label">1095</span> Days</span>
+              </div>
+              <div class="ins-rating-pill">
+                <span class="ins-rating-score">8.9</span>
+                <span class="small text-muted">Excellent · 612 claims</span>
+              </div>
+            </div>
+
+            <div class="p-4 d-flex flex-column gap-3">
+              <!-- Plan Top Summary Row + Bold Dates Timeline + Price CTA -->
+              <div class="row g-3 align-items-center pb-3 border-bottom" style="border-color: var(--color-border) !important;">
+                <div class="col-12 col-md-8 d-flex flex-column gap-3">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="ins-monogram">GP</span>
+                    <div>
+                      <h2 class="h5 fw-bold text-primary mb-0">GOLDPLUS International</h2>
+                      <p class="small text-muted mb-0">Underwritten by EFU Allianz · Worldwide (WW)</p>
+                    </div>
+                  </div>
+
+                  <!-- Bold Dates Timeline -->
+                  <div class="ins-dates-timeline">
+                    <div>
+                      <p class="ins-timeline-date" id="card-start-short">27 Jan</p>
+                      <span class="small text-muted">Cover starts</span>
+                    </div>
+                    <div class="ins-timeline-connector">
+                      <span class="small text-muted"><span id="timeline-days-label">1095 Days</span> · Excess PKR 100</span>
+                      <div class="ins-timeline-line-row">
+                        <span class="ins-timeline-dot"></span>
+                        <div class="ins-timeline-dash"></div>
+                        <i class="bi bi-shield-check text-primary" aria-hidden="true"></i>
+                        <div class="ins-timeline-dash"></div>
+                        <span class="ins-timeline-dot"></span>
+                      </div>
+                      <span class="small text-muted">Instant PDF certificate</span>
+                    </div>
+                    <div class="text-end">
+                      <p class="ins-timeline-date" id="card-end-short">01 Jan</p>
+                      <span class="small text-muted">Cover ends</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-4 ins-price-col">
+                  <p class="h3 fw-bold text-primary mb-0 tabular-nums" id="plan-price">PKR 83,950</p>
+                  <span class="small text-muted"><span id="price-meta-days">1095 days</span> · <span id="price-meta-coverage">Family</span> · taxes included</span>
+                  <button type="button" class="ins-btn-primary mt-2">
+                    <span>✓ Plan selected</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- All 15 TGS Medical & Travel Benefit Limits (in PKR) -->
+              <div>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <span class="fw-bold text-primary text-uppercase" style="font-size: 13px; letter-spacing: 0.04em;">Benefit Limits (in PKR)</span>
+                  <button type="button" class="btn btn-link p-0 fw-bold text-danger text-decoration-underline" style="font-size: 12px;" data-bs-toggle="modal" data-bs-target="#benefitsModal">
+                    Compare all benefits (limits in PKR)
+                  </button>
+                </div>
+
+                <div class="ins-benefits-grid">
+                  <div class="row g-x-4">
+                    <div class="col-12 col-md-6">
+                      <div class="ins-benefit-row">
+                        <span>Medical Expenses &amp; Hospitalization Abroad</span>
+                        <span class="ins-benefit-val">50,000 (Excess PKR 100)</span>
+                      </div>
+                      <div class="ins-benefit-row">
+                        <span>Repatriation of Mortal Remains</span>
+                        <span class="ins-benefit-val">Actual Expenses</span>
+                      </div>
+                      <div class="ins-benefit-row">
+                        <span>Repatriation of Family Member Travelling</span>
+                        <span class="ins-benefit-val">Actual Expenses</span>
+                      </div>
+                      <div class="ins-benefit-row">
+                        <span>Delivery of Medicines</span>
+                        <span class="ins-benefit-val">Actual Expenses</span>
+                      </div>
+                      <div class="ins-benefit-row">
+                        <span>Long Distance Medical Information Service</span>
+                        <span class="ins-benefit-val is-unlimited">Unlimited</span>
+                      </div>
+                      <div class="ins-benefit-row">
+                        <span>Loss of Credit Card</span>
+                        <span class="ins-benefit-val">300</span>
+                      </div>
+                      <div class="ins-benefit-row">
+                        <span>Loss of Passport</span>
+                        <span class="ins-benefit-val">300</span>
+                      </div>
+                      <div class="ins-benefit-row is-last">
+                        <span>Compensation for In-Flight Loss of Checked in Baggage</span>
+                        <span class="ins-benefit-val">400</span>
+                      </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <div class="ins-benefit-row">
+                        <span>Accidental Death</span>
+                        <span class="ins-benefit-val">10,000</span>
+                      </div>
+                      <div class="ins-benefit-row">
+                        <span>Transport or Repatriation (Illness / Accident)</span>
+                        <span class="ins-benefit-val">Actual Expenses</span>
+                      </div>
+                      <div class="ins-benefit-row">
+                        <span>Emergency Dental Care</span>
+                        <span class="ins-benefit-val">600</span>
+                      </div>
+                      <div class="ins-benefit-row">
+                        <span>Travel of One Immediate Family Member</span>
+                        <span class="ins-benefit-val">100/Day Max 1,000</span>
+                      </div>
+                      <div class="ins-benefit-row">
+                        <span>Relay of Urgent Messages</span>
+                        <span class="ins-benefit-val is-unlimited">Unlimited</span>
+                      </div>
+                      <div class="ins-benefit-row">
+                        <span>Medical Referral / Local Specialist</span>
+                        <span class="ins-benefit-val">Actual Expenses</span>
+                      </div>
+                      <div class="ins-benefit-row is-last">
+                        <span>Delayed Departure</span>
+                        <span class="ins-benefit-val">300</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ins-card-footer-strip d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                <span class="fw-bold" style="color: #14532d;"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Worldwide visa compliant</span>
+                <span class="text-muted"><i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>Instant PDF certificate</span>
+                <span class="text-muted"><i class="bi bi-headset me-1" aria-hidden="true"></i>24/7 global assistance</span>
+              </div>
+              <span class="fw-bold text-primary">Coverage schedule <i class="bi bi-arrow-down-short" aria-hidden="true"></i></span>
+            </div>
+          </section>
+
+          <!-- Section 01: Insured Person -->
+          <section class="ins-card-view ins-card-view--blue ins-form-section p-4 d-flex flex-column gap-3">
+            <span class="ins-section-ribbon"><i class="bi bi-person-vcard" aria-hidden="true"></i>Traveller details</span>
+            <div class="d-flex align-items-center gap-2">
+              <span class="ins-step-circle">01</span>
+              <div>
+                <h2 class="h5 fw-bold text-primary mb-0">Insured person</h2>
+                <p class="small text-muted mb-0">Enter names and documents exactly as they appear on passports.</p>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-12 col-sm-6 col-lg-4">
+                <label for="insured-name" class="ins-field-label"><i class="bi bi-person" aria-hidden="true"></i>Full name</label>
+                <input id="insured-name" type="text" value="Ali Ahmed" class="ins-input" />
+              </div>
+              <div class="col-12 col-sm-6 col-lg-4">
+                <label for="insured-dob" class="ins-field-label"><i class="bi bi-calendar3" aria-hidden="true"></i>Date of birth</label>
+                <input id="insured-dob" type="text" value="16 Dec 2008" class="ins-input tabular-nums" />
+              </div>
+              <div class="col-12 col-sm-6 col-lg-4">
+                <label for="insured-passport" class="ins-field-label"><i class="bi bi-person-vcard" aria-hidden="true"></i>Passport number</label>
+                <input id="insured-passport" type="text" value="AB9283741" class="ins-input font-monospace" />
+              </div>
+
+              <div class="col-12 col-sm-6 col-lg-4">
+                <label for="insured-cnic" class="ins-field-label"><i class="bi bi-person-badge" aria-hidden="true"></i>CNIC</label>
+                <input id="insured-cnic" type="text" value="42101-8472910-3" class="ins-input font-monospace" />
+              </div>
+              <div class="col-12 col-sm-6 col-lg-4">
+                <label for="insured-email" class="ins-field-label"><i class="bi bi-envelope" aria-hidden="true"></i>Email</label>
+                <input id="insured-email" type="email" value="ali.ahmed@sparrow.pk" class="ins-input" />
+              </div>
+              <div class="col-12 col-sm-6 col-lg-4">
+                <label for="insured-mobile" class="ins-field-label"><i class="bi bi-telephone" aria-hidden="true"></i>Mobile number</label>
+                <input id="insured-mobile" type="tel" value="+92 300 4128910" class="ins-input tabular-nums" />
+              </div>
+
+              <div class="col-12 col-sm-6 col-lg-4">
+                <label for="insured-country" class="ins-field-label"><i class="bi bi-globe" aria-hidden="true"></i>Destination country</label>
+                <select id="insured-country" class="ins-select">
+                  <option value="United Arab Emirates" selected>United Arab Emirates</option>
+                  <option value="Saudi Arabia">Saudi Arabia</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="United States">United States</option>
+                </select>
+              </div>
+              <div class="col-12 col-sm-6 col-lg-8">
+                <label for="insured-address" class="ins-field-label"><i class="bi bi-geo-alt" aria-hidden="true"></i>Address</label>
+                <input id="insured-address" type="text" value="House 14, Street 6, Clifton Block 5, Karachi" class="ins-input" />
+              </div>
+
+              <div class="col-12">
+                <label for="insured-remarks" class="ins-field-label"><i class="bi bi-chat-left-text" aria-hidden="true"></i>Remarks (optional)</label>
+                <input id="insured-remarks" type="text" placeholder="Any special medical or policy notes" value="Standard worldwide travel policy" class="ins-input" />
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 02: Beneficiary -->
+          <section class="ins-card-view ins-card-view--red ins-form-section p-4 d-flex flex-column gap-3">
+            <span class="ins-section-ribbon ins-section-ribbon--red"><i class="bi bi-person-heart" aria-hidden="true"></i>Beneficiary</span>
+            <div class="d-flex align-items-center gap-2">
+              <span class="ins-step-circle">02</span>
+              <div>
+                <h2 class="h5 fw-bold text-primary mb-0">Beneficiary</h2>
+                <p class="small text-muted mb-0">The person who receives the benefit if something happens to the insured.</p>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-12 col-sm-6 col-lg-4">
+                <label for="ben-name" class="ins-field-label"><i class="bi bi-person" aria-hidden="true"></i>Full name</label>
+                <input id="ben-name" type="text" value="Sara Ahmed" class="ins-input" />
+              </div>
+              <div class="col-12 col-sm-6 col-lg-4">
+                <label for="ben-relation" class="ins-field-label"><i class="bi bi-people" aria-hidden="true"></i>Relationship with insured</label>
+                <select id="ben-relation" class="ins-select">
+                  <option value="Spouse" selected>Spouse</option>
+                  <option value="Parent">Parent</option>
+                  <option value="Sibling">Sibling</option>
+                  <option value="Child">Child</option>
+                </select>
+              </div>
+              <div class="col-12 col-sm-6 col-lg-4">
+                <label for="ben-mobile" class="ins-field-label"><i class="bi bi-telephone" aria-hidden="true"></i>Mobile number</label>
+                <input id="ben-mobile" type="tel" value="+92 321 9823411" class="ins-input tabular-nums" />
+              </div>
+
+              <div class="col-12 col-sm-6 col-lg-4">
+                <label for="ben-cnic" class="ins-field-label"><i class="bi bi-person-badge" aria-hidden="true"></i>CNIC</label>
+                <input id="ben-cnic" type="text" value="42101-5519204-2" class="ins-input font-monospace" />
+              </div>
+              <div class="col-12 col-sm-6 col-lg-4">
+                <label for="ben-gender" class="ins-field-label"><i class="bi bi-gender-ambiguous" aria-hidden="true"></i>Gender</label>
+                <select id="ben-gender" class="ins-select">
+                  <option value="Female" selected>Female</option>
+                  <option value="Male">Male</option>
+                </select>
+              </div>
+              <div class="col-12 col-sm-6 col-lg-4">
+                <label for="ben-address" class="ins-field-label"><i class="bi bi-geo-alt" aria-hidden="true"></i>Address</label>
+                <input id="ben-address" type="text" value="House 14, Street 6, Clifton Block 5, Karachi" class="ins-input" />
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 03: Family Details -->
+          <section id="family-section" class="ins-card-view ins-card-view--blue ins-form-section p-4 d-flex flex-column gap-3">
+            <span class="ins-section-ribbon"><i class="bi bi-people" aria-hidden="true"></i>Family cover</span>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="ins-step-circle">03</span>
+                <div>
+                  <h2 class="h5 fw-bold text-primary mb-0">Family details</h2>
+                  <p class="small text-muted mb-0">Spouse &amp; up to 3 children covered under this family policy.</p>
+                </div>
+              </div>
+              <span class="fw-bold text-danger small" id="children-counter-top">1 of 3 children added</span>
+            </div>
+
+            <!-- Spouse Block -->
+            <div class="ins-family-block d-flex flex-column gap-3">
+              <div class="d-flex align-items-center justify-content-between border-bottom pb-2" style="border-color: var(--color-border) !important;">
+                <h3 class="h6 fw-bold text-primary mb-0">Spouse</h3>
+                <span class="small text-muted">Relationship: Spouse</span>
+              </div>
+              <div class="row g-3">
+                <div class="col-12 col-sm-6 col-lg-4">
+                  <label for="spouse-name" class="ins-field-label"><i class="bi bi-person" aria-hidden="true"></i>Full name</label>
+                  <input id="spouse-name" type="text" value="Sara Ahmed" class="ins-input" />
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                  <label for="spouse-dob" class="ins-field-label"><i class="bi bi-calendar3" aria-hidden="true"></i>Date of birth</label>
+                  <input id="spouse-dob" type="text" value="12 May 1990" class="ins-input tabular-nums" />
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                  <label for="spouse-passport" class="ins-field-label"><i class="bi bi-person-vcard" aria-hidden="true"></i>Passport number</label>
+                  <input id="spouse-passport" type="text" value="CD4829103" class="ins-input font-monospace" />
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                  <label for="spouse-cnic" class="ins-field-label"><i class="bi bi-person-badge" aria-hidden="true"></i>CNIC</label>
+                  <input id="spouse-cnic" type="text" value="42101-5519204-2" class="ins-input font-monospace" />
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                  <label for="spouse-gender" class="ins-field-label"><i class="bi bi-gender-ambiguous" aria-hidden="true"></i>Gender</label>
+                  <select id="spouse-gender" class="ins-select">
+                    <option value="Female" selected>Female</option>
+                    <option value="Male">Male</option>
+                  </select>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                  <label for="spouse-rel" class="ins-field-label"><i class="bi bi-people" aria-hidden="true"></i>Relationship</label>
+                  <input id="spouse-rel" type="text" value="Spouse" readonly class="ins-input" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Children Container -->
+            <div id="children-container" class="d-flex flex-column gap-3">
+              <div class="ins-family-block d-flex flex-column gap-3" data-child-card>
+                <div class="d-flex align-items-center justify-content-between border-bottom pb-2" style="border-color: var(--color-border) !important;">
+                  <h3 class="h6 fw-bold text-primary mb-0">Child 1</h3>
+                  <button type="button" class="btn btn-link p-0 fw-bold text-danger text-decoration-none remove-child-btn" style="font-size: 12px;">Remove</button>
+                </div>
+                <div class="row g-3">
+                  <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="child1-name" class="ins-field-label"><i class="bi bi-person" aria-hidden="true"></i>Full name</label>
+                    <input id="child1-name" type="text" value="Zayd Ahmed" class="ins-input child-name-input" />
+                  </div>
+                  <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="child1-dob" class="ins-field-label"><i class="bi bi-calendar3" aria-hidden="true"></i>Date of birth</label>
+                    <input id="child1-dob" type="text" value="04 Aug 2018" class="ins-input tabular-nums" />
+                  </div>
+                  <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="child1-passport" class="ins-field-label"><i class="bi bi-person-vcard" aria-hidden="true"></i>Passport number</label>
+                    <input id="child1-passport" type="text" value="EF1029384" class="ins-input font-monospace child-passport-input" />
+                  </div>
+                  <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="child1-rel" class="ins-field-label"><i class="bi bi-people" aria-hidden="true"></i>Relationship</label>
+                    <input id="child1-rel" type="text" value="Child" readonly class="ins-input" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between">
+              <button type="button" id="add-child-btn" class="ins-btn-outline">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                <span>Add a child</span>
+              </button>
+              <span class="small text-muted" id="children-counter-bottom">1 of 3 children</span>
+            </div>
+          </section>
         </div>
-        <span class="duration-nav-icon" aria-hidden="true"><i class="bi bi-calendar3"></i></span>
-      </section>
 
-      <div class="listing-heading" id="insurance-results">
-        <p class="insurance-results-status" id="results-summary" aria-live="polite"></p>
-        <button type="button" class="btn btn-outline-primary mobile-filter-trigger filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="insurance-filters">
-          <i class="bi bi-sliders me-1" aria-hidden="true"></i> Filters
-        </button>
-      </div>
+        <!-- Right Sticky Dark-Header Policy Summary Sidebar -->
+        <aside class="col-12 col-lg-4 ins-sidebar-sticky d-flex flex-column gap-3">
+          <section class="ins-sidebar-card">
+            <div class="ins-sidebar-header d-flex flex-column gap-1">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="ins-sidebar-rec-pill">Recommended</span>
+                <span class="font-monospace small" style="color: #dbeafe;">#SP-GOLD-100</span>
+              </div>
+              <h2 class="h4 fw-bold text-white mb-0 mt-2">GOLDPLUS</h2>
+              <p class="small mb-0" style="color: #dbeafe;">Underwritten by EFU Allianz</p>
+            </div>
 
-      <div class="results-layout">
-        <aside class="filters-column" aria-label="Filter insurance plans">
-          <div class="filter-overlay" id="filter-overlay"></div>
-          <div class="filter-panel" id="insurance-filters">
-            <div class="filter-heading">
-              <h2><i class="bi bi-sliders" aria-hidden="true"></i> Filters</h2>
-              <button type="button" id="reset-filters">Reset all</button>
+            <div class="p-4 d-flex flex-column gap-3">
+              <div class="d-flex flex-column gap-2" style="font-size: 14px;">
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="text-muted">Cover</span>
+                  <span class="fw-bold text-primary" id="sidebar-cover">Worldwide (WW)</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="text-muted">Dates</span>
+                  <span class="fw-bold text-primary tabular-nums" id="sidebar-dates">27 Jan 2027 – 01 Jan 2030</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="text-muted">Insured</span>
+                  <span class="fw-bold text-primary" id="sidebar-travellers">Family · 3 traveller(s)</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="text-muted">Medical limit</span>
+                  <span class="fw-bold text-primary tabular-nums">PKR 50,000</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="text-muted">Deductible</span>
+                  <span class="fw-bold" style="color: #14532d;">Excess PKR 100</span>
+                </div>
+              </div>
+
+              <div class="ins-sidebar-breakdown d-flex flex-column gap-2 small">
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="text-muted">Premium</span>
+                  <span class="fw-bold text-primary tabular-nums" id="sidebar-premium">PKR 71,735</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="text-muted">Advance tax</span>
+                  <span class="fw-bold text-primary tabular-nums">PKR 0</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between pt-2 border-top" style="border-color: var(--color-border) !important;">
+                  <span class="fw-bold text-primary">Total payable</span>
+                  <span class="h4 fw-bold text-primary mb-0 tabular-nums" id="sidebar-total">PKR 83,950</span>
+                </div>
+              </div>
+
+              <button type="button" id="continue-payment-btn" class="ins-btn-primary w-100">
+                <span>Continue to payment →</span>
+              </button>
             </div>
-            <div class="filter-group">
-              <label for="plan-search">Search plan or insurer</label>
-              <input type="search" id="plan-search" placeholder="e.g. Allianz, Jubilee..." />
+          </section>
+
+          <!-- 3 Trust Rows -->
+          <div class="ins-trust-box d-flex flex-column gap-2 small text-muted">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-shield-check text-primary fs-5" aria-hidden="true"></i>
+              <span>Instant PDF policy certificate on payment</span>
             </div>
-            <div class="filter-group">
-              <label for="budget">Total premium <small>(selected trip)</small></label>
-              <input id="budget" type="range" min="5000" max="60000" step="500" value="60000" />
-              <div class="range-labels"><span>PKR 5,000</span><span id="budget-value">PKR 60,000</span></div>
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-calendar-check text-primary fs-5" aria-hidden="true"></i>
+              <span>14-day free-look full refund guarantee</span>
             </div>
-            <fieldset class="filter-group">
-              <legend>Medical cover limit</legend>
-              <label><span class="filter-check-label"><input type="checkbox" name="medical" value="15000000" /> PKR 15,000,000</span><span class="filter-price-hint">PKR 11,900</span></label>
-              <label><span class="filter-check-label"><input type="checkbox" name="medical" value="30000000" /> PKR 30,000,000</span><span class="filter-price-hint">PKR 18,450</span></label>
-              <label><span class="filter-check-label"><input type="checkbox" name="medical" value="75000000" /> PKR 75,000,000+</span><span class="filter-price-hint">PKR 27,600</span></label>
-            </fieldset>
-            <fieldset class="filter-group">
-              <legend>Included benefits</legend>
-              <label><span class="filter-check-label"><input type="checkbox" name="benefit" value="zero-deductible" /> Zero deductible (excess)</span></label>
-              <label><span class="filter-check-label"><input type="checkbox" name="benefit" value="schengen" /> Schengen embassy compliant</span></label>
-              <label><span class="filter-check-label"><input type="checkbox" name="benefit" value="baggage" /> Baggage &amp; passport loss</span></label>
-              <label><span class="filter-check-label"><input type="checkbox" name="benefit" value="sports" /> Adventure sports</span></label>
-            </fieldset>
-            <fieldset class="filter-group">
-              <legend>Claims rating</legend>
-              <label><span class="filter-check-label"><input type="radio" name="rating" value="8.8" /> Excellent · 8.8+</span></label>
-              <label><span class="filter-check-label"><input type="radio" name="rating" value="8.0" /> Very good · 8.0+</span></label>
-            </fieldset>
-            <button class="btn btn-primary mobile-filter-done filter-done" type="button" id="filter-done">View plans</button>
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-headset text-primary fs-5" aria-hidden="true"></i>
+              <span>24/7 multilingual emergency medical desk</span>
+            </div>
           </div>
         </aside>
-
-        <section class="flight-list insurance-list" aria-label="Insurance plan results">
-          <fieldset class="sort-options">
-            <legend class="visually-hidden">Sort insurance plans</legend>
-            <label>
-              <input type="radio" name="sort" value="recommended" checked />
-              <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
-              <span><strong>Recommended</strong><small>Our top picks for you</small></span>
-            </label>
-            <label>
-              <input type="radio" name="sort" value="price" />
-              <i class="bi bi-tag" aria-hidden="true"></i>
-              <span><strong>Lowest price</strong><small>Best value plans</small></span>
-            </label>
-            <label>
-              <input type="radio" name="sort" value="coverage" />
-              <i class="bi bi-shield-check" aria-hidden="true"></i>
-              <span><strong>Highest cover</strong><small>Maximum medical limit</small></span>
-            </label>
-          </fieldset>
-
-          <div class="flight-cards" id="insurance-cards">
-            <!-- Plan 1 -->
-            <article class="insurance-card flight-card itinerary-one"
-              data-id="SP-CARE-100"
-              data-name="Sparrow Care Comprehensive"
-              data-provider="EFU Allianz"
-              data-packages="single-trip annual-multi-trip family-plan schengen-visa"
-              data-travel-types="schengen worldwide worldwide-excl-usa asia-middle-east"
-              data-base-price="18450"
-              data-medical="30000000"
-              data-rating="8.9"
-              data-benefits="zero-deductible schengen baggage"
-              data-badge="Recommended"
-              data-rank="1">
-              <div class="card-topline">
-                <span class="card-trip-type">Recommended</span>
-                <span>International Travel · #SP-CARE-100 · Instant e-policy</span>
-              </div>
-              <div class="insurance-card-body">
-                <div class="insurance-info">
-                  <div class="insurance-card-header">
-                    <span class="insurance-monogram">EA</span>
-                    <div>
-                      <h3>Sparrow Care Comprehensive</h3>
-                      <p class="insurance-provider-name">Underwritten by EFU Allianz</p>
-                    </div>
-                    <div class="insurance-rating-pill">
-                      <strong>8.9</strong>
-                      <span>Excellent · 612 claims</span>
-                    </div>
-                  </div>
-                  <div class="coverage-timeline">
-                    <div class="coverage-timeline-date">
-                      <strong data-timeline-start>24 Nov</strong>
-                      <small>Cover starts</small>
-                    </div>
-                    <div class="coverage-timeline-track">
-                      <span data-timeline-meta>8 Days · Zero excess</span>
-                      <div class="coverage-timeline-line">
-                        <span class="coverage-timeline-dot"></span>
-                        <span class="coverage-timeline-dashes"></span>
-                        <i class="bi bi-shield-check" aria-hidden="true"></i>
-                        <span class="coverage-timeline-dashes"></span>
-                        <span class="coverage-timeline-dot"></span>
-                      </div>
-                      <span>Instant PDF certificate</span>
-                    </div>
-                    <div class="coverage-timeline-date text-end">
-                      <strong data-timeline-end>01 Dec</strong>
-                      <small>Cover ends</small>
-                    </div>
-                  </div>
-                  <div class="insurance-limits-row">
-                    <span><strong>PKR 30,000,000</strong> Medical</span>
-                    <span><strong>PKR 1,500,000</strong> Cancellation</span>
-                    <span><strong>PKR 750,000</strong> Baggage</span>
-                  </div>
-                </div>
-                <div class="insurance-price">
-                  <strong><small>PKR</small> <span data-plan-price>18,450</span></strong>
-                  <span data-duration-label>8 days · taxes included</span>
-                  <button class="btn btn-primary select-plan-btn" type="button">Explore plan →</button>
-                </div>
-              </div>
-              <footer class="insurance-card-footer">
-                <div class="insurance-perks-list">
-                  <span class="positive">✓ Schengen visa compliant</span>
-                  <span>✓ Instant PDF certificate</span>
-                  <span>✓ 24/7 global assistance</span>
-                </div>
-                <a href="#insurance-results" class="insurance-schedule-link">Coverage schedule ↓</a>
-              </footer>
-            </article>
-
-            <!-- Plan 2 -->
-            <article class="insurance-card flight-card itinerary-round"
-              data-id="JG-SCH-50"
-              data-name="Jubilee Schengen Essential"
-              data-provider="Jubilee General"
-              data-packages="single-trip schengen-visa umrah-ziyarat"
-              data-travel-types="schengen worldwide worldwide-excl-usa asia-middle-east"
-              data-base-price="11900"
-              data-medical="15000000"
-              data-rating="8.6"
-              data-benefits="schengen baggage"
-              data-badge="Great value"
-              data-rank="2">
-              <div class="card-topline">
-                <span class="card-trip-type">Great value</span>
-                <span>Visa Compliant · #JG-SCH-50 · Embassy approved</span>
-              </div>
-              <div class="insurance-card-body">
-                <div class="insurance-info">
-                  <div class="insurance-card-header">
-                    <span class="insurance-monogram is-red">JG</span>
-                    <div>
-                      <h3>Jubilee Schengen Essential</h3>
-                      <p class="insurance-provider-name">Underwritten by Jubilee General</p>
-                    </div>
-                    <div class="insurance-rating-pill">
-                      <strong>8.6</strong>
-                      <span>Very good · 484 claims</span>
-                    </div>
-                  </div>
-                  <div class="coverage-timeline">
-                    <div class="coverage-timeline-date">
-                      <strong data-timeline-start>24 Nov</strong>
-                      <small>Cover starts</small>
-                    </div>
-                    <div class="coverage-timeline-track">
-                      <span data-timeline-meta>8 Days · PKR 30,000 excess</span>
-                      <div class="coverage-timeline-line">
-                        <span class="coverage-timeline-dot"></span>
-                        <span class="coverage-timeline-dashes"></span>
-                        <i class="bi bi-shield-check" aria-hidden="true"></i>
-                        <span class="coverage-timeline-dashes"></span>
-                        <span class="coverage-timeline-dot"></span>
-                      </div>
-                      <span>Embassy letter included</span>
-                    </div>
-                    <div class="coverage-timeline-date text-end">
-                      <strong data-timeline-end>01 Dec</strong>
-                      <small>Cover ends</small>
-                    </div>
-                  </div>
-                  <div class="insurance-limits-row">
-                    <span><strong>PKR 15,000,000</strong> Medical</span>
-                    <span><strong>PKR 450,000</strong> Cancellation</span>
-                    <span><strong>PKR 300,000</strong> Baggage</span>
-                  </div>
-                </div>
-                <div class="insurance-price">
-                  <strong><small>PKR</small> <span data-plan-price>11,900</span></strong>
-                  <span data-duration-label>8 days · taxes included</span>
-                  <button class="btn btn-primary select-plan-btn" type="button">Explore plan →</button>
-                </div>
-              </div>
-              <footer class="insurance-card-footer">
-                <div class="insurance-perks-list">
-                  <span class="positive">✓ Schengen visa compliant</span>
-                  <span>✓ COVID-19 medical cover</span>
-                  <span>✓ 24/7 global assistance</span>
-                </div>
-                <a href="#insurance-results" class="insurance-schedule-link">Coverage schedule ↓</a>
-              </footer>
-            </article>
-
-            <!-- Plan 3 -->
-            <article class="insurance-card flight-card itinerary-one"
-              data-id="AP-PLT-250"
-              data-name="Allianz Platinum Worldwide"
-              data-provider="Allianz Partners"
-              data-packages="single-trip annual-multi-trip family-plan"
-              data-travel-types="worldwide worldwide-excl-usa schengen"
-              data-base-price="27600"
-              data-medical="75000000"
-              data-rating="9.2"
-              data-benefits="zero-deductible schengen baggage sports"
-              data-badge="Maximum cover"
-              data-rank="3">
-              <div class="card-topline">
-                <span class="card-trip-type">Maximum cover</span>
-                <span>Global Priority · #AP-PLT-250 · USA &amp; Canada included</span>
-              </div>
-              <div class="insurance-card-body">
-                <div class="insurance-info">
-                  <div class="insurance-card-header">
-                    <span class="insurance-monogram">AP</span>
-                    <div>
-                      <h3>Allianz Platinum Worldwide</h3>
-                      <p class="insurance-provider-name">Underwritten by Allianz Partners</p>
-                    </div>
-                    <div class="insurance-rating-pill">
-                      <strong>9.2</strong>
-                      <span>Exceptional · 790 claims</span>
-                    </div>
-                  </div>
-                  <div class="coverage-timeline">
-                    <div class="coverage-timeline-date">
-                      <strong data-timeline-start>24 Nov</strong>
-                      <small>Cover starts</small>
-                    </div>
-                    <div class="coverage-timeline-track">
-                      <span data-timeline-meta>8 Days · Zero excess</span>
-                      <div class="coverage-timeline-line">
-                        <span class="coverage-timeline-dot"></span>
-                        <span class="coverage-timeline-dashes"></span>
-                        <i class="bi bi-shield-check" aria-hidden="true"></i>
-                        <span class="coverage-timeline-dashes"></span>
-                        <span class="coverage-timeline-dot"></span>
-                      </div>
-                      <span>Cashless hospital network</span>
-                    </div>
-                    <div class="coverage-timeline-date text-end">
-                      <strong data-timeline-end>01 Dec</strong>
-                      <small>Cover ends</small>
-                    </div>
-                  </div>
-                  <div class="insurance-limits-row">
-                    <span><strong>PKR 75,000,000</strong> Medical</span>
-                    <span><strong>PKR 2,250,000</strong> Cancellation</span>
-                    <span><strong>PKR 900,000</strong> Baggage</span>
-                  </div>
-                </div>
-                <div class="insurance-price">
-                  <strong><small>PKR</small> <span data-plan-price>27,600</span></strong>
-                  <span data-duration-label>8 days · taxes included</span>
-                  <button class="btn btn-primary select-plan-btn" type="button">Explore plan →</button>
-                </div>
-              </div>
-              <footer class="insurance-card-footer">
-                <div class="insurance-perks-list">
-                  <span class="positive">✓ Zero deductible</span>
-                  <span class="positive">✓ Adventure sports included</span>
-                  <span>✓ Missed connection cover</span>
-                </div>
-                <a href="#insurance-results" class="insurance-schedule-link">Coverage schedule ↓</a>
-              </footer>
-            </article>
-
-            <!-- Plan 4 -->
-            <article class="insurance-card flight-card itinerary-one"
-              data-id="TP-STU-100"
-              data-name="Scholar International Care"
-              data-provider="TPL Insurance"
-              data-packages="student-plan single-trip annual-multi-trip"
-              data-travel-types="worldwide worldwide-excl-usa schengen asia-middle-east"
-              data-base-price="14900"
-              data-medical="30000000"
-              data-rating="8.7"
-              data-benefits="schengen baggage"
-              data-badge="Student choice"
-              data-rank="4">
-              <div class="card-topline">
-                <span class="card-trip-type">Student choice</span>
-                <span>University Approved · #TP-STU-100 · Study interruption cover</span>
-              </div>
-              <div class="insurance-card-body">
-                <div class="insurance-info">
-                  <div class="insurance-card-header">
-                    <span class="insurance-monogram">TP</span>
-                    <div>
-                      <h3>Scholar International Care</h3>
-                      <p class="insurance-provider-name">Underwritten by TPL Insurance</p>
-                    </div>
-                    <div class="insurance-rating-pill">
-                      <strong>8.7</strong>
-                      <span>Very good · 315 claims</span>
-                    </div>
-                  </div>
-                  <div class="coverage-timeline">
-                    <div class="coverage-timeline-date">
-                      <strong data-timeline-start>24 Nov</strong>
-                      <small>Cover starts</small>
-                    </div>
-                    <div class="coverage-timeline-track">
-                      <span data-timeline-meta>8 Days · PKR 15,000 excess</span>
-                      <div class="coverage-timeline-line">
-                        <span class="coverage-timeline-dot"></span>
-                        <span class="coverage-timeline-dashes"></span>
-                        <i class="bi bi-shield-check" aria-hidden="true"></i>
-                        <span class="coverage-timeline-dashes"></span>
-                        <span class="coverage-timeline-dot"></span>
-                      </div>
-                      <span>Sponsor visit included</span>
-                    </div>
-                    <div class="coverage-timeline-date text-end">
-                      <strong data-timeline-end>01 Dec</strong>
-                      <small>Cover ends</small>
-                    </div>
-                  </div>
-                  <div class="insurance-limits-row">
-                    <span><strong>PKR 30,000,000</strong> Medical</span>
-                    <span><strong>PKR 900,000</strong> Sponsor Visit</span>
-                    <span><strong>PKR 450,000</strong> Laptop &amp; Bag</span>
-                  </div>
-                </div>
-                <div class="insurance-price">
-                  <strong><small>PKR</small> <span data-plan-price>14,900</span></strong>
-                  <span data-duration-label>8 days · taxes included</span>
-                  <button class="btn btn-primary select-plan-btn" type="button">Explore plan →</button>
-                </div>
-              </div>
-              <footer class="insurance-card-footer">
-                <div class="insurance-perks-list">
-                  <span class="positive">✓ University &amp; visa compliant</span>
-                  <span>✓ Laptop &amp; study gear cover</span>
-                  <span>✓ 24/7 student helpline</span>
-                </div>
-                <a href="#insurance-results" class="insurance-schedule-link">Coverage schedule ↓</a>
-              </footer>
-            </article>
-
-            <!-- Plan 5 -->
-            <article class="insurance-card flight-card itinerary-one"
-              data-id="AJ-DOM-50"
-              data-name="Adamjee Regional &amp; Domestic Shield"
-              data-provider="Adamjee Insurance"
-              data-packages="single-trip umrah-ziyarat family-plan"
-              data-travel-types="asia-middle-east domestic worldwide-excl-usa"
-              data-base-price="8900"
-              data-medical="15000000"
-              data-rating="8.4"
-              data-benefits="zero-deductible baggage"
-              data-badge="Regional pick"
-              data-rank="5">
-              <div class="card-topline">
-                <span class="card-trip-type">Regional pick</span>
-                <span>Umrah, Asia &amp; Domestic · #AJ-DOM-50 · Fast digital claims</span>
-              </div>
-              <div class="insurance-card-body">
-                <div class="insurance-info">
-                  <div class="insurance-card-header">
-                    <span class="insurance-monogram">AJ</span>
-                    <div>
-                      <h3>Adamjee Regional &amp; Domestic Shield</h3>
-                      <p class="insurance-provider-name">Underwritten by Adamjee Insurance</p>
-                    </div>
-                    <div class="insurance-rating-pill">
-                      <strong>8.4</strong>
-                      <span>Very good · 260 claims</span>
-                    </div>
-                  </div>
-                  <div class="coverage-timeline">
-                    <div class="coverage-timeline-date">
-                      <strong data-timeline-start>24 Nov</strong>
-                      <small>Cover starts</small>
-                    </div>
-                    <div class="coverage-timeline-track">
-                      <span data-timeline-meta>8 Days · Zero excess</span>
-                      <div class="coverage-timeline-line">
-                        <span class="coverage-timeline-dot"></span>
-                        <span class="coverage-timeline-dashes"></span>
-                        <i class="bi bi-shield-check" aria-hidden="true"></i>
-                        <span class="coverage-timeline-dashes"></span>
-                        <span class="coverage-timeline-dot"></span>
-                      </div>
-                      <span>Flight &amp; road cover</span>
-                    </div>
-                    <div class="coverage-timeline-date text-end">
-                      <strong data-timeline-end>01 Dec</strong>
-                      <small>Cover ends</small>
-                    </div>
-                  </div>
-                  <div class="insurance-limits-row">
-                    <span><strong>PKR 15,000,000</strong> Medical</span>
-                    <span><strong>PKR 350,000</strong> Delay</span>
-                    <span><strong>PKR 300,000</strong> Baggage</span>
-                  </div>
-                </div>
-                <div class="insurance-price">
-                  <strong><small>PKR</small> <span data-plan-price>8,900</span></strong>
-                  <span data-duration-label>8 days · taxes included</span>
-                  <button class="btn btn-primary select-plan-btn" type="button">Explore plan →</button>
-                </div>
-              </div>
-              <footer class="insurance-card-footer">
-                <div class="insurance-perks-list">
-                  <span class="positive">✓ Zero deductible</span>
-                  <span>✓ Ideal for UAE, Saudi &amp; Domestic</span>
-                  <span>✓ Instant WhatsApp &amp; email policy</span>
-                </div>
-                <a href="#insurance-results" class="insurance-schedule-link">Coverage schedule ↓</a>
-              </footer>
-            </article>
-          </div>
-
-          <div id="empty-results" class="empty-results" hidden>
-            <h3>No insurance plans match your filters</h3>
-            <p>Try adjusting your travel type, package, or filter settings.</p>
-            <button type="button" class="btn btn-outline-primary" id="empty-reset">Clear filters</button>
-          </div>
-          <p class="disclaimer">Illustrative insurance plans and premiums for design preview. Final policy terms apply upon issuance.</p>
-        </section>
       </div>
-
-      <section class="support-banner">
-        <i class="bi bi-headset" aria-hidden="true"></i>
-        <div>
-          <h2>Need help picking the right travel cover?</h2>
-          <p>Our travel protection team can help you choose Schengen or worldwide coverage.</p>
-        </div>
-        <a class="btn btn-outline-primary" href="contact-us.html">Contact support →</a>
-      </section>
     </div>
   </main>
+
+  <!-- Compare Benefits Modal -->
+  <div class="modal fade" id="benefitsModal" tabindex="-1" aria-labelledby="benefitsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom">
+          <div>
+            <h2 class="modal-title h5 fw-bold text-primary mb-0" id="benefitsModalLabel">GOLDPLUS International — Benefit Schedule</h2>
+            <small class="text-muted">All limits shown in PKR · Underwritten by EFU Allianz</small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted mb-3">Includes PKR 50,000 Medical Expenses &amp; Hospitalization Abroad (Excess PKR 100), PKR 10,000 Accidental Death, PKR 600 Emergency Dental Care, Unlimited Long Distance Medical Information Service, and In-Flight Baggage Loss up to PKR 400.</p>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Benefit</th>
+                  <th class="text-end">GOLDPLUS (PKR)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Medical Expenses &amp; Hospitalization Abroad</td><td class="text-end fw-bold text-primary">50,000 (Excess PKR 100)</td></tr>
+                <tr><td>Accidental Death</td><td class="text-end fw-bold text-primary">10,000</td></tr>
+                <tr><td>Emergency Dental Care</td><td class="text-end fw-bold text-primary">600</td></tr>
+                <tr><td>Travel of One Immediate Family Member</td><td class="text-end fw-bold text-primary">100/Day Max 1,000</td></tr>
+                <tr><td>Loss of Credit Card / Passport</td><td class="text-end fw-bold text-primary">300 each</td></tr>
+                <tr><td>Delayed Departure</td><td class="text-end fw-bold text-primary">300</td></tr>
+                <tr><td>In-Flight Loss of Checked Baggage</td><td class="text-end fw-bold text-primary">400</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer border-top-0">
+          <button type="button" class="ins-btn-primary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <iframe class="shared-footer-frame" src="components/footer.html" title="Site footer" scrolling="no"></iframe>
   <iframe class="shared-bottom-nav-frame" src="components/mobile-navigation.html#nav-explore" title="Mobile navigation" scrolling="no"></iframe>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
   <script src="js/insurance-search.js" defer></script>
   <script src="js/insurance-listing.js" defer></script>
 </body>
