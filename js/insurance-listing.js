@@ -78,13 +78,14 @@
   const plans = {
     goldplus: {
       name: "GOLDPLUS International",
+      sidebarTitle: "GOLDPLUS",
       monogram: "GP",
       code: "SP-GOLD-100",
-      provider: "Underwritten by EFU Allianz · Worldwide (WW)",
+      provider: "Underwritten by EFU Allianz · Worldwide (WW) · #SP-GOLD-100",
       badge: "Recommended",
       rating: "8.9",
       ratingLabel: "Excellent · 612 claims",
-      excess: "Excess PKR 100",
+      excess: "Excess $100",
       certificate: "Instant PDF certificate",
       medicalLimit: 50000,
       prices: {
@@ -94,6 +95,7 @@
     },
     silver: {
       name: "SILVER Sample",
+      sidebarTitle: "SILVER",
       monogram: "SS",
       code: "DEMO-SILVER",
       provider: "Sample plan · Provider details to be confirmed",
@@ -109,15 +111,16 @@
       },
     },
     platinum: {
-      name: "PLATINUM Sample",
-      monogram: "PS",
-      code: "DEMO-PLATINUM",
-      provider: "Sample plan · Provider details to be confirmed",
-      badge: "Recommended",
-      rating: "8.9",
-      ratingLabel: "Excellent · 612 claims",
-      excess: "Sample plan · details to confirm",
-      certificate: "Sample plan · details to confirm",
+      name: "PLATINUM International",
+      sidebarTitle: "PLATINUM",
+      monogram: "PL",
+      code: "SP-PLAT-100",
+      provider: "Underwritten by EFU Allianz · Worldwide (WW) · #SP-PLAT-100",
+      badge: "Maximum Cover",
+      rating: "9.2",
+      ratingLabel: "Excellent · 418 claims",
+      excess: "Excess $100",
+      certificate: "Instant PDF certificate",
       medicalLimit: 100000,
       prices: {
         Individual: { total: 68000, premium: 57800 },
@@ -144,13 +147,13 @@
   };
   const benefitSchedules = {
     goldplus: {
-      medical: "50,000 (Excess PKR 100)",
+      medical: "50,000 (Excess $100)",
       "mortal-remains": "Actual Expenses",
       "family-repatriation": "Actual Expenses",
       medicines: "Actual Expenses",
       "medical-info": "Unlimited",
-      "credit-card": "300",
-      passport: "300",
+      "credit-card": "200",
+      passport: "200",
       baggage: "400",
       "accidental-death": "10,000",
       "transport-repatriation": "Actual Expenses",
@@ -158,7 +161,7 @@
       "family-member": "100/Day Max 1,000",
       "urgent-messages": "Unlimited",
       "medical-referral": "Actual Expenses",
-      "delayed-departure": "300",
+      "delayed-departure": "200",
     },
     silver: {
       medical: "25,000 (Illustrative)",
@@ -178,21 +181,21 @@
       "delayed-departure": "200",
     },
     platinum: {
-      medical: "100,000 (Illustrative)",
-      "mortal-remains": "Illustrative",
-      "family-repatriation": "Illustrative",
-      medicines: "Illustrative",
-      "medical-info": "Illustrative",
-      "credit-card": "600",
-      passport: "600",
-      baggage: "800",
-      "accidental-death": "20,000",
-      "transport-repatriation": "Illustrative",
-      dental: "1,200",
-      "family-member": "200/Day Max 2,000",
-      "urgent-messages": "Illustrative",
-      "medical-referral": "Illustrative",
-      "delayed-departure": "600",
+      medical: "100,000 (Excess $100)",
+      "mortal-remains": "Actual Expenses",
+      "family-repatriation": "Actual Expenses",
+      medicines: "Actual Expenses",
+      "medical-info": "Unlimited",
+      "credit-card": "2,000",
+      passport: "500",
+      baggage: "1,000",
+      "accidental-death": "25,000",
+      "transport-repatriation": "Actual Expenses",
+      dental: "600",
+      "family-member": "100/Day Max 1,000",
+      "urgent-messages": "Unlimited",
+      "medical-referral": "Actual Expenses",
+      "delayed-departure": "1,000",
     },
   };
   let selectedPlanId = "goldplus";
@@ -276,7 +279,7 @@
   });
 
   function updateBenefitTables() {
-    const schedule = benefitSchedules[selectedPlanId] || benefitSchedules.goldplus;
+    const schedule = benefitSchedules.goldplus;
 
     $$("[data-benefit-key]").forEach((row) => {
       const value = schedule[row.dataset.benefitKey] || "Illustrative";
@@ -311,8 +314,8 @@
   function updateSummaryUI() {
     const mode = getCoverageMode();
     const isIndividual = mode === "Individual";
-    const startIso = $("#ins-start")?.value || "2027-01-27";
-    const endIso = $("#ins-end")?.value || "2030-01-01";
+    const startIso = $("#ins-start")?.value || "2026-12-10";
+    const endIso = $("#ins-end")?.value || "2026-12-11";
     const start = parseDate(startIso);
     const end = parseDate(endIso);
     const days = Math.max(1, Math.round((end - start) / 86400000) + 1);
@@ -357,51 +360,55 @@
     }
 
     const { total, premium } = getPlanPricing(mode);
-    if ($("#selected-plan-title")) $("#selected-plan-title").textContent = plan.name;
-    if ($("#selected-plan-monogram")) {
-      $("#selected-plan-monogram").textContent = plan.monogram;
+    const goldplusPricing = getPlanPricing(mode, "goldplus");
+    if ($("#plan-price")) $("#plan-price").textContent = formatPKR(goldplusPricing.total);
+    if ($("#platinum-plan-price")) {
+      $("#platinum-plan-price").textContent = formatPKR(
+        getPlanPricing(mode, "platinum").total
+      );
     }
-    if ($("#selected-plan-provider")) {
-      $("#selected-plan-provider").textContent = plan.provider;
+    if ($("#platinum-price-meta")) {
+      $("#platinum-price-meta").textContent = `${days} days · ${mode} · taxes included`;
     }
-    if ($("#selected-plan-excess")) {
-      $("#selected-plan-excess").textContent = plan.excess;
+    if ($("#platinum-card-start-short")) {
+      $("#platinum-card-start-short").textContent = startShort;
     }
-    if ($("#selected-plan-certificate")) {
-      $("#selected-plan-certificate").textContent = plan.certificate;
+    if ($("#platinum-card-end-short")) {
+      $("#platinum-card-end-short").textContent = endShort;
     }
-    if ($("#plan-code-label")) $("#plan-code-label").textContent = `#${plan.code}`;
-    if ($("#plan-badge")) {
-      $("#plan-badge").textContent = "Recommended";
+    if ($("#platinum-timeline-days")) {
+      $("#platinum-timeline-days").textContent = `${days} Days`;
     }
-    if ($("#plan-badge-icon")) {
-      $("#plan-badge-icon").className = "bi bi-shield-check";
+    $$("[data-direct-plan-card]").forEach((card) => {
+      const selected = card.dataset.directPlanCard === selectedPlanId;
+      card.classList.toggle("is-selected", selected);
+      const cardButton = card.querySelector("[data-plan-choice]");
+      if (cardButton) {
+        cardButton.className = selected
+          ? "ins-btn-primary mt-2"
+          : "ins-btn-outline mt-2";
+        cardButton.innerHTML = selected
+          ? "<span>✓ Plan selected</span>"
+          : "<span>Select plan</span>";
+      }
+      const banner = card.querySelector("[data-direct-plan-banner]");
+      if (banner) {
+        if (selected) {
+          banner.textContent =
+            card.dataset.directPlanCard === "goldplus"
+              ? "Recommended"
+              : "Maximum Cover";
+        } else {
+          banner.textContent = "Select";
+        }
+      }
+    });
+    if ($("#sidebar-plan-title")) $("#sidebar-plan-title").textContent = plan.sidebarTitle || plan.name;
+    if ($("#sidebar-plan-code")) $("#sidebar-plan-code").textContent = `#${plan.code}`;
+    if ($("#sidebar-plan-badge")) $("#sidebar-plan-badge").textContent = plan.badge;
+    if ($("#sidebar-medical")) {
+      $("#sidebar-medical").textContent = `USD ${Number(plan.medicalLimit).toLocaleString("en-US")}`;
     }
-    if ($("#plan-rating-pill")) {
-      $("#plan-rating-pill").hidden = !plan.rating;
-    }
-    if ($("#plan-rating-score")) {
-      $("#plan-rating-score").textContent = plan.rating || "";
-    }
-    if ($("#plan-rating-label")) {
-      $("#plan-rating-label").textContent = plan.ratingLabel || "";
-    }
-    if ($("#goldplus-benefits")) {
-      $("#goldplus-benefits").hidden = false;
-    }
-    if ($("#sample-benefit-note")) {
-      $("#sample-benefit-note").hidden = true;
-    }
-    if ($("#sample-benefit-title")) {
-      $("#sample-benefit-title").textContent = `${plan.name} coverage preview`;
-    }
-    if ($("#sample-medical-limit")) {
-      $("#sample-medical-limit").textContent = formatPKR(plan.medicalLimit);
-    }
-    if ($("#selected-plan-footer")) {
-      $("#selected-plan-footer").hidden = selectedPlanId !== "goldplus";
-    }
-    if ($("#plan-price")) $("#plan-price").textContent = formatPKR(total);
     if ($("#sidebar-premium")) $("#sidebar-premium").textContent = formatPKR(premium);
     if ($("#sidebar-total")) $("#sidebar-total").textContent = formatPKR(total);
     updateBenefitTables();
@@ -426,6 +433,29 @@
     });
   });
 
+  $$("[data-direct-plan-card]").forEach((card) => {
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-label", `Select ${plans[card.dataset.directPlanCard].name}`);
+
+    const selectCard = () => {
+      if (!plans[card.dataset.directPlanCard]) return;
+      selectedPlanId = card.dataset.directPlanCard;
+      updateSummaryUI();
+    };
+
+    card.addEventListener("click", (event) => {
+      if (event.target.closest("[data-bs-toggle='modal']")) return;
+      selectCard();
+    });
+
+    card.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      selectCard();
+    });
+  });
+
   // Sync with existing insurance-search.js radio & form events
   $$('input[name="insuranceCoverage"]').forEach((radio) => {
     radio.addEventListener("change", updateSummaryUI);
@@ -440,8 +470,8 @@
   $("#continue-payment-btn")?.addEventListener("click", () => {
     const mode = getCoverageMode();
     const plan = plans[selectedPlanId] || plans.goldplus;
-    const startIso = $("#ins-start")?.value || "2027-01-27";
-    const endIso = $("#ins-end")?.value || "2030-01-01";
+    const startIso = $("#ins-start")?.value || "2026-12-10";
+    const endIso = $("#ins-end")?.value || "2026-12-11";
     const { total, premium } = getPlanPricing(mode);
     const childCount = $$("[data-child-card]").length;
     const travellersCount = mode === "Individual" ? 1 : 2 + childCount;

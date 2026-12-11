@@ -1,0 +1,1032 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insurance Listing — Sparrow Flights</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1A366B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#102E63',
+        'primary-dark': '#0F295C',
+        'on-primary-dark': '#FFFFFF',
+        'secondary': '#C81E2B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDEB',
+        'on-secondary-container': '#68000C',
+        'surface': '#F4F6FA',
+        'on-surface': '#191C1F',
+        'on-surface-variant': '#44464F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF1F5',
+        'surface-container': '#E0E3E6',
+        'surface-container-high': '#D9E2FF',
+        'outline': '#747780',
+        'outline-variant': '#E0E3E6',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'star': '#B45309',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-gradient-to-b from-surface via-primary-container/20 to-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-primary-dark text-on-primary-dark py-gutter-xs px-gutter-lg text-center">
+    <p class="font-body text-body-sm">
+      Your journey begins with Sparrow Flights.
+      <a href="#flights" class="underline font-label ml-gutter-xs hover:opacity-90">Find your next flight</a>
+    </p>
+  </div>
+
+  <!-- Logged-in Navigation Header -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-xl">
+        <a href="#home" class="flex items-center gap-gutter-sm shrink-0">
+          <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M4 22L18 8L32 14L20 18L14 28L4 22Z" fill="#1A366B"></path>
+            <path d="M12 16L28 8L20 18L12 16Z" fill="#C81E2B"></path>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-label text-label-sm tracking-wider text-on-surface-variant uppercase">Flights</span>
+            <span class="font-headline text-title-lg text-primary">Sparrow</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Primary services">
+          <a href="#flights" class="flex items-center gap-gutter-xs py-gutter-md font-label text-label-lg text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">flight</span>
+            <span>Flights</span>
+          </a>
+          <a href="#hotels" class="flex items-center gap-gutter-xs py-gutter-md font-label text-label-lg text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+            <span>Hotels</span>
+          </a>
+          <a href="#umrah" class="flex items-center gap-gutter-xs py-gutter-md font-label text-label-lg text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mosque</span>
+            <span>Umrah</span>
+          </a>
+          <a href="#visa" class="flex items-center gap-gutter-xs py-gutter-md font-label text-label-lg text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+            <span>Visa</span>
+          </a>
+          <a href="#insurance" aria-current="page" class="flex items-center gap-gutter-xs py-gutter-md font-label text-label-lg text-primary border-b-2 border-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span>Insurance</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-lg shrink-0">
+        <a href="#trips" class="hidden sm:flex items-center gap-gutter-xs text-on-surface hover:text-primary">
+          <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">luggage</span>
+          <div class="flex flex-col leading-tight">
+            <span class="font-label text-label-md">My trips</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Manage your bookings</span>
+          </div>
+        </a>
+        <a href="#wishlist" class="hidden md:flex items-center gap-gutter-xs text-on-surface hover:text-primary">
+          <span class="material-symbols-outlined text-title-lg text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          <div class="flex flex-col leading-tight">
+            <span class="font-label text-label-md">Wishlist</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Save your favourites</span>
+          </div>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVtc43SvDnW-P56ECN2UGQ6xed1T3aHgCtOi7ch4L7xvMzzobJhK1PaF2E_5uyQyZXeZw8GnolvMAYQlH4TGHuNRoykj5pNUgrZ-BHjIT4pNLPLNxEWWppPIO-AnFRrQ9W4alJtJ5k_lEbPZMFtKAw82MIR-Sxbl2jTqZ3lOk9kOVv6F0mVdA-NOZTtPXSa3sEHyYeGJmW9IkRJWKvOI3f1l1HTbE9_0OsrJM875Uvv86e" alt="Ali Ahmed" class="w-9 h-9 rounded-full object-cover border border-outline-variant">
+          <div class="hidden sm:flex flex-col leading-tight">
+            <span class="font-label text-label-md text-on-surface">My account</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Ali Ahmed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sparrow Hero Banner with Floating Segmented Search Card -->
+  <section class="relative bg-primary-dark text-on-primary-dark overflow-hidden pb-16">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMFweOh-SJZVJatLf-MhT8WQl-rf3dK0fAF_gkEZ0_qsPGQfGRvNB97IwXjovvAN8Oh_LARvcM0p0snoqQLZWzMJCv18OimXM10fQiyzbeYYfn3kMN8NHozN_h1OVKGZBOrjk8FHqCjJQ8ym3jx9AknZV_e2CZ20cuSmtIL6a6BYkvknMEGz0SeIf5PnoU5nQuXd1gFqJkf0toKp4cWZAzxhoNdtOcNbsRYqWELbm6zyrUDlxP" alt class="absolute inset-0 w-full h-full object-cover opacity-20" aria-hidden="true">
+    <div class="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary/90 to-primary-dark/80" aria-hidden="true"></div>
+    <div class="relative max-w-6xl mx-auto px-gutter-md md:px-gutter-lg pt-gutter-lg pb-gutter-md">
+      <p class="font-label text-label-sm uppercase tracking-widest text-primary-container mb-gutter-xs">THE CALM COVER</p>
+      <h1 class="font-headline text-display-lg text-on-primary">Protection that fits your plans.</h1>
+      <p class="font-body text-body-lg text-primary-container/90 mt-gutter-xs">Thoughtful coverage. Clear terms. A better way to travel.</p>
+    </div>
+  </section>
+
+  <!-- Floating Tabbed Search Widget -->
+  <div class="max-w-6xl w-full mx-auto px-gutter-md md:px-gutter-lg -mt-12 relative z-20">
+    <!-- Floating Radio Tabs -->
+    <div class="inline-flex items-center gap-gutter-xl bg-surface-container-lowest border border-b-0 border-outline-variant rounded-t-2xl px-gutter-lg py-gutter-sm shadow-sm">
+      <button type="button" id="btn-individual" onclick="setCoverMode(&#39;individual&#39;)" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-primary">
+        <span class="w-4 h-4 rounded-full border border-outline flex items-center justify-center"></span>
+        <span>Individual</span>
+      </button>
+      <button type="button" id="btn-family" onclick="setCoverMode(&#39;family&#39;)" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary">
+        <span class="w-4 h-4 rounded-full border-2 border-primary flex items-center justify-center">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+        </span>
+        <span>Family</span>
+      </button>
+    </div>
+
+    <!-- Floating Segmented 5-Box Search Card -->
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl rounded-tl-none shadow-md p-gutter-md">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border border-outline-variant rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-outline-variant bg-surface-container-lowest">
+        <div class="p-gutter-md">
+          <span class="font-body text-body-sm text-on-surface-variant flex items-center gap-gutter-xs">Package <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span></span>
+          <p class="font-headline text-title-lg text-primary mt-gutter-xs">Single Trip</p>
+          <span class="font-body text-body-sm text-on-surface-variant">Selected package</span>
+        </div>
+        <div class="p-gutter-md">
+          <span class="font-body text-body-sm text-on-surface-variant flex items-center gap-gutter-xs">Travel Type <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span></span>
+          <p class="font-headline text-title-lg text-primary mt-gutter-xs">Worldwide</p>
+          <span class="font-body text-body-sm text-on-surface-variant">Selected region</span>
+        </div>
+        <div class="p-gutter-md">
+          <span class="font-body text-body-sm text-on-surface-variant flex items-center gap-gutter-xs">Date of Birth <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span></span>
+          <p class="font-headline text-title-lg text-primary tabular-nums mt-gutter-xs">10 <span class="font-body text-body-md font-normal text-on-surface">Dec &#39;08</span></p>
+          <span class="font-body text-body-sm text-on-surface-variant">Wednesday</span>
+        </div>
+        <div class="p-gutter-md">
+          <span class="font-body text-body-sm text-on-surface-variant flex items-center gap-gutter-xs">Start Date <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span></span>
+          <p class="font-headline text-title-lg text-primary tabular-nums mt-gutter-xs">10 <span class="font-body text-body-md font-normal text-on-surface">Dec &#39;26</span></p>
+          <span class="font-body text-body-sm text-on-surface-variant">Thursday</span>
+        </div>
+        <div class="p-gutter-md">
+          <span class="font-body text-body-sm text-on-surface-variant flex items-center gap-gutter-xs">End Date <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span></span>
+          <p class="font-headline text-title-lg text-primary tabular-nums mt-gutter-xs">11 <span class="font-body text-body-md font-normal text-on-surface">Dec &#39;26</span></p>
+          <span class="font-body text-body-sm text-on-surface-variant">Friday</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-center -mt-5">
+      <button type="button" class="bg-primary hover:bg-primary-dark text-on-primary rounded-full px-gutter-xl py-gutter-sm font-label text-label-md shadow-md inline-flex items-center gap-gutter-xs tracking-wide transition-colors duration-state-change">
+        <span>SEARCH PLANS</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- 2-Column Main Content + Sticky Your Cover Sidebar -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left Column: Plan Selection & Traveller Forms -->
+      <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+        <!-- 2 Direct Recommended-Style Plan Cards (GOLDPLUS & PLATINUM) -->
+        <div class="flex flex-col gap-gutter-lg">
+
+          <!-- Card 1: GOLDPLUS (Selected) -->
+          <section id="card-goldplus" class="bg-gradient-to-r from-surface-container-lowest via-primary-container/25 to-primary-container/50 border-2 border-primary rounded-xl shadow-sm overflow-hidden">
+            <div class="px-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+              <span class="bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-b-lg inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+                <span>Recommended</span>
+              </span>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <span class="bg-primary text-on-primary font-label text-label-sm px-gutter-xs py-0.5 rounded">8.9</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Excellent · 612 claims</span>
+              </div>
+            </div>
+
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <!-- Header Row: Pick a plan + Individual/Family Pill Toggle -->
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant/60">
+                <div>
+                  <h2 class="font-headline text-title-lg text-primary">Pick a plan</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Compare the available cover for your journey.</p>
+                </div>
+                <div class="inline-flex bg-surface-container-lowest border border-outline-variant rounded-full p-gutter-xs shadow-sm self-start shrink-0" role="group" aria-label="Cover type">
+                  <button type="button" id="plan-btn-individual" onclick="setCoverMode(&#39;individual&#39;)" class="rounded-full px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-primary inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span>
+                    <span>Individual</span>
+                  </button>
+                  <button type="button" id="plan-btn-family" onclick="setCoverMode(&#39;family&#39;)" class="rounded-full px-gutter-md py-gutter-xs font-label text-label-sm bg-primary text-on-primary shadow-sm inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">groups</span>
+                    <span>Family</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Plan Top Summary Row + Bold Dates Timeline + Price CTA -->
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant/60">
+                <div class="flex-1 flex flex-col gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-10 h-10 rounded-lg border border-primary/20 bg-primary-container/50 text-primary font-headline text-title-md flex items-center justify-center shrink-0">GP</span>
+                    <div>
+                      <h3 class="font-headline text-title-lg text-primary">GOLDPLUS International</h3>
+                      <p class="font-body text-body-sm text-on-surface-variant">Underwritten by EFU Allianz · Worldwide (WW) · #SP-GOLD-100</p>
+                    </div>
+                  </div>
+
+                  <!-- Bold Dates Timeline -->
+                  <div class="flex items-center justify-between gap-gutter-md">
+                    <div>
+                      <p class="font-headline text-headline-md text-primary tabular-nums">10 Dec</p>
+                      <span class="font-body text-body-sm text-on-surface-variant">Cover starts</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                      <span class="font-body text-body-sm text-on-surface-variant">2 Days · Excess $100</span>
+                      <div class="w-full flex items-center gap-gutter-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                        <div class="flex-1 border-t border-dashed border-outline"></div>
+                        <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">verified_user</span>
+                        <div class="flex-1 border-t border-dashed border-outline"></div>
+                        <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                      </div>
+                      <span class="font-body text-body-sm text-on-surface-variant">Instant PDF certificate</span>
+                    </div>
+                    <div class="text-right">
+                      <p class="font-headline text-headline-md text-primary tabular-nums">11 Dec</p>
+                      <span class="font-body text-body-sm text-on-surface-variant">Cover ends</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="md:border-l md:border-outline-variant/60 md:pl-gutter-lg flex flex-col md:items-end justify-center gap-gutter-xs shrink-0">
+                  <p class="font-headline text-headline-md text-primary tabular-nums">PKR 83,950</p>
+                  <span class="font-body text-body-sm text-on-surface-variant" id="goldplus-meta">2 days · Family · taxes included</span>
+                  <button type="button" id="btn-select-goldplus" onclick="selectPlan(&#39;goldplus&#39;)" class="mt-gutter-xs bg-primary hover:bg-primary-dark text-on-primary rounded-lg px-gutter-lg py-gutter-sm font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+                    <span>✓ Plan selected</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- All 15 TGS Medical & Travel Benefit Limits (in PKR) -->
+              <div>
+                <div class="flex items-center justify-between mb-gutter-sm">
+                  <span class="font-label text-label-md text-primary uppercase tracking-wider">Benefit Limits (in PKR)</span>
+                  <a href="#compare-benefits" class="font-label text-label-sm text-secondary underline hover:opacity-80">Compare all benefits (limits in PKR)</a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-lg gap-y-gutter-sm bg-surface-container-lowest/85 border border-outline-variant/70 rounded-lg p-gutter-md">
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Medical Expenses &amp; Hospitalization Abroad</span>
+                    <span class="font-label text-label-sm text-primary tabular-nums shrink-0 text-right">50,000 (Excess $100)</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Accidental Death</span>
+                    <span class="font-label text-label-sm text-primary tabular-nums shrink-0">10,000</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Repatriation of Mortal Remains</span>
+                    <span class="font-label text-label-sm text-primary shrink-0">Actual Expenses</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Transport or Repatriation (Illness / Accident)</span>
+                    <span class="font-label text-label-sm text-primary shrink-0">Actual Expenses</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Repatriation of Family Member Travelling</span>
+                    <span class="font-label text-label-sm text-primary shrink-0">Actual Expenses</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Emergency Dental Care</span>
+                    <span class="font-label text-label-sm text-primary tabular-nums shrink-0">600</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Delivery of Medicines</span>
+                    <span class="font-label text-label-sm text-primary shrink-0">Actual Expenses</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Travel of One Immediate Family Member</span>
+                    <span class="font-label text-label-sm text-primary tabular-nums shrink-0">100/Day Max 1,000</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Long Distance Medical Information Service</span>
+                    <span class="font-label text-label-sm text-on-success-container shrink-0">Unlimited</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Relay of Urgent Messages</span>
+                    <span class="font-label text-label-sm text-on-success-container shrink-0">Unlimited</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Loss of Credit Card</span>
+                    <span class="font-label text-label-sm text-primary tabular-nums shrink-0">200</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Medical Referral / Local Specialist</span>
+                    <span class="font-label text-label-sm text-primary shrink-0">Actual Expenses</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Loss of Passport</span>
+                    <span class="font-label text-label-sm text-primary tabular-nums shrink-0">200</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Delayed Departure</span>
+                    <span class="font-label text-label-sm text-primary tabular-nums shrink-0">200</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs md:col-span-2">
+                    <span class="font-body text-body-sm text-on-surface">Compensation for In-Flight Loss of Checked in Baggage</span>
+                    <span class="font-label text-label-sm text-primary tabular-nums shrink-0">400</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 2: PLATINUM -->
+          <section id="card-platinum" class="bg-gradient-to-r from-surface-container-lowest via-primary-container/25 to-primary-container/50 border border-primary/25 border-t-2 border-t-primary rounded-xl shadow-sm overflow-hidden">
+            <div class="px-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+              <span class="bg-secondary text-on-secondary font-label text-label-sm px-gutter-md py-gutter-xs rounded-b-lg inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">workspace_premium</span>
+                <span>Maximum Cover</span>
+              </span>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <span class="bg-primary text-on-primary font-label text-label-sm px-gutter-xs py-0.5 rounded">9.2</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Excellent · 418 claims</span>
+              </div>
+            </div>
+
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <!-- Plan Top Summary Row + Bold Dates Timeline + Price CTA -->
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant/60">
+                <div class="flex-1 flex flex-col gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-10 h-10 rounded-lg border border-primary/20 bg-primary-container/50 text-primary font-headline text-title-md flex items-center justify-center shrink-0">PL</span>
+                    <div>
+                      <h3 class="font-headline text-title-lg text-primary">PLATINUM International</h3>
+                      <p class="font-body text-body-sm text-on-surface-variant">Underwritten by EFU Allianz · Worldwide (WW) · #SP-PLAT-100</p>
+                    </div>
+                  </div>
+
+                  <!-- Bold Dates Timeline -->
+                  <div class="flex items-center justify-between gap-gutter-md">
+                    <div>
+                      <p class="font-headline text-headline-md text-primary tabular-nums">10 Dec</p>
+                      <span class="font-body text-body-sm text-on-surface-variant">Cover starts</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                      <span class="font-body text-body-sm text-on-surface-variant">2 Days · Excess $100</span>
+                      <div class="w-full flex items-center gap-gutter-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                        <div class="flex-1 border-t border-dashed border-outline"></div>
+                        <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">verified_user</span>
+                        <div class="flex-1 border-t border-dashed border-outline"></div>
+                        <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                      </div>
+                      <span class="font-body text-body-sm text-on-surface-variant">Instant PDF certificate</span>
+                    </div>
+                    <div class="text-right">
+                      <p class="font-headline text-headline-md text-primary tabular-nums">11 Dec</p>
+                      <span class="font-body text-body-sm text-on-surface-variant">Cover ends</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="md:border-l md:border-outline-variant/60 md:pl-gutter-lg flex flex-col md:items-end justify-center gap-gutter-xs shrink-0">
+                  <p class="font-headline text-headline-md text-primary tabular-nums">PKR 112,500</p>
+                  <span class="font-body text-body-sm text-on-surface-variant" id="platinum-meta">2 days · Family · taxes included</span>
+                  <button type="button" id="btn-select-platinum" onclick="selectPlan(&#39;platinum&#39;)" class="mt-gutter-xs border-2 border-primary bg-surface-container-lowest hover:bg-primary-container/30 text-primary rounded-lg px-gutter-lg py-gutter-sm font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+                    <span>Select plan</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- All 15 TGS Medical & Travel Benefit Limits (in PKR) -->
+              <div>
+                <div class="flex items-center justify-between mb-gutter-sm">
+                  <span class="font-label text-label-md text-primary uppercase tracking-wider">Benefit Limits (in PKR)</span>
+                  <a href="#compare-benefits" class="font-label text-label-sm text-secondary underline hover:opacity-80">Compare all benefits (limits in PKR)</a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-lg gap-y-gutter-sm bg-surface-container-lowest/85 border border-outline-variant/70 rounded-lg p-gutter-md">
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Medical Expenses &amp; Hospitalization Abroad</span>
+                    <span class="font-label text-label-sm text-primary tabular-nums shrink-0 text-right">100,000 (Excess $100)</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Accidental Death</span>
+                    <span class="font-label text-label-sm text-primary tabular-nums shrink-0">25,000</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Repatriation of Mortal Remains</span>
+                    <span class="font-label text-label-sm text-primary shrink-0">Actual Expenses</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Transport or Repatriation (Illness / Accident)</span>
+                    <span class="font-label text-label-sm text-primary shrink-0">Actual Expenses</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Repatriation of Family Member Travelling</span>
+                    <span class="font-label text-label-sm text-primary shrink-0">Actual Expenses</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Emergency Dental Care</span>
+                    <span class="font-label text-label-sm text-primary tabular-nums shrink-0">600</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Delivery of Medicines</span>
+                    <span class="font-label text-label-sm text-primary shrink-0">Actual Expenses</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Travel of One Immediate Family Member</span>
+                    <span class="font-label text-label-sm text-primary tabular-nums shrink-0">100/Day Max 1,000</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Long Distance Medical Information Service</span>
+                    <span class="font-label text-label-sm text-on-success-container shrink-0">Unlimited</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Relay of Urgent Messages</span>
+                    <span class="font-label text-label-sm text-on-success-container shrink-0">Unlimited</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Loss of Credit Card</span>
+                    <span class="font-label text-label-sm text-primary tabular-nums shrink-0">2,000</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Medical Referral / Local Specialist</span>
+                    <span class="font-label text-label-sm text-primary shrink-0">Actual Expenses</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Loss of Passport</span>
+                    <span class="font-label text-label-sm text-primary tabular-nums shrink-0">500</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/40">
+                    <span class="font-body text-body-sm text-on-surface">Delayed Departure</span>
+                    <span class="font-label text-label-sm text-primary tabular-nums shrink-0">1,000</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs md:col-span-2">
+                    <span class="font-body text-body-sm text-on-surface">Compensation for In-Flight Loss of Checked in Baggage</span>
+                    <span class="font-label text-label-sm text-primary tabular-nums shrink-0">1,000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Section 01: Insured Person (Sparrow Numbered Card with Navy Gradient Header Strip) -->
+        <section class="bg-gradient-to-r from-surface-container-lowest via-primary-container/25 to-primary-container/50 border border-primary/25 rounded-xl shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-primary-dark via-primary to-primary/85 text-on-primary px-gutter-lg py-gutter-sm flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+            <span class="font-label text-label-md">Traveller details</span>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-full border border-secondary/35 bg-secondary-container/60 text-secondary font-headline text-label-md flex items-center justify-center shrink-0">01</span>
+              <div>
+                <h2 class="font-headline text-title-lg text-primary">Insured person</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Enter names and documents exactly as they appear on passports.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+              <div>
+                <label for="insured-name" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">person</span>
+                  <span>Full name</span>
+                </label>
+                <input id="insured-name" type="text" value="Ali Ahmed" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+              <div>
+                <label for="insured-dob" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">calendar_today</span>
+                  <span>Date of birth</span>
+                </label>
+                <input id="insured-dob" type="text" value="16 Dec 2008" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+              </div>
+              <div>
+                <label for="insured-passport" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">badge</span>
+                  <span>Passport number</span>
+                </label>
+                <input id="insured-passport" type="text" value="AB9283741" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+
+              <div>
+                <label for="insured-cnic" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">credit_card</span>
+                  <span>CNIC</span>
+                </label>
+                <input id="insured-cnic" type="text" value="42101-8472910-3" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+              <div>
+                <label for="insured-email" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">mail</span>
+                  <span>Email</span>
+                </label>
+                <input id="insured-email" type="email" value="ali.ahmed@sparrow.pk" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+              <div>
+                <label for="insured-mobile" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">call</span>
+                  <span>Mobile number</span>
+                </label>
+                <input id="insured-mobile" type="tel" value="+92 300 4128910" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+              </div>
+
+              <div>
+                <label for="insured-country" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">public</span>
+                  <span>Destination country</span>
+                </label>
+                <select id="insured-country" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                  <option selected>United Arab Emirates</option>
+                  <option>Saudi Arabia</option>
+                  <option>United Kingdom</option>
+                  <option>United States</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="insured-address" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">location_on</span>
+                  <span>Address</span>
+                </label>
+                <input id="insured-address" type="text" value="House 14, Street 6, Clifton Block 5, Karachi" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+
+              <div class="sm:col-span-2 lg:col-span-3">
+                <label for="insured-remarks" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">chat_bubble_outline</span>
+                  <span>Remarks (optional)</span>
+                </label>
+                <input id="insured-remarks" type="text" placeholder="Any special medical or policy notes" value="Standard worldwide travel policy" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 02: Beneficiary (Sparrow Numbered Card with Crimson Gradient Header Strip) -->
+        <section class="bg-gradient-to-r from-surface-container-lowest via-secondary-container/20 to-secondary-container/45 border border-secondary/25 rounded-xl shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-on-secondary-container via-secondary to-secondary/90 text-on-secondary px-gutter-lg py-gutter-sm flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group_add</span>
+            <span class="font-label text-label-md">Beneficiary</span>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-full border border-secondary/35 bg-secondary-container/60 text-secondary font-headline text-label-md flex items-center justify-center shrink-0">02</span>
+              <div>
+                <h2 class="font-headline text-title-lg text-primary">Beneficiary</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">The person who receives the benefit if something happens to the insured.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+              <div>
+                <label for="ben-name" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">person</span>
+                  <span>Full name</span>
+                </label>
+                <input id="ben-name" type="text" value="Sara Ahmed" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+              <div>
+                <label for="ben-relation" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">groups</span>
+                  <span>Relationship with insured</span>
+                </label>
+                <select id="ben-relation" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                  <option selected>Spouse</option>
+                  <option>Parent</option>
+                  <option>Sibling</option>
+                  <option>Child</option>
+                </select>
+              </div>
+              <div>
+                <label for="ben-mobile" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">call</span>
+                  <span>Mobile number</span>
+                </label>
+                <input id="ben-mobile" type="tel" value="+92 321 9823411" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+              </div>
+
+              <div>
+                <label for="ben-cnic" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">credit_card</span>
+                  <span>CNIC</span>
+                </label>
+                <input id="ben-cnic" type="text" value="42101-5519204-2" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+              <div>
+                <label for="ben-gender" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">wc</span>
+                  <span>Gender</span>
+                </label>
+                <select id="ben-gender" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                  <option selected>Female</option>
+                  <option>Male</option>
+                </select>
+              </div>
+              <div>
+                <label for="ben-address" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">location_on</span>
+                  <span>Address</span>
+                </label>
+                <input id="ben-address" type="text" value="House 14, Street 6, Clifton Block 5, Karachi" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 03: Family Details (Sparrow Numbered Card with Navy Gradient Header Strip) -->
+        <section id="family-section" class="bg-gradient-to-r from-surface-container-lowest via-primary-container/25 to-primary-container/50 border border-primary/25 rounded-xl shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-primary-dark via-primary to-primary/85 text-on-primary px-gutter-lg py-gutter-sm flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span class="font-label text-label-md">Family cover</span>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-8 h-8 rounded-full border border-secondary/35 bg-secondary-container/60 text-secondary font-headline text-label-md flex items-center justify-center shrink-0">03</span>
+                <div>
+                  <h2 class="font-headline text-title-lg text-primary">Family details</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">Spouse &amp; up to 3 children covered under this family policy.</p>
+                </div>
+              </div>
+              <span class="font-label text-label-sm text-secondary">1 of 3 children added</span>
+            </div>
+
+            <!-- Spouse Block -->
+            <div class="bg-surface-container-lowest/90 border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-outline-variant/60 pb-gutter-xs">
+                <h3 class="font-headline text-title-lg text-primary">Spouse</h3>
+                <span class="font-label text-label-sm text-on-surface-variant">Relationship: Spouse</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+                <div>
+                  <label for="spouse-name" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                    <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">person</span>
+                    <span>Full name</span>
+                  </label>
+                  <input id="spouse-name" type="text" value="Sara Ahmed" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                </div>
+                <div>
+                  <label for="spouse-dob" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                    <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">calendar_today</span>
+                    <span>Date of birth</span>
+                  </label>
+                  <input id="spouse-dob" type="text" value="12 May 1990" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+                </div>
+                <div>
+                  <label for="spouse-passport" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                    <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">badge</span>
+                    <span>Passport number</span>
+                  </label>
+                  <input id="spouse-passport" type="text" value="CD4829103" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-primary">
+                </div>
+                <div>
+                  <label for="spouse-cnic" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                    <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">credit_card</span>
+                    <span>CNIC</span>
+                  </label>
+                  <input id="spouse-cnic" type="text" value="42101-5519204-2" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-primary">
+                </div>
+                <div>
+                  <label for="spouse-gender" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                    <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">wc</span>
+                    <span>Gender</span>
+                  </label>
+                  <select id="spouse-gender" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                    <option selected>Female</option>
+                    <option>Male</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="spouse-rel" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                    <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">groups</span>
+                    <span>Relationship</span>
+                  </label>
+                  <input id="spouse-rel" type="text" value="Spouse" readonly class="w-full rounded-lg bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface-variant">
+                </div>
+              </div>
+            </div>
+
+            <!-- Child 1 Block -->
+            <div class="bg-surface-container-lowest/90 border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-outline-variant/60 pb-gutter-xs">
+                <h3 class="font-headline text-title-lg text-primary">Child 1</h3>
+                <button type="button" class="font-label text-label-sm text-secondary hover:underline">Remove</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+                <div>
+                  <label for="child1-name" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                    <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">person</span>
+                    <span>Full name</span>
+                  </label>
+                  <input id="child1-name" type="text" value="Zayd Ahmed" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                </div>
+                <div>
+                  <label for="child1-dob" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                    <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">calendar_today</span>
+                    <span>Date of birth</span>
+                  </label>
+                  <input id="child1-dob" type="text" value="04 Aug 2018" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+                </div>
+                <div>
+                  <label for="child1-passport" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                    <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">badge</span>
+                    <span>Passport number</span>
+                  </label>
+                  <input id="child1-passport" type="text" value="EF1029384" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-primary">
+                </div>
+                <div>
+                  <label for="child1-rel" class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs mb-gutter-xs">
+                    <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">groups</span>
+                    <span>Relationship</span>
+                  </label>
+                  <input id="child1-rel" type="text" value="Child" readonly class="w-full rounded-lg bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface-variant">
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <button type="button" class="inline-flex items-center gap-gutter-xs rounded-lg border border-primary bg-surface-container-lowest hover:bg-primary-container/40 text-primary px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span>Add a child</span>
+              </button>
+              <span class="font-body text-body-sm text-on-surface-variant">1 of 3 children</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Sticky Sparrow Dark-Header Policy Summary Sidebar -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-gutter-md">
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col">
+          <!-- Dark Navy Header matching Sparrow Insurance Payment sidebar -->
+          <div class="bg-gradient-to-r from-primary-dark via-primary to-primary-dark text-on-primary p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="bg-secondary text-on-secondary font-label text-label-sm px-gutter-sm py-0.5 rounded-full">Recommended</span>
+              <span class="font-mono text-body-sm text-primary-container" id="sidebar-code">#SP-GOLD-100</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-on-primary mt-gutter-xs" id="sidebar-title">GOLDPLUS</h2>
+            <p class="font-body text-body-sm text-primary-container">Underwritten by EFU Allianz</p>
+          </div>
+
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm text-body-md">
+              <div class="flex items-center justify-between">
+                <span class="text-on-surface-variant">Cover</span>
+                <span class="font-label text-on-surface">Worldwide (WW)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-on-surface-variant">Dates</span>
+                <span class="font-label text-on-surface tabular-nums">10 Dec 2026 – 11 Dec 2026</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-on-surface-variant">Insured</span>
+                <span class="font-label text-on-surface" id="sidebar-travellers">Family · 3 traveller(s)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-on-surface-variant">Medical limit</span>
+                <span class="font-label text-on-surface tabular-nums" id="sidebar-medical">USD 50,000</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-on-surface-variant">Deductible</span>
+                <span class="font-label text-on-success-container">Excess $100</span>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-surface-container-low via-primary-container/25 to-surface-container-low border border-primary/15 rounded-lg p-gutter-md flex flex-col gap-gutter-xs text-body-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-on-surface-variant">Premium</span>
+                <span class="font-label text-on-surface tabular-nums" id="sidebar-premium">PKR 71,735</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-on-surface-variant">Advance tax</span>
+                <span class="font-label text-on-surface tabular-nums">PKR 0</span>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant mt-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Total payable</span>
+                <span class="font-headline text-headline-md text-primary tabular-nums" id="sidebar-total">PKR 83,950</span>
+              </div>
+            </div>
+
+            <button data-component-id="button-primary-card" data-component-type="button" data-component-variant="primary" type="button" class="w-full bg-primary hover:bg-primary-dark text-on-primary rounded-md px-gutter-lg py-gutter-md font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change">
+              <span>Continue to payment →</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3 Trust Rows matching Sparrow Payment/Listing -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-sm text-body-sm text-on-surface-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">verified_user</span>
+            <span>Instant PDF policy certificate on payment</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">event_available</span>
+            <span>14-day free-look full refund guarantee</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">support_agent</span>
+            <span>24/7 multilingual emergency medical desk</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="bg-surface-container-low border-t border-outline-variant mt-auto">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+      <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M4 22L18 8L32 14L20 18L14 28L4 22Z" fill="#1A366B"></path>
+            <path d="M12 16L28 8L20 18L12 16Z" fill="#C81E2B"></path>
+          </svg>
+          <span class="font-headline text-title-lg text-primary">Sparrow Flights</span>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant">Journeys for a brighter tomorrow.</p>
+      </div>
+      <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+        <h3 class="font-label text-label-lg text-on-surface mb-gutter-xs">Useful links</h3>
+        <a href="#flights" class="font-body text-body-md text-on-surface-variant hover:text-primary">Search flights</a>
+        <a href="#bookings" class="font-body text-body-md text-on-surface-variant hover:text-primary">My bookings</a>
+        <a href="#help" class="font-body text-body-md text-on-surface-variant hover:text-primary">Help centre</a>
+        <a href="#about" class="font-body text-body-md text-on-surface-variant hover:text-primary">About us</a>
+      </div>
+      <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+        <h3 class="font-label text-label-lg text-on-surface mb-gutter-xs">Follow us</h3>
+        <div class="flex items-center gap-gutter-sm text-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">public</span>
+          <span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
+          <span class="material-symbols-outlined" aria-hidden="true">play_circle</span>
+        </div>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+        <h3 class="font-label text-label-lg text-on-surface">Subscribe to our newsletter</h3>
+        <div class="flex items-center gap-gutter-sm">
+          <input type="email" placeholder="Your email address" class="flex-1 rounded-full bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+          <button type="button" class="rounded-full bg-primary hover:bg-primary-dark text-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-outline-variant py-gutter-md px-gutter-md md:px-gutter-lg">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-body-sm text-on-surface-variant">
+        <span>© 2026 Sparrow Flights. The calm journey.</span>
+        <span>Travel Insurance Module</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const PLANS = {
+      goldplus: {
+        title: 'GOLDPLUS',
+        code: '#SP-GOLD-100',
+        price: 'PKR 83,950',
+        premium: 'PKR 71,735',
+        medical: 'USD 50,000'
+      },
+      platinum: {
+        title: 'PLATINUM',
+        code: '#SP-PLAT-100',
+        price: 'PKR 112,500',
+        premium: 'PKR 95,625',
+        medical: 'USD 100,000'
+      }
+    };
+
+    function selectPlan(planId) {
+      const plan = PLANS[planId];
+      if (!plan) return;
+      ['goldplus', 'platinum'].forEach(function (id) {
+        const card = document.getElementById('card-' + id);
+        const btn = document.getElementById('btn-select-' + id);
+        if (!card || !btn) return;
+        if (id === planId) {
+          card.className = 'bg-gradient-to-r from-surface-container-lowest via-primary-container/25 to-primary-container/50 border-2 border-primary rounded-xl shadow-sm overflow-hidden';
+          btn.className = 'mt-gutter-xs bg-primary hover:bg-primary-dark text-on-primary rounded-lg px-gutter-lg py-gutter-sm font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change';
+          btn.innerHTML = '<span>✓ Plan selected</span>';
+        } else {
+          card.className = 'bg-gradient-to-r from-surface-container-lowest via-primary-container/25 to-primary-container/50 border border-primary/25 border-t-2 border-t-primary rounded-xl shadow-sm overflow-hidden';
+          btn.className = 'mt-gutter-xs border-2 border-primary bg-surface-container-lowest hover:bg-primary-container/30 text-primary rounded-lg px-gutter-lg py-gutter-sm font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change';
+          btn.innerHTML = '<span>Select plan</span>';
+        }
+      });
+      document.getElementById('sidebar-title').textContent = plan.title;
+      document.getElementById('sidebar-code').textContent = plan.code;
+      document.getElementById('sidebar-premium').textContent = plan.premium;
+      document.getElementById('sidebar-total').textContent = plan.price;
+      document.getElementById('sidebar-medical').textContent = plan.medical;
+    }
+
+    function setCoverMode(mode) {
+      const btnInd = document.getElementById('plan-btn-individual');
+      const btnFam = document.getElementById('plan-btn-family');
+      const familySection = document.getElementById('family-section');
+      const sidebarTravellers = document.getElementById('sidebar-travellers');
+      const gMeta = document.getElementById('goldplus-meta');
+      const pMeta = document.getElementById('platinum-meta');
+
+      if (mode === 'individual') {
+        btnInd.className = 'rounded-full px-gutter-md py-gutter-xs font-label text-label-sm bg-primary text-on-primary shadow-sm inline-flex items-center gap-gutter-xs transition-colors duration-state-change';
+        btnFam.className = 'rounded-full px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-primary inline-flex items-center gap-gutter-xs transition-colors duration-state-change';
+        if (familySection) familySection.classList.add('hidden');
+        if (sidebarTravellers) sidebarTravellers.textContent = 'Individual · 1 traveller(s)';
+        if (gMeta) gMeta.textContent = '2 days · Individual · taxes included';
+        if (pMeta) pMeta.textContent = '2 days · Individual · taxes included';
+      } else {
+        btnFam.className = 'rounded-full px-gutter-md py-gutter-xs font-label text-label-sm bg-primary text-on-primary shadow-sm inline-flex items-center gap-gutter-xs transition-colors duration-state-change';
+        btnInd.className = 'rounded-full px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-primary inline-flex items-center gap-gutter-xs transition-colors duration-state-change';
+        if (familySection) familySection.classList.remove('hidden');
+        if (sidebarTravellers) sidebarTravellers.textContent = 'Family · 3 traveller(s)';
+        if (gMeta) gMeta.textContent = '2 days · Family · taxes included';
+        if (pMeta) pMeta.textContent = '2 days · Family · taxes included';
+      }
+    }
+  </script>
+
+
+
+</body></html>

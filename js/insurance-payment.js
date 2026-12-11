@@ -66,22 +66,48 @@
   };
 
   const params = new URLSearchParams(location.search);
-  const planName = params.get('planName') || 'Sparrow Care Comprehensive';
+  const planName = params.get('planName') || 'GOLDPLUS Family cover';
   const provider = params.get('provider') || 'EFU Allianz';
-  const planCode = params.get('planId') || 'SP-CARE-100';
+  const planCode = params.get('planId') || 'SP-GOLD-100';
   const badge = params.get('badge') || 'Recommended';
   const rating = params.get('rating') || '8.9';
   const ratingLabel = params.get('ratingLabel') || 'Excellent · 612 claims';
-  const medical = Number(params.get('medical')) || 30000000;
-  const deductible = params.get('deductible') || 'Zero excess';
-  const totalBase = Number(params.get('price')) || 18450;
+  const medical = Number(params.get('medical')) || 50000;
+  const deductible = params.get('deductible') || 'Excess PKR 100';
+  const totalBase = Number(params.get('price')) || 83950;
   const premiumParam = params.get('premium');
-  const travelType = params.get('travelType') || 'schengen';
-  const regionLabel = REGION_LABELS[travelType] || 'Schengen Area';
-  const startDate = params.get('startDate') || '2026-11-24';
-  const endDate = params.get('endDate') || '2026-12-01';
-  const dob = params.get('dob') || '1995-08-14';
-  const coverage = params.get('coverage') || 'Individual';
+  const travelType = params.get('travelType') || 'worldwide';
+  const regionLabel = REGION_LABELS[travelType] || 'Worldwide';
+  const startDate = params.get('startDate') || '2026-12-10';
+  const endDate = params.get('endDate') || '2026-12-11';
+  const dob = params.get('dob') || '2008-12-10';
+  const coverage = params.get('coverage') || 'Family';
+
+  let savedPayload = {};
+  try {
+    savedPayload = JSON.parse(sessionStorage.getItem('sparrowInsuranceBooking') || '{}');
+  } catch {
+    savedPayload = {};
+  }
+  const reviewValue = (key, fallback) => savedPayload[key] || fallback;
+  $$('[data-review-insured]').forEach((el) => { el.textContent = reviewValue('insuredName', 'Ali Ahmed'); });
+  $$('[data-review-passport]').forEach((el) => { el.textContent = reviewValue('insuredPassport', 'AB9283741'); });
+  $$('[data-review-email]').forEach((el) => { el.textContent = reviewValue('insuredEmail', 'ali.ahmed@sparrow.pk'); });
+  $$('[data-review-mobile]').forEach((el) => { el.textContent = reviewValue('insuredMobile', '+92 300 4128910'); });
+  $$('[data-review-beneficiary]').forEach((el) => { el.textContent = `${reviewValue('benName', 'Sara Ahmed')} (${reviewValue('benRelation', 'Spouse')})`; });
+  $$('[data-review-spouse]').forEach((el) => { el.textContent = `${reviewValue('spouseName', 'Sara Ahmed')} (${reviewValue('spousePassport', 'CD4829103')})`; });
+  $$('[data-review-child]').forEach((el) => { el.textContent = `${reviewValue('childName', 'Zayd Ahmed')} (${reviewValue('childPassport', 'EF1029384')})`; });
+  $$('[data-review-destination]').forEach((el) => { el.textContent = reviewValue('destinationCountry', 'United Arab Emirates'); });
+  const travellersCount = Number(params.get('travellersCount')) || savedPayload.travellersCount || (coverage === 'Individual' ? 1 : 3);
+  $$('[data-traveller-summary]').forEach((el) => {
+    el.textContent = `${coverage} · ${travellersCount} traveller(s) · Verified against passport`;
+  });
+  $$('[data-summary-travellers-count]').forEach((el) => {
+    el.textContent = String(travellersCount);
+  });
+  $$('[data-summary-travel-type]').forEach((el) => {
+    el.textContent = travelType === 'domestic' ? 'Domestic' : 'International';
+  });
 
   $$('[data-plan-title]').forEach((el) => { el.textContent = planName; });
   $$('[data-plan-provider]').forEach((el) => { el.textContent = provider; });
@@ -110,10 +136,11 @@
     Number(premiumParam) <= totalBase;
   const basePremium = hasValidPremium
     ? Number(premiumParam)
-    : Math.max(0, totalBase - Math.round((totalBase * 0.105) / 50) * 50);
+    : (totalBase === 83950 ? 71735 : Math.max(0, totalBase - Math.round((totalBase * 0.105) / 50) * 50));
   const taxes = Math.max(0, totalBase - basePremium);
   $('#summary-base').textContent = `PKR ${formatNumber(basePremium)}`;
-  $('#summary-taxes').textContent = `PKR ${formatNumber(taxes)}`;
+  if ($('#summary-taxes')) $('#summary-taxes').textContent = `PKR ${formatNumber(taxes)}`;
+  if ($('#summary-advance-tax')) $('#summary-advance-tax').textContent = 'PKR 0';
 
   const addonCheckboxes = $$('.addon-checkbox');
   const updateTotals = () => {
@@ -122,7 +149,7 @@
       0,
     );
     const grandTotal = totalBase + addonsTotal;
-    $('#summary-addons').textContent = `PKR ${formatNumber(addonsTotal)}`;
+    if ($('#summary-addons')) $('#summary-addons').textContent = `PKR ${formatNumber(addonsTotal)}`;
     $('#summary-total').textContent = `PKR ${formatNumber(grandTotal)}`;
     $('#bottom-total').textContent = `PKR ${formatNumber(grandTotal)}`;
     $('#pay-cta-label').textContent = `Pay PKR ${formatNumber(grandTotal)} & Issue Policy →`;
@@ -135,6 +162,15 @@
   payTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       payTabs.forEach((btn) => btn.classList.toggle('is-active', btn === tab));
+    });
+  });
+
+  $$('.policy-payment-option input[name="pay-way"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      $$('.policy-payment-option').forEach((option) => {
+        option.classList.toggle('is-active', option.contains(radio));
+        if (option.contains(radio)) option.classList.toggle('is-active', radio.checked);
+      });
     });
   });
 
