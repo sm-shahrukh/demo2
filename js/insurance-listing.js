@@ -75,10 +75,129 @@
     }).format(d);
   };
   const formatPKR = (val) => `PKR ${Number(val).toLocaleString("en-US")}`;
+  const plans = {
+    goldplus: {
+      name: "GOLDPLUS International",
+      monogram: "GP",
+      code: "SP-GOLD-100",
+      provider: "Underwritten by EFU Allianz · Worldwide (WW)",
+      badge: "Recommended",
+      rating: "8.9",
+      ratingLabel: "Excellent · 612 claims",
+      excess: "Excess PKR 100",
+      certificate: "Instant PDF certificate",
+      medicalLimit: 50000,
+      prices: {
+        Individual: { total: 48500, premium: 41450 },
+        Family: { total: 83950, premium: 71735 },
+      },
+    },
+    silver: {
+      name: "SILVER Sample",
+      monogram: "SS",
+      code: "DEMO-SILVER",
+      provider: "Sample plan · Provider details to be confirmed",
+      badge: "Sample plan",
+      excess: "Sample plan · details to confirm",
+      certificate: "Sample plan · details to confirm",
+      medicalLimit: 25000,
+      prices: {
+        Individual: { total: 37500, premium: 31875 },
+        Family: { total: 62500, premium: 53125 },
+      },
+    },
+    platinum: {
+      name: "PLATINUM Sample",
+      monogram: "PS",
+      code: "DEMO-PLATINUM",
+      provider: "Sample plan · Provider details to be confirmed",
+      badge: "Sample plan",
+      excess: "Sample plan · details to confirm",
+      certificate: "Sample plan · details to confirm",
+      medicalLimit: 100000,
+      prices: {
+        Individual: { total: 68000, premium: 57800 },
+        Family: { total: 112500, premium: 95625 },
+      },
+    },
+  };
+  const benefitLabels = {
+    medical: "Medical Expenses & Hospitalization Abroad",
+    "mortal-remains": "Repatriation of Mortal Remains",
+    "family-repatriation": "Repatriation of Family Member Travelling",
+    medicines: "Delivery of Medicines",
+    "medical-info": "Long Distance Medical Information Service",
+    "credit-card": "Loss of Credit Card",
+    passport: "Loss of Passport",
+    baggage: "Compensation for In-Flight Loss of Checked in Baggage",
+    "accidental-death": "Accidental Death",
+    "transport-repatriation": "Transport or Repatriation (Illness / Accident)",
+    dental: "Emergency Dental Care",
+    "family-member": "Travel of One Immediate Family Member",
+    "urgent-messages": "Relay of Urgent Messages",
+    "medical-referral": "Medical Referral / Local Specialist",
+    "delayed-departure": "Delayed Departure",
+  };
+  const benefitSchedules = {
+    goldplus: {
+      medical: "50,000 (Excess PKR 100)",
+      "mortal-remains": "Actual Expenses",
+      "family-repatriation": "Actual Expenses",
+      medicines: "Actual Expenses",
+      "medical-info": "Unlimited",
+      "credit-card": "300",
+      passport: "300",
+      baggage: "400",
+      "accidental-death": "10,000",
+      "transport-repatriation": "Actual Expenses",
+      dental: "600",
+      "family-member": "100/Day Max 1,000",
+      "urgent-messages": "Unlimited",
+      "medical-referral": "Actual Expenses",
+      "delayed-departure": "300",
+    },
+    silver: {
+      medical: "25,000 (Illustrative)",
+      "mortal-remains": "Illustrative",
+      "family-repatriation": "Illustrative",
+      medicines: "Illustrative",
+      "medical-info": "Illustrative",
+      "credit-card": "200",
+      passport: "200",
+      baggage: "200",
+      "accidental-death": "5,000",
+      "transport-repatriation": "Illustrative",
+      dental: "300",
+      "family-member": "50/Day Max 500",
+      "urgent-messages": "Illustrative",
+      "medical-referral": "Illustrative",
+      "delayed-departure": "200",
+    },
+    platinum: {
+      medical: "100,000 (Illustrative)",
+      "mortal-remains": "Illustrative",
+      "family-repatriation": "Illustrative",
+      medicines: "Illustrative",
+      "medical-info": "Illustrative",
+      "credit-card": "600",
+      passport: "600",
+      baggage: "800",
+      "accidental-death": "20,000",
+      "transport-repatriation": "Illustrative",
+      dental: "1,200",
+      "family-member": "200/Day Max 2,000",
+      "urgent-messages": "Illustrative",
+      "medical-referral": "Illustrative",
+      "delayed-departure": "600",
+    },
+  };
+  let selectedPlanId = "goldplus";
 
-  const sortBar = $("#sort-bar-section");
-  const familyCard = $("#family-plan-card");
-  const individualEmpty = $("#individual-empty-card");
+  const getPlanPricing = (mode, planId = selectedPlanId) => {
+    if (mode === "Student") return { total: 64500, premium: 55100 };
+    return plans[planId]?.prices[mode] || plans.goldplus.prices.Family;
+  };
+
   const familySection = $("#family-section");
   const childrenContainer = $("#children-container");
   const addChildBtn = $("#add-child-btn");
@@ -152,6 +271,39 @@
     updateChildrenCounters();
   });
 
+  function updateBenefitTables() {
+    const schedule = benefitSchedules[selectedPlanId] || benefitSchedules.goldplus;
+
+    $$("[data-benefit-key]").forEach((row) => {
+      const value = schedule[row.dataset.benefitKey] || "Illustrative";
+      const valueElement = row.querySelector(".ins-benefit-val");
+      if (!valueElement) return;
+      valueElement.textContent = value;
+      valueElement.classList.toggle(
+        "is-unlimited",
+        value.toLowerCase() === "unlimited"
+      );
+    });
+
+    const comparisonBody = $("#benefits-comparison-body");
+    if (comparisonBody) {
+      comparisonBody.innerHTML = Object.entries(benefitLabels)
+        .map(([key, label]) => `
+          <tr>
+            <td>${label}</td>
+            <td class="text-end fw-bold text-primary">${benefitSchedules.goldplus[key]}</td>
+            <td class="text-end fw-bold text-primary">${benefitSchedules.silver[key]}</td>
+            <td class="text-end fw-bold text-primary">${benefitSchedules.platinum[key]}</td>
+          </tr>
+        `)
+        .join("");
+    }
+
+    if ($("#benefitsModalLabel")) {
+      $("#benefitsModalLabel").textContent = "Compare Plan Benefits";
+    }
+  }
+
   function updateSummaryUI() {
     const mode = getCoverageMode();
     const isIndividual = mode === "Individual";
@@ -161,13 +313,25 @@
     const end = parseDate(endIso);
     const days = Math.max(1, Math.round((end - start) / 86400000) + 1);
 
-    if (sortBar) sortBar.hidden = isIndividual;
-    if (familyCard) familyCard.hidden = isIndividual;
-    if (individualEmpty) individualEmpty.hidden = !isIndividual;
     if (familySection) familySection.hidden = isIndividual;
 
-    $$("[data-mode-switch]").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.modeSwitch === mode);
+    const plan = plans[selectedPlanId] || plans.goldplus;
+    $$("[data-mode-switch]").forEach((button) => {
+      const active = button.dataset.modeSwitch === mode;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    $$("[data-plan-choice]").forEach((button) => {
+      const active = button.dataset.planChoice === selectedPlanId;
+      button.classList.toggle("is-selected", active);
+      button.setAttribute("aria-pressed", String(active));
+      const status = button.querySelector(".ins-plan-option-status");
+      if (status) status.textContent = active ? "Selected" : "Select";
+    });
+    $$("[data-plan-option-price]").forEach((price) => {
+      price.textContent = formatPKR(
+        getPlanPricing(mode, price.dataset.planOptionPrice).total
+      );
     });
 
     const startShort = formatShort(startIso);
@@ -188,33 +352,67 @@
       $("#sidebar-travellers").textContent = `${mode} · ${travellersCount} traveller(s)`;
     }
 
-    const total = mode === "Student" ? 64500 : 83950;
-    const premium = mode === "Student" ? 55100 : 71735;
+    const { total, premium } = getPlanPricing(mode);
+    if ($("#selected-plan-title")) $("#selected-plan-title").textContent = plan.name;
+    if ($("#selected-plan-monogram")) {
+      $("#selected-plan-monogram").textContent = plan.monogram;
+    }
+    if ($("#selected-plan-provider")) {
+      $("#selected-plan-provider").textContent = plan.provider;
+    }
+    if ($("#selected-plan-excess")) {
+      $("#selected-plan-excess").textContent = plan.excess;
+    }
+    if ($("#selected-plan-certificate")) {
+      $("#selected-plan-certificate").textContent = plan.certificate;
+    }
+    if ($("#plan-code-label")) $("#plan-code-label").textContent = `#${plan.code}`;
+    if ($("#plan-badge")) $("#plan-badge").textContent = plan.badge;
+    if ($("#plan-rating-pill")) {
+      $("#plan-rating-pill").hidden = !plan.rating;
+    }
+    if ($("#plan-rating-score")) {
+      $("#plan-rating-score").textContent = plan.rating || "";
+    }
+    if ($("#plan-rating-label")) {
+      $("#plan-rating-label").textContent = plan.ratingLabel || "";
+    }
+    if ($("#goldplus-benefits")) {
+      $("#goldplus-benefits").hidden = false;
+    }
+    if ($("#sample-benefit-note")) {
+      $("#sample-benefit-note").hidden = true;
+    }
+    if ($("#sample-benefit-title")) {
+      $("#sample-benefit-title").textContent = `${plan.name} coverage preview`;
+    }
+    if ($("#sample-medical-limit")) {
+      $("#sample-medical-limit").textContent = formatPKR(plan.medicalLimit);
+    }
+    if ($("#selected-plan-footer")) {
+      $("#selected-plan-footer").hidden = selectedPlanId !== "goldplus";
+    }
     if ($("#plan-price")) $("#plan-price").textContent = formatPKR(total);
     if ($("#sidebar-premium")) $("#sidebar-premium").textContent = formatPKR(premium);
     if ($("#sidebar-total")) $("#sidebar-total").textContent = formatPKR(total);
+    updateBenefitTables();
   }
 
-  // Sort bar interactions
-  const sortTabs = $$(".ins-sort-tab");
-  sortTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      sortTabs.forEach((item) => {
-        const active = item === tab;
-        item.classList.toggle("is-active", active);
-        item.setAttribute("aria-pressed", String(active));
-      });
+  $$("[data-mode-switch]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const radio = document.querySelector(
+        `input[name="insuranceCoverage"][value="${button.dataset.modeSwitch}"]`
+      );
+      if (!radio) return;
+      radio.checked = true;
+      radio.dispatchEvent(new Event("change", { bubbles: true }));
     });
   });
 
-  // Mode switch buttons inside Individual empty card
-  $$("[data-mode-switch]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetMode = btn.dataset.modeSwitch;
-      const radio = document.querySelector(
-        `input[name="insuranceCoverage"][value="${targetMode}"]`
-      );
-      if (radio) radio.checked = true;
+  $$("[data-plan-choice]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!plans[button.dataset.planChoice]) return;
+      selectedPlanId = button.dataset.planChoice;
       updateSummaryUI();
     });
   });
@@ -232,10 +430,10 @@
   // Continue to payment -> save state & navigate
   $("#continue-payment-btn")?.addEventListener("click", () => {
     const mode = getCoverageMode();
+    const plan = plans[selectedPlanId] || plans.goldplus;
     const startIso = $("#ins-start")?.value || "2027-01-27";
     const endIso = $("#ins-end")?.value || "2030-01-01";
-    const total = mode === "Student" ? 64500 : 83950;
-    const premium = mode === "Student" ? 55100 : 71735;
+    const { total, premium } = getPlanPricing(mode);
     const childCount = $$("[data-child-card]").length;
     const travellersCount = mode === "Individual" ? 1 : 2 + childCount;
 
@@ -251,9 +449,11 @@
       travelType: $("#ins-travel-type")?.value || "worldwide",
       startDate: startIso,
       endDate: endIso,
-      planName: `GOLDPLUS ${mode} cover`,
-      planCode: "SP-GOLD-100",
-      provider: "EFU Allianz",
+      planName: plan.name,
+      planCode: plan.code,
+      provider: plan.provider,
+      badge: plan.badge,
+      medicalLimit: plan.medicalLimit,
       premium,
       total,
       travellersCount,
@@ -281,6 +481,15 @@
       startDate: startIso,
       endDate: endIso,
       price: String(total),
+      premium: String(premium),
+      planName: plan.name,
+      planId: plan.code,
+      provider: plan.provider,
+      badge: plan.badge,
+      rating: plan.rating || "Sample",
+      ratingLabel: plan.ratingLabel || "Sample plan · rating not verified",
+      medical: String(plan.medicalLimit),
+      deductible: plan.excess,
     });
     window.location.href = `insurance-payment.html?${params.toString()}`;
   });

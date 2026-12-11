@@ -34,7 +34,6 @@
         <div class="service-dock trip-dock bg-white rounded-4 shadow d-flex insurance-stay-tabs" role="group" aria-label="Trip coverage mode">
           <label class="dock-service"><input type="radio" name="insuranceCoverage" value="Individual" form="insurance-search-form" checked /> Individual</label>
           <label class="dock-service"><input type="radio" name="insuranceCoverage" value="Family" form="insurance-search-form" /> Family</label>
-          <label class="dock-service"><input type="radio" name="insuranceCoverage" value="Student" form="insurance-search-form" /> Student</label>
         </div>
 
         <form id="insurance-search-form" class="static-booking insurance-search-panel" novalidate>
@@ -103,7 +102,7 @@
         </div>
         <div class="insurance-rating-pill">
           <strong data-plan-rating>8.9</strong>
-          <span><b>Excellent</b> · 612 claims</span>
+          <span data-plan-rating-label>Excellent · 612 claims</span>
         </div>
       </div>
 
@@ -307,7 +306,7 @@
                 </div>
                 <div class="certificate-row">
                   <span>Deductible</span>
-                  <strong class="text-success">Zero excess</strong>
+                  <strong data-summary-deductible>Zero excess</strong>
                 </div>
               </div>
 

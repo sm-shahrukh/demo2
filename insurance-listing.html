@@ -33,7 +33,6 @@
         <div class="service-dock trip-dock bg-white rounded-4 shadow d-flex insurance-stay-tabs" role="group" aria-label="Trip coverage mode">
           <label class="dock-service"><input type="radio" name="insuranceCoverage" value="Individual" form="insurance-search-form" /> Individual</label>
           <label class="dock-service"><input type="radio" name="insuranceCoverage" value="Family" form="insurance-search-form" checked /> Family</label>
-          <label class="dock-service"><input type="radio" name="insuranceCoverage" value="Student" form="insurance-search-form" /> Student</label>
         </div>
 
         <form id="insurance-search-form" class="static-booking insurance-search-panel" novalidate>
@@ -85,80 +84,60 @@
         <!-- Left Column: Plan Selection & Traveller Forms -->
         <div class="col-12 col-lg-8 d-flex flex-column gap-4">
 
-          <!-- Sparrow 3-Tab Sort Bar (shown in Family / available plans mode) -->
-          <div id="sort-bar-section" class="row g-2">
-            <div class="col-12 col-sm-4">
-              <button type="button" class="ins-sort-tab is-active" data-sort-tab="recommended" aria-pressed="true">
-                <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
-                <div>
-                  <strong>Recommended</strong>
-                  <small>Our top picks for you</small>
-                </div>
-              </button>
-            </div>
-            <div class="col-12 col-sm-4">
-              <button type="button" class="ins-sort-tab" data-sort-tab="price" aria-pressed="false">
-                <i class="bi bi-tag" aria-hidden="true"></i>
-                <div>
-                  <strong>Lowest price</strong>
-                  <small>Best value plans</small>
-                </div>
-              </button>
-            </div>
-            <div class="col-12 col-sm-4">
-              <button type="button" class="ins-sort-tab" data-sort-tab="cover" aria-pressed="false">
-                <i class="bi bi-shield-check" aria-hidden="true"></i>
-                <div>
-                  <strong>Highest cover</strong>
-                  <small>Maximum medical limit</small>
-                </div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Individual / Empty State Card (from insurance_listing_individual.html) -->
-          <section id="individual-empty-card" class="ins-card-view ins-card-view--red p-4 d-flex flex-column gap-3" hidden>
-            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+          <!-- GOLDPLUS International plan shared by Individual and Family coverage -->
+          <section id="insurance-plan-card" class="ins-card-view ins-card-view--blue">
+            <div class="ins-plan-header d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 p-4 pb-0">
               <div>
                 <h2 class="h4 fw-bold text-primary mb-1">Pick a plan</h2>
                 <p class="mb-0 text-muted" style="font-size: 14px;">Compare the available cover for your journey.</p>
+                <span class="small text-muted" id="plan-meta">International Travel · <span id="plan-code-label">#SP-GOLD-100</span> · <span id="plan-days-label">1095</span> Days</span>
               </div>
               <div class="ins-mode-switch align-self-start" role="group" aria-label="Cover type">
-                <button type="button" class="ins-mode-btn is-active" data-mode-switch="Individual">
+                <button type="button" class="ins-mode-btn" data-mode-switch="Individual" aria-pressed="false">
                   <i class="bi bi-person" aria-hidden="true"></i>
                   <span>Individual</span>
                 </button>
-                <button type="button" class="ins-mode-btn" data-mode-switch="Family">
+                <button type="button" class="ins-mode-btn is-active" data-mode-switch="Family" aria-pressed="true">
                   <i class="bi bi-people" aria-hidden="true"></i>
                   <span>Family</span>
                 </button>
               </div>
             </div>
-
-            <div class="bg-white border rounded-3 p-3 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2" style="border-color: var(--color-border) !important;">
-              <div class="d-flex align-items-start gap-2">
-                <i class="bi bi-info-circle-fill text-danger mt-1" aria-hidden="true"></i>
-                <p class="mb-0 text-muted" style="font-size: 14px;">
-                  No plans are available for this traveller type. Try <strong class="text-primary">Family</strong> or modify your search.
-                </p>
-              </div>
-              <button type="button" class="btn btn-link p-0 fw-bold text-primary text-decoration-underline flex-shrink-0" style="font-size: 13px;" data-bs-toggle="modal" data-bs-target="#benefitsModal">
-                Compare all benefits (limits in PKR)
-              </button>
-            </div>
-          </section>
-
-          <!-- Family Plan Card: GOLDPLUS International (from insurance_listing.html) -->
-          <section id="family-plan-card" class="ins-card-view ins-card-view--blue">
             <div class="ins-ribbon-strip">
               <div class="d-flex flex-wrap align-items-center gap-3">
-                <span class="ins-ribbon-badge"><i class="bi bi-shield-check" aria-hidden="true"></i>Recommended</span>
-                <span class="small text-muted" id="plan-meta">International Travel · #SP-GOLD-100 · <span id="plan-days-label">1095</span> Days</span>
+                <span class="ins-ribbon-badge"><i class="bi bi-shield-check" aria-hidden="true"></i><span id="plan-badge">Recommended</span></span>
               </div>
-              <div class="ins-rating-pill">
-                <span class="ins-rating-score">8.9</span>
-                <span class="small text-muted">Excellent · 612 claims</span>
+              <div class="ins-rating-pill" id="plan-rating-pill">
+                <span class="ins-rating-score" id="plan-rating-score">8.9</span>
+                <span class="small text-muted" id="plan-rating-label">Excellent · 612 claims</span>
               </div>
+            </div>
+
+            <div class="p-4 pb-0">
+              <div class="row g-3" role="group" aria-label="Available plans">
+                <div class="col-12 col-md-4">
+                  <button type="button" class="ins-plan-option is-selected" data-plan-choice="goldplus" aria-pressed="true">
+                    <span class="ins-plan-option-heading"><strong>GOLDPLUS International</strong><span class="ins-plan-option-status">Selected</span></span>
+                    <span class="ins-plan-option-detail">Worldwide travel · PKR 50,000 medical limit</span>
+                    <span class="ins-plan-option-price" data-plan-option-price="goldplus">PKR 83,950</span>
+                  </button>
+                </div>
+                <div class="col-12 col-md-4">
+                  <button type="button" class="ins-plan-option" data-plan-choice="silver" aria-pressed="false">
+                    <span class="ins-plan-option-heading"><strong>SILVER Sample</strong><span class="ins-plan-option-status">Select</span></span>
+                    <span class="ins-plan-option-detail">Demo plan · PKR 25,000 sample medical limit</span>
+                    <span class="ins-plan-option-price" data-plan-option-price="silver">PKR 62,500</span>
+                  </button>
+                </div>
+                <div class="col-12 col-md-4">
+                  <button type="button" class="ins-plan-option" data-plan-choice="platinum" aria-pressed="false">
+                    <span class="ins-plan-option-heading"><strong>PLATINUM Sample</strong><span class="ins-plan-option-status">Select</span></span>
+                    <span class="ins-plan-option-detail">Demo plan · PKR 100,000 sample medical limit</span>
+                    <span class="ins-plan-option-price" data-plan-option-price="platinum">PKR 112,500</span>
+                  </button>
+                </div>
+              </div>
+              <p class="small text-muted mt-2 mb-0">SILVER and PLATINUM are sample plans with illustrative pricing and coverage.</p>
             </div>
 
             <div class="p-4 d-flex flex-column gap-3">
@@ -166,10 +145,10 @@
               <div class="row g-3 align-items-center pb-3 border-bottom" style="border-color: var(--color-border) !important;">
                 <div class="col-12 col-md-8 d-flex flex-column gap-3">
                   <div class="d-flex align-items-center gap-2">
-                    <span class="ins-monogram">GP</span>
+                    <span class="ins-monogram" id="selected-plan-monogram">GP</span>
                     <div>
-                      <h2 class="h5 fw-bold text-primary mb-0">GOLDPLUS International</h2>
-                      <p class="small text-muted mb-0">Underwritten by EFU Allianz · Worldwide (WW)</p>
+                      <h2 class="h5 fw-bold text-primary mb-0" id="selected-plan-title">GOLDPLUS International</h2>
+                      <p class="small text-muted mb-0" id="selected-plan-provider">Underwritten by EFU Allianz · Worldwide (WW)</p>
                     </div>
                   </div>
 
@@ -180,7 +159,7 @@
                       <span class="small text-muted">Cover starts</span>
                     </div>
                     <div class="ins-timeline-connector">
-                      <span class="small text-muted"><span id="timeline-days-label">1095 Days</span> · Excess PKR 100</span>
+                      <span class="small text-muted"><span id="timeline-days-label">1095 Days</span> · <span id="selected-plan-excess">Excess PKR 100</span></span>
                       <div class="ins-timeline-line-row">
                         <span class="ins-timeline-dot"></span>
                         <div class="ins-timeline-dash"></div>
@@ -188,7 +167,7 @@
                         <div class="ins-timeline-dash"></div>
                         <span class="ins-timeline-dot"></span>
                       </div>
-                      <span class="small text-muted">Instant PDF certificate</span>
+                      <span class="small text-muted" id="selected-plan-certificate">Instant PDF certificate</span>
                     </div>
                     <div class="text-end">
                       <p class="ins-timeline-date" id="card-end-short">01 Jan</p>
@@ -200,14 +179,12 @@
                 <div class="col-12 col-md-4 ins-price-col">
                   <p class="h3 fw-bold text-primary mb-0 tabular-nums" id="plan-price">PKR 83,950</p>
                   <span class="small text-muted"><span id="price-meta-days">1095 days</span> · <span id="price-meta-coverage">Family</span> · taxes included</span>
-                  <button type="button" class="ins-btn-primary mt-2">
-                    <span>✓ Plan selected</span>
-                  </button>
+                  <span class="ins-btn-primary mt-2"><span>✓ Plan selected</span></span>
                 </div>
               </div>
 
               <!-- All 15 TGS Medical & Travel Benefit Limits (in PKR) -->
-              <div>
+              <div id="goldplus-benefits">
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
                   <span class="fw-bold text-primary text-uppercase" style="font-size: 13px; letter-spacing: 0.04em;">Benefit Limits (in PKR)</span>
                   <button type="button" class="btn btn-link p-0 fw-bold text-danger text-decoration-underline" style="font-size: 12px;" data-bs-toggle="modal" data-bs-target="#benefitsModal">
@@ -218,65 +195,65 @@
                 <div class="ins-benefits-grid">
                   <div class="row g-x-4">
                     <div class="col-12 col-md-6">
-                      <div class="ins-benefit-row">
+                      <div class="ins-benefit-row" data-benefit-key="medical">
                         <span>Medical Expenses &amp; Hospitalization Abroad</span>
                         <span class="ins-benefit-val">50,000 (Excess PKR 100)</span>
                       </div>
-                      <div class="ins-benefit-row">
+                      <div class="ins-benefit-row" data-benefit-key="mortal-remains">
                         <span>Repatriation of Mortal Remains</span>
                         <span class="ins-benefit-val">Actual Expenses</span>
                       </div>
-                      <div class="ins-benefit-row">
+                      <div class="ins-benefit-row" data-benefit-key="family-repatriation">
                         <span>Repatriation of Family Member Travelling</span>
                         <span class="ins-benefit-val">Actual Expenses</span>
                       </div>
-                      <div class="ins-benefit-row">
+                      <div class="ins-benefit-row" data-benefit-key="medicines">
                         <span>Delivery of Medicines</span>
                         <span class="ins-benefit-val">Actual Expenses</span>
                       </div>
-                      <div class="ins-benefit-row">
+                      <div class="ins-benefit-row" data-benefit-key="medical-info">
                         <span>Long Distance Medical Information Service</span>
                         <span class="ins-benefit-val is-unlimited">Unlimited</span>
                       </div>
-                      <div class="ins-benefit-row">
+                      <div class="ins-benefit-row" data-benefit-key="credit-card">
                         <span>Loss of Credit Card</span>
                         <span class="ins-benefit-val">300</span>
                       </div>
-                      <div class="ins-benefit-row">
+                      <div class="ins-benefit-row" data-benefit-key="passport">
                         <span>Loss of Passport</span>
                         <span class="ins-benefit-val">300</span>
                       </div>
-                      <div class="ins-benefit-row is-last">
+                      <div class="ins-benefit-row is-last" data-benefit-key="baggage">
                         <span>Compensation for In-Flight Loss of Checked in Baggage</span>
                         <span class="ins-benefit-val">400</span>
                       </div>
                     </div>
                     <div class="col-12 col-md-6">
-                      <div class="ins-benefit-row">
+                      <div class="ins-benefit-row" data-benefit-key="accidental-death">
                         <span>Accidental Death</span>
                         <span class="ins-benefit-val">10,000</span>
                       </div>
-                      <div class="ins-benefit-row">
+                      <div class="ins-benefit-row" data-benefit-key="transport-repatriation">
                         <span>Transport or Repatriation (Illness / Accident)</span>
                         <span class="ins-benefit-val">Actual Expenses</span>
                       </div>
-                      <div class="ins-benefit-row">
+                      <div class="ins-benefit-row" data-benefit-key="dental">
                         <span>Emergency Dental Care</span>
                         <span class="ins-benefit-val">600</span>
                       </div>
-                      <div class="ins-benefit-row">
+                      <div class="ins-benefit-row" data-benefit-key="family-member">
                         <span>Travel of One Immediate Family Member</span>
                         <span class="ins-benefit-val">100/Day Max 1,000</span>
                       </div>
-                      <div class="ins-benefit-row">
+                      <div class="ins-benefit-row" data-benefit-key="urgent-messages">
                         <span>Relay of Urgent Messages</span>
                         <span class="ins-benefit-val is-unlimited">Unlimited</span>
                       </div>
-                      <div class="ins-benefit-row">
+                      <div class="ins-benefit-row" data-benefit-key="medical-referral">
                         <span>Medical Referral / Local Specialist</span>
                         <span class="ins-benefit-val">Actual Expenses</span>
                       </div>
-                      <div class="ins-benefit-row is-last">
+                      <div class="ins-benefit-row is-last" data-benefit-key="delayed-departure">
                         <span>Delayed Departure</span>
                         <span class="ins-benefit-val">300</span>
                       </div>
@@ -284,9 +261,17 @@
                   </div>
                 </div>
               </div>
+              <div id="sample-benefit-note" class="ins-sample-benefit-note" hidden>
+                <h3 class="h6 fw-bold text-primary mb-2" id="sample-benefit-title">Sample plan coverage</h3>
+                <p class="mb-2">This is an illustrative sample plan. Confirm final benefits and limits with the insurer before purchase.</p>
+                <div class="d-flex justify-content-between gap-3 border-top pt-2">
+                  <span>Sample medical expenses &amp; hospitalization limit</span>
+                  <strong class="text-primary text-nowrap" id="sample-medical-limit">PKR 25,000</strong>
+                </div>
+              </div>
             </div>
 
-            <div class="ins-card-footer-strip d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="ins-card-footer-strip d-flex flex-wrap align-items-center justify-content-between gap-2" id="selected-plan-footer">
               <div class="d-flex flex-wrap align-items-center gap-3">
                 <span class="fw-bold" style="color: #14532d;"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Worldwide visa compliant</span>
                 <span class="text-muted"><i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>Instant PDF certificate</span>
@@ -575,30 +560,24 @@
       <div class="modal-content rounded-4 border-0 shadow">
         <div class="modal-header border-bottom">
           <div>
-            <h2 class="modal-title h5 fw-bold text-primary mb-0" id="benefitsModalLabel">GOLDPLUS International — Benefit Schedule</h2>
-            <small class="text-muted">All limits shown in PKR · Underwritten by EFU Allianz</small>
+            <h2 class="modal-title h5 fw-bold text-primary mb-0" id="benefitsModalLabel">Compare Plan Benefits</h2>
+            <small class="text-muted">All limits shown in PKR · Silver and Platinum values are illustrative</small>
           </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <p class="small text-muted mb-3">Includes PKR 50,000 Medical Expenses &amp; Hospitalization Abroad (Excess PKR 100), PKR 10,000 Accidental Death, PKR 600 Emergency Dental Care, Unlimited Long Distance Medical Information Service, and In-Flight Baggage Loss up to PKR 400.</p>
+          <p class="small text-muted mb-3">Compare the benefit limits for GOLDPLUS International, SILVER Sample and PLATINUM Sample.</p>
           <div class="table-responsive">
             <table class="table table-sm align-middle mb-0">
               <thead>
                 <tr>
                   <th>Benefit</th>
-                  <th class="text-end">GOLDPLUS (PKR)</th>
+                  <th class="text-end">GOLDPLUS</th>
+                  <th class="text-end">SILVER</th>
+                  <th class="text-end">PLATINUM</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr><td>Medical Expenses &amp; Hospitalization Abroad</td><td class="text-end fw-bold text-primary">50,000 (Excess PKR 100)</td></tr>
-                <tr><td>Accidental Death</td><td class="text-end fw-bold text-primary">10,000</td></tr>
-                <tr><td>Emergency Dental Care</td><td class="text-end fw-bold text-primary">600</td></tr>
-                <tr><td>Travel of One Immediate Family Member</td><td class="text-end fw-bold text-primary">100/Day Max 1,000</td></tr>
-                <tr><td>Loss of Credit Card / Passport</td><td class="text-end fw-bold text-primary">300 each</td></tr>
-                <tr><td>Delayed Departure</td><td class="text-end fw-bold text-primary">300</td></tr>
-                <tr><td>In-Flight Loss of Checked Baggage</td><td class="text-end fw-bold text-primary">400</td></tr>
-              </tbody>
+              <tbody id="benefits-comparison-body"></tbody>
             </table>
           </div>
         </div>

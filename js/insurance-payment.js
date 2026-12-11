@@ -71,8 +71,11 @@
   const planCode = params.get('planId') || 'SP-CARE-100';
   const badge = params.get('badge') || 'Recommended';
   const rating = params.get('rating') || '8.9';
+  const ratingLabel = params.get('ratingLabel') || 'Excellent · 612 claims';
   const medical = Number(params.get('medical')) || 30000000;
+  const deductible = params.get('deductible') || 'Zero excess';
   const totalBase = Number(params.get('price')) || 18450;
+  const premiumParam = params.get('premium');
   const travelType = params.get('travelType') || 'schengen';
   const regionLabel = REGION_LABELS[travelType] || 'Schengen Area';
   const startDate = params.get('startDate') || '2026-11-24';
@@ -85,9 +88,11 @@
   $$('[data-plan-code]').forEach((el) => { el.textContent = planCode; });
   $$('[data-plan-badge]').forEach((el) => { el.textContent = badge; });
   $$('[data-plan-rating]').forEach((el) => { el.textContent = rating; });
+  $$('[data-plan-rating-label]').forEach((el) => { el.textContent = ratingLabel; });
   $$('[data-summary-region]').forEach((el) => { el.textContent = regionLabel; });
   $$('[data-summary-coverage]').forEach((el) => { el.textContent = coverage; });
   $$('[data-summary-medical]').forEach((el) => { el.textContent = `PKR ${formatNumber(medical)}`; });
+  $$('[data-summary-deductible]').forEach((el) => { el.textContent = deductible; });
 
   const dateRangeText = `${formatDate(startDate)} – ${formatDate(endDate)}`;
   $$('[data-summary-dates]').forEach((el) => { el.textContent = dateRangeText; });
@@ -98,8 +103,15 @@
   const dobInput = $('#checkout-dob');
   if (dobInput) dobInput.value = formatDate(dob);
 
-  const taxes = Math.round((totalBase * 0.105) / 50) * 50;
-  const basePremium = Math.max(0, totalBase - taxes);
+  const hasValidPremium =
+    premiumParam !== null &&
+    Number.isFinite(Number(premiumParam)) &&
+    Number(premiumParam) >= 0 &&
+    Number(premiumParam) <= totalBase;
+  const basePremium = hasValidPremium
+    ? Number(premiumParam)
+    : Math.max(0, totalBase - Math.round((totalBase * 0.105) / 50) * 50);
+  const taxes = Math.max(0, totalBase - basePremium);
   $('#summary-base').textContent = `PKR ${formatNumber(basePremium)}`;
   $('#summary-taxes').textContent = `PKR ${formatNumber(taxes)}`;
 
