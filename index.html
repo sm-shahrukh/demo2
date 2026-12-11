@@ -1272,7 +1272,11 @@
               class="static-panel insurance-panel"
               aria-label="Travel insurance search"
             >
-              <form class="insurance-form" id="insurance-search-form" novalidate>
+              <form
+                class="insurance-form"
+                id="insurance-search-form"
+                novalidate
+              >
                 <div
                   class="trip-options d-flex align-items-center flex-wrap gap-3 mb-3 insurance-modes"
                   role="radiogroup"
@@ -1311,8 +1315,16 @@
                   >
                 </div>
 
-                <div class="journey-grid insurance-fields border rounded-3 position-relative" data-insurance-search>
-                  <input type="hidden" id="ins-package" name="package" value="" />
+                <div
+                  class="journey-grid insurance-fields border rounded-3 position-relative"
+                  data-insurance-search
+                >
+                  <input
+                    type="hidden"
+                    id="ins-package"
+                    name="package"
+                    value=""
+                  />
                   <button
                     type="button"
                     id="ins-package-trigger"
@@ -1323,13 +1335,23 @@
                   >
                     <small
                       >Package
-                      <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i
+                      <i
+                        class="bi bi-chevron-down text-primary ms-1"
+                        aria-hidden="true"
+                      ></i
                     ></small>
                     <strong data-ins-display="package">Select</strong>
-                    <span class="text-secondary" data-ins-caption="package">Choose coverage plan</span>
+                    <span class="text-secondary" data-ins-caption="package"
+                      >Choose coverage plan</span
+                    >
                   </button>
 
-                  <input type="hidden" id="ins-travel-type" name="travelType" value="" />
+                  <input
+                    type="hidden"
+                    id="ins-travel-type"
+                    name="travelType"
+                    value=""
+                  />
                   <button
                     type="button"
                     id="ins-travel-type-trigger"
@@ -1340,13 +1362,23 @@
                   >
                     <small
                       >Travel Type
-                      <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i
+                      <i
+                        class="bi bi-chevron-down text-primary ms-1"
+                        aria-hidden="true"
+                      ></i
                     ></small>
                     <strong data-ins-display="travelType">Select</strong>
-                    <span class="text-secondary" data-ins-caption="travelType">Choose destination region</span>
+                    <span class="text-secondary" data-ins-caption="travelType"
+                      >Choose destination region</span
+                    >
                   </button>
 
-                  <input type="hidden" id="ins-dob" name="dob" value="2008-12-10" />
+                  <input
+                    type="hidden"
+                    id="ins-dob"
+                    name="dob"
+                    value="2008-12-10"
+                  />
                   <button
                     type="button"
                     id="ins-dob-trigger"
@@ -1357,13 +1389,25 @@
                   >
                     <small
                       >Date of Birth
-                      <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i
+                      <i
+                        class="bi bi-chevron-down text-primary ms-1"
+                        aria-hidden="true"
+                      ></i
                     ></small>
-                    <strong data-ins-display="dob">10 <span>Dec ’08</span></strong>
-                    <span class="text-secondary" data-ins-caption="dob">Wednesday</span>
+                    <strong data-ins-display="dob"
+                      >10 <span>Dec ’08</span></strong
+                    >
+                    <span class="text-secondary" data-ins-caption="dob"
+                      >Wednesday</span
+                    >
                   </button>
 
-                  <input type="hidden" id="ins-start" name="startDate" value="2026-12-10" />
+                  <input
+                    type="hidden"
+                    id="ins-start"
+                    name="startDate"
+                    value="2026-12-10"
+                  />
                   <button
                     type="button"
                     id="ins-start-trigger"
@@ -1374,13 +1418,25 @@
                   >
                     <small
                       >Start Date
-                      <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i
+                      <i
+                        class="bi bi-chevron-down text-primary ms-1"
+                        aria-hidden="true"
+                      ></i
                     ></small>
-                    <strong data-ins-display="start">10 <span>Dec ’26</span></strong>
-                    <span class="text-secondary" data-ins-caption="start">Thursday</span>
+                    <strong data-ins-display="start"
+                      >10 <span>Dec ’26</span></strong
+                    >
+                    <span class="text-secondary" data-ins-caption="start"
+                      >Thursday</span
+                    >
                   </button>
 
-                  <input type="hidden" id="ins-end" name="endDate" value="2026-12-11" />
+                  <input
+                    type="hidden"
+                    id="ins-end"
+                    name="endDate"
+                    value="2026-12-11"
+                  />
                   <button
                     type="button"
                     id="ins-end-trigger"
@@ -1391,10 +1447,17 @@
                   >
                     <small
                       >End Date
-                      <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i
+                      <i
+                        class="bi bi-chevron-down text-primary ms-1"
+                        aria-hidden="true"
+                      ></i
                     ></small>
-                    <strong data-ins-display="end">11 <span>Dec ’26</span></strong>
-                    <span class="text-secondary" data-ins-caption="end">Friday</span>
+                    <strong data-ins-display="end"
+                      >11 <span>Dec ’26</span></strong
+                    >
+                    <span class="text-secondary" data-ins-caption="end"
+                      >Friday</span
+                    >
                   </button>
                 </div>
 
@@ -1425,7 +1488,8 @@
                       type="radio"
                       name="insuranceSpecialCover"
                       value="Student"
-                    /><span>Student</span><small>Student travel cover</small></label
+                    /><span>Student</span
+                    ><small>Student travel cover</small></label
                   >
                   <label class="border rounded-3 p-3"
                     ><input
@@ -1466,7 +1530,8 @@
                     ></i>
                     <strong>Schengen &amp; Worldwide Approved</strong>
                     <span class="text-secondary d-none d-md-inline"
-                      >24/7 emergency medical, baggage &amp; trip protection.</span
+                      >24/7 emergency medical, baggage &amp; trip
+                      protection.</span
                     >
                   </div>
                   <button
@@ -1474,7 +1539,8 @@
                     type="button"
                     popovertarget="support"
                   >
-                    <i class="bi bi-headset text-primary me-2"></i>Insurance support
+                    <i class="bi bi-headset text-primary me-2"></i>Insurance
+                    support
                   </button>
                 </div>
 
