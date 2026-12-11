@@ -97,7 +97,9 @@
       monogram: "SS",
       code: "DEMO-SILVER",
       provider: "Sample plan · Provider details to be confirmed",
-      badge: "Sample plan",
+      badge: "Recommended",
+      rating: "8.9",
+      ratingLabel: "Excellent · 612 claims",
       excess: "Sample plan · details to confirm",
       certificate: "Sample plan · details to confirm",
       medicalLimit: 25000,
@@ -111,7 +113,9 @@
       monogram: "PS",
       code: "DEMO-PLATINUM",
       provider: "Sample plan · Provider details to be confirmed",
-      badge: "Sample plan",
+      badge: "Recommended",
+      rating: "8.9",
+      ratingLabel: "Excellent · 612 claims",
       excess: "Sample plan · details to confirm",
       certificate: "Sample plan · details to confirm",
       medicalLimit: 100000,
@@ -325,8 +329,8 @@
       const active = button.dataset.planChoice === selectedPlanId;
       button.classList.toggle("is-selected", active);
       button.setAttribute("aria-pressed", String(active));
-      const status = button.querySelector(".ins-plan-option-status");
-      if (status) status.textContent = active ? "Selected" : "Select";
+      const banner = button.querySelector(".ins-plan-option-banner");
+      if (banner) banner.hidden = !active;
     });
     $$("[data-plan-option-price]").forEach((price) => {
       price.textContent = formatPKR(
@@ -367,7 +371,12 @@
       $("#selected-plan-certificate").textContent = plan.certificate;
     }
     if ($("#plan-code-label")) $("#plan-code-label").textContent = `#${plan.code}`;
-    if ($("#plan-badge")) $("#plan-badge").textContent = plan.badge;
+    if ($("#plan-badge")) {
+      $("#plan-badge").textContent = "Recommended";
+    }
+    if ($("#plan-badge-icon")) {
+      $("#plan-badge-icon").className = "bi bi-shield-check";
+    }
     if ($("#plan-rating-pill")) {
       $("#plan-rating-pill").hidden = !plan.rating;
     }

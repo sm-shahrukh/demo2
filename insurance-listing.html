@@ -105,7 +105,7 @@
             </div>
             <div class="ins-ribbon-strip">
               <div class="d-flex flex-wrap align-items-center gap-3">
-                <span class="ins-ribbon-badge"><i class="bi bi-shield-check" aria-hidden="true"></i><span id="plan-badge">Recommended</span></span>
+                <span class="ins-ribbon-badge"><i id="plan-badge-icon" class="bi bi-shield-check" aria-hidden="true"></i><span id="plan-badge">Recommended</span></span>
               </div>
               <div class="ins-rating-pill" id="plan-rating-pill">
                 <span class="ins-rating-score" id="plan-rating-score">8.9</span>
@@ -117,21 +117,24 @@
               <div class="row g-3" role="group" aria-label="Available plans">
                 <div class="col-12 col-md-4">
                   <button type="button" class="ins-plan-option is-selected" data-plan-choice="goldplus" aria-pressed="true">
-                    <span class="ins-plan-option-heading"><strong>GOLDPLUS International</strong><span class="ins-plan-option-status">Selected</span></span>
+                    <span class="ins-plan-option-banner"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Selected</span>
+                    <span class="ins-plan-option-heading"><strong>GOLDPLUS International</strong></span>
                     <span class="ins-plan-option-detail">Worldwide travel · PKR 50,000 medical limit</span>
                     <span class="ins-plan-option-price" data-plan-option-price="goldplus">PKR 83,950</span>
                   </button>
                 </div>
                 <div class="col-12 col-md-4">
                   <button type="button" class="ins-plan-option" data-plan-choice="silver" aria-pressed="false">
-                    <span class="ins-plan-option-heading"><strong>SILVER Sample</strong><span class="ins-plan-option-status">Select</span></span>
+                    <span class="ins-plan-option-banner" hidden><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Selected</span>
+                    <span class="ins-plan-option-heading"><strong>SILVER Sample</strong></span>
                     <span class="ins-plan-option-detail">Demo plan · PKR 25,000 sample medical limit</span>
                     <span class="ins-plan-option-price" data-plan-option-price="silver">PKR 62,500</span>
                   </button>
                 </div>
                 <div class="col-12 col-md-4">
                   <button type="button" class="ins-plan-option" data-plan-choice="platinum" aria-pressed="false">
-                    <span class="ins-plan-option-heading"><strong>PLATINUM Sample</strong><span class="ins-plan-option-status">Select</span></span>
+                    <span class="ins-plan-option-banner" hidden><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Selected</span>
+                    <span class="ins-plan-option-heading"><strong>PLATINUM Sample</strong></span>
                     <span class="ins-plan-option-detail">Demo plan · PKR 100,000 sample medical limit</span>
                     <span class="ins-plan-option-price" data-plan-option-price="platinum">PKR 112,500</span>
                   </button>
