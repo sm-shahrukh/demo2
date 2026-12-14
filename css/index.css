@@ -2829,9 +2829,32 @@ body:has(#service-visa:checked)
   display: grid;
   gap: var(--dropdown-item-gap);
 }
+#visa-passport-picker .service-picker-options {
+  max-height: 320px;
+  overflow-y: auto;
+}
 .service-picker-option {
   width: 100%;
   padding: var(--dropdown-item-padding-y) var(--dropdown-item-padding-x);
+}
+.country-flag {
+  display: inline-block;
+  width: 28px;
+  height: 19px;
+  flex: 0 0 28px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(15, 35, 95, 0.12);
+  vertical-align: middle;
+}
+.service-picker-option {
+  gap: 10px;
+  text-align: left;
+}
+[data-current-value] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
 .service-picker-option:hover,
 .service-picker-option:focus-visible,
@@ -5157,9 +5180,52 @@ body:has(#service-insurance:checked)
 .insurance-modes label {
   transition: background-color 160ms ease;
 }
-.insurance-modes label:has(input:focus-visible) {
+.visa-purpose-copy {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-14px);
+}
+.visa-purpose-copy strong {
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.insurance-modes label:has(input:focus-visible),
+.visa-purposes label:has(input:focus-visible) {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
+}
+.visa-purposes label:has(input:checked) {
+  background: var(--color-selected-bg);
+  font-weight: var(--font-weight-700);
+}
+.visa-purposes label:has(input:checked):before {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  box-shadow: var(--shadow-4);
+}
+.visa-purposes label {
+  transition: background-color 160ms ease;
+}
+.visa-journey-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.visa-journey-grid > .journey-cell:last-child {
+  border-right: 0 !important;
+}
+@media (max-width: 575px) {
+  .visa-journey-grid {
+    grid-template-columns: 1fr;
+  }
+  .visa-journey-grid > .journey-cell {
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .visa-journey-grid > .journey-cell:last-child {
+    border-bottom: 0;
+  }
 }
 .insurance-fields {
   display: grid;

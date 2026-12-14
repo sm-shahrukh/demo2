@@ -1,0 +1,751 @@
+/*
+ * Visa Booking uses the same cards, tags, icon rhythm, gradients and controls
+ * as Flight Listing. Visa fields and application behavior remain unchanged.
+ */
+
+.visa-book-page .visa-book-hero {
+  min-height: var(--flight-results-hero-height);
+  margin-top: -8px;
+  padding: 28px 0 64px;
+  background:
+    linear-gradient(105deg, #142b5ae8, #1d3a7894),
+    var(--hero-background-image, url("../images/destination-dubai.png"));
+  background-position: center 54%;
+  background-size: cover;
+}
+
+.visa-book-page .visa-book-hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.visa-book-page .visa-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  color: #c6d6f5;
+  font-size: var(--font-size-flight-caption);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.visa-book-page .visa-back-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.visa-book-page .visa-book-hero .eyebrow {
+  color: #c6d6f5;
+}
+
+.visa-book-page .visa-book-hero h1 {
+  margin: 4px 0 7px;
+  color: #ffffff;
+  font-size: var(--font-size-page-title-desktop);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.visa-book-page .visa-book-hero p:last-child {
+  margin: 0;
+  color: #e3eafa;
+  font-size: var(--font-size-flight-body);
+}
+
+.visa-book-page .visa-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgb(223 230 255 / 25%);
+  border-radius: 999px;
+  background: rgb(15 41 92 / 58%);
+  color: #dfe6ff;
+  white-space: nowrap;
+  box-shadow: 0 5px 16px rgb(7 19 37 / 12%);
+}
+
+.visa-book-page .visa-stepper span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.visa-book-page .visa-stepper b {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid rgb(223 230 255 / 30%);
+  border-radius: 50%;
+  font-size: var(--font-size-flight-micro);
+}
+
+.visa-book-page .visa-stepper .is-active b {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.visa-book-page .visa-stepper > i {
+  color: #ffffff;
+  font-size: var(--font-size-flight-caption);
+}
+
+.visa-book-page .visa-book-main {
+  margin-top: -36px;
+  padding-bottom: 44px;
+}
+
+.visa-book-page .visa-book-layout {
+  display: grid;
+  grid-template-columns: var(--flight-results-sidebar-width) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  min-width: 0;
+}
+
+.visa-book-page .visa-summary-rail {
+  position: sticky;
+  top: 18px;
+  min-width: 0;
+}
+
+.visa-book-page .visa-form-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* The summary uses the same white card and top-line tag as a Flight result. */
+.visa-book-page .visa-summary-card {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-brand-blue-light);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgb(24 47 85 / 7%);
+}
+
+.visa-book-page .visa-summary-card-head {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e9eef6;
+  background: linear-gradient(105deg, #edf3fc, #ffffff 72%);
+  color: var(--color-muted);
+  font-size: var(--font-size-flight-caption);
+}
+
+.visa-book-page .visa-summary-card-head .card-trip-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: linear-gradient(115deg, var(--color-brand-blue-light), var(--color-primary));
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.visa-book-page .visa-summary-card-head .icon {
+  width: 14px;
+  height: 14px;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+
+.visa-book-page .visa-summary-card-head .icon::before {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+
+.visa-book-page .visa-summary-card-title {
+  padding: 15px 16px 13px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.visa-book-page .visa-summary-card-title h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--color-primary);
+  font-size: var(--font-size-flight-title);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.visa-book-page .visa-summary-card-title h2 .icon {
+  width: 19px;
+  height: 19px;
+}
+
+.visa-book-page .visa-summary-card-title small {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: var(--font-size-flight-caption);
+}
+
+.visa-book-page .visa-summary-details {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-flight-caption);
+}
+
+.visa-book-page .visa-summary-details div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.visa-book-page .visa-summary-details dt {
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.visa-book-page .visa-summary-details dd {
+  margin: 0;
+  color: var(--color-primary);
+  font-weight: 700;
+  text-align: right;
+}
+
+.visa-book-page .visa-summary-total {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  background: linear-gradient(120deg, #f7f9fd, #ffffff);
+  font-size: var(--font-size-flight-caption);
+}
+
+.visa-book-page .visa-summary-total div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.visa-book-page .visa-summary-total div:last-child {
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-border);
+  color: var(--color-primary);
+  font-size: var(--font-size-flight-small);
+}
+
+.visa-book-page .visa-summary-total b {
+  color: var(--color-primary);
+  font-size: var(--font-size-flight-price);
+  letter-spacing: -0.03em;
+}
+
+.visa-book-page .visa-summary-note {
+  display: flex;
+  gap: 7px;
+  margin: 0 16px 12px;
+  padding: 9px 10px;
+  border: 1px solid var(--color-feature-border);
+  border-radius: 8px;
+  background: var(--color-feature-bg);
+  color: var(--color-primary);
+  font-size: var(--font-size-flight-micro);
+  line-height: 1.45;
+}
+
+.visa-book-page .visa-summary-note .icon {
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+}
+
+.visa-book-page .visa-summary-card > .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: calc(100% - 32px) !important;
+  min-height: 42px;
+  margin: 0 16px 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  background: var(--gradient-3);
+  box-shadow: var(--shadow-5);
+  color: #ffffff;
+  font-size: var(--font-size-flight-small);
+  font-weight: 700;
+}
+
+.visa-book-page .visa-summary-card > .btn .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.visa-book-page .visa-summary-card > .btn.is-submitted {
+  border-color: var(--color-primary-active);
+  background: var(--color-primary-active);
+}
+
+/* Section tabs reuse the Flight sort-card frame. */
+.visa-book-page .visa-form-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.visa-book-page .visa-form-tabs button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
+  color: var(--color-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition-interactive);
+}
+
+.visa-book-page .visa-form-tabs button:hover,
+.visa-book-page .visa-form-tabs button.is-active {
+  border-color: #b4c6e7;
+  background: linear-gradient(120deg, #ffffff, #f3f7ff);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-1px);
+}
+
+.visa-book-page .visa-form-tabs button > .icon {
+  flex: 0 0 auto;
+  width: 19px;
+  height: 19px;
+  color: var(--color-primary);
+}
+
+.visa-book-page .visa-form-tabs button > span:not(.sort-dot) {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.visa-book-page .visa-form-tabs strong {
+  color: var(--color-primary);
+  font-size: var(--font-size-flight-small);
+  font-weight: 700;
+}
+
+.visa-book-page .visa-form-tabs small {
+  color: var(--color-muted);
+  font-size: var(--font-size-flight-caption);
+}
+
+.visa-book-page .visa-form-tabs .sort-dot {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.visa-book-page .visa-form-tabs button.is-active .sort-dot {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+/* Form cards inherit the Flight card border, radius, shadow and gradient top line. */
+.visa-book-page .visa-form-card {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-brand-blue-light);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgb(24 47 85 / 7%);
+}
+
+.visa-book-page .visa-form-card:last-child {
+  margin-bottom: 0;
+}
+
+.visa-book-page .visa-form-card-red {
+  border-top-color: var(--color-brand-red);
+}
+
+.visa-book-page .visa-form-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e9eef6;
+  background: linear-gradient(105deg, #edf3fc, #ffffff 72%);
+}
+
+.visa-book-page .visa-form-card-red .visa-form-card-head {
+  background: linear-gradient(105deg, #fff0f1, #ffffff 72%);
+}
+
+.visa-book-page .visa-form-card-head .visa-card-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: linear-gradient(115deg, var(--color-brand-blue-light), var(--color-primary));
+  color: #ffffff;
+  font-size: var(--font-size-flight-micro);
+  font-weight: 700;
+}
+
+.visa-book-page .visa-form-card-red .visa-card-label {
+  background: linear-gradient(115deg, var(--color-brand-red), var(--color-brand-red-dark));
+}
+
+.visa-book-page .visa-form-card-head .visa-card-label .icon {
+  width: 14px;
+  height: 14px;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+
+.visa-book-page .visa-form-card-head .visa-card-label .icon::before {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+
+.visa-book-page .visa-form-card-head h2 {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-primary);
+  font-size: var(--font-size-flight-small);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visa-book-page .visa-form-card-head > small {
+  margin-left: auto;
+  color: var(--color-muted);
+  font-size: var(--font-size-flight-micro);
+  white-space: nowrap;
+}
+
+/* Applicant counters resemble Flight fare/tier cards. */
+.visa-book-page .visa-counter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+  margin: 0;
+  padding: 16px;
+}
+
+.visa-book-page .visa-counter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  padding: 14px 12px 13px;
+  border: 1px solid #d9e3f3;
+  border-top: 3px solid var(--color-brand-blue-light);
+  border-radius: 11px;
+  background: linear-gradient(145deg, #ffffff 30%, #edf3fc);
+  box-shadow: 0 4px 13px rgb(25 52 99 / 5%);
+}
+
+.visa-book-page .visa-counter-red {
+  border-top-color: var(--color-brand-red);
+  background: linear-gradient(145deg, #ffffff 30%, #fff0f1);
+}
+
+.visa-book-page .visa-counter strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-primary);
+  font-size: var(--font-size-flight-small);
+}
+
+.visa-book-page .visa-counter strong .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.visa-book-page .visa-counter small {
+  color: var(--color-muted);
+  font-size: var(--font-size-flight-micro);
+}
+
+.visa-book-page .visa-counter div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 5px;
+}
+
+.visa-book-page .visa-counter button {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--color-primary);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.visa-book-page .visa-counter button:hover {
+  border-color: var(--color-primary);
+  background: var(--color-selected-bg);
+}
+
+.visa-book-page .visa-counter b {
+  min-width: 20px;
+  color: var(--color-primary);
+  font-size: var(--font-size-flight-title);
+  text-align: center;
+}
+
+.visa-book-page .visa-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  padding: 16px;
+}
+
+.visa-book-page .visa-form-grid > label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.visa-book-page .visa-form-grid label > span {
+  color: var(--color-primary);
+  font-size: var(--font-size-flight-caption);
+  font-weight: 700;
+}
+
+.visa-book-page .visa-form-grid label > span b {
+  color: var(--color-accent);
+}
+
+.visa-book-page .visa-form-grid input,
+.visa-book-page .visa-form-grid textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffffff, #fbfcff);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-flight-body);
+  transition: var(--transition-interactive);
+}
+
+.visa-book-page .visa-form-grid input:hover,
+.visa-book-page .visa-form-grid textarea:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 38%, white);
+  background: #ffffff;
+}
+
+.visa-book-page .visa-form-grid input:focus,
+.visa-book-page .visa-form-grid textarea:focus {
+  border-color: var(--color-border-focus);
+  box-shadow: var(--shadow-focus);
+  outline: none;
+}
+
+.visa-book-page .visa-form-grid input:read-only {
+  color: var(--color-muted);
+  background: var(--color-field-hover);
+}
+
+.visa-book-page .visa-notes-field {
+  grid-column: 1 / -1;
+}
+
+.visa-book-page .visa-notes-field textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.visa-book-page .visa-checkbox-field {
+  grid-column: 1 / -1;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 8px !important;
+  padding: 10px 12px;
+  border: 1px solid var(--color-feature-border);
+  border-radius: 8px;
+  background: var(--color-feature-bg);
+}
+
+.visa-book-page .visa-checkbox-field input {
+  flex: 0 0 auto;
+  width: 17px;
+  min-height: 17px;
+  margin-top: 2px;
+  accent-color: var(--color-primary);
+}
+
+.visa-book-page .visa-checkbox-field span {
+  color: var(--color-label);
+  font-size: var(--font-size-flight-caption);
+  font-weight: 500 !important;
+  line-height: 1.45;
+}
+
+@media (max-width: 1399px) and (min-width: 992px) {
+  .visa-book-page .visa-book-layout {
+    grid-template-columns: var(--flight-results-sidebar-compact) minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (max-width: 991px) {
+  .visa-book-page .visa-book-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visa-book-page .visa-summary-rail {
+    position: static;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .visa-book-page .visa-summary-card {
+    width: auto;
+  }
+
+  .visa-book-page .visa-book-hero-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 767px) {
+  .visa-book-page .visa-book-hero {
+    padding: 22px 0 54px;
+  }
+
+  .visa-book-page .visa-book-hero h1 {
+    font-size: var(--font-size-heading-1-mobile);
+  }
+
+  .visa-book-page .visa-book-hero p:last-child {
+    max-width: 330px;
+    font-size: var(--font-size-flight-caption);
+  }
+
+  .visa-book-page .visa-book-main {
+    margin-top: -30px;
+  }
+
+  .visa-book-page .visa-stepper {
+    display: none;
+  }
+
+  .visa-book-page .visa-form-tabs {
+    gap: 6px;
+  }
+
+  .visa-book-page .visa-form-tabs button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    min-height: 73px;
+    padding: 8px 4px;
+    text-align: center;
+  }
+
+  .visa-book-page .visa-form-tabs button > .icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .visa-book-page .visa-form-tabs strong {
+    font-size: var(--font-size-flight-caption);
+  }
+
+  .visa-book-page .visa-form-tabs small,
+  .visa-book-page .visa-form-tabs .sort-dot {
+    display: none;
+  }
+
+  .visa-book-page .visa-form-card-head {
+    flex-wrap: wrap;
+  }
+
+  .visa-book-page .visa-form-card-head h2 {
+    flex: 1;
+    white-space: normal;
+  }
+
+  .visa-book-page .visa-form-card-head > small {
+    display: none;
+  }
+
+  .visa-book-page .visa-counter-grid {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .visa-book-page .visa-counter {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .visa-book-page .visa-counter div {
+    margin-top: 0;
+  }
+
+  .visa-book-page .visa-form-grid {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .visa-book-page .visa-notes-field,
+  .visa-book-page .visa-checkbox-field {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 575px) {
+  .visa-book-page .visa-counter {
+    align-items: flex-start;
+  }
+
+  .visa-book-page .visa-summary-card-head > span:last-child {
+    display: none;
+  }
+}

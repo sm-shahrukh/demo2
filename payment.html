@@ -1,102 +1,102 @@
 <!doctype html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Payment | Sparrow Flights</title>
     <link rel="icon" href="images/icon.png?v=2" />
     <link rel="stylesheet" href="css/theme.css?v=9" />
     <link rel="stylesheet" href="css/flight-booking.css" />
-  <link rel="stylesheet" href="css/payment.css" />
-
-
-
-
-
-
-
-
-
-
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    <link rel="stylesheet" href="css/payment.css" />
   </head>
-<body class="booking-page" data-page="payment">
-<input
+  <body class="booking-page" data-page="payment">
+    <input
       class="state-radio"
       type="radio"
       name="booking-step"
       id="step-travellers"
       aria-label="Travellers"
     />
-<input
+    <input
       class="state-radio"
       type="radio"
       name="booking-step"
       id="step-addons"
       aria-label="Add-ons"
     />
-<input
+    <input
       class="state-radio"
       type="radio"
       name="booking-step"
-      id="step-payment" checked
+      id="step-payment"
+      checked
       aria-label="Payment"
     />
-<input
+    <input
       class="state-radio"
       type="radio"
       name="booking-step"
       id="step-complete"
       aria-label="Booking confirmation"
     />
-<input class="state-radio" type="radio" name="booking-step" id="step-review" aria-label="Review traveller details" />
-<iframe
+    <input
+      class="state-radio"
+      type="radio"
+      name="booking-step"
+      id="step-review"
+      aria-label="Review traveller details"
+    />
+    <iframe
       class="booking-header-frame"
       src="components/navbar.html?v=9"
       title="Site navigation"
       scrolling="no"
     ></iframe>
 
-<main id="booking-main">
-<header class="payment-intro bk-container">
+    <main id="booking-main">
+      <header class="payment-intro bk-container">
         <div>
           <a class="traveller-back-link" href="search-flight.html">
-            <svg class="bk-icon" aria-hidden="true"><use href="components/booking-icons.svg#bk-arrow" /></svg>
+            <svg class="bk-icon" aria-hidden="true">
+              <use href="components/booking-icons.svg#bk-arrow" />
+            </svg>
             Back to flight results
           </a>
           <h2 id="payment-title" tabindex="-1">Payment</h2>
           <p>Pay securely to confirm your journey.</p>
         </div>
         <div class="reservation-time">
-          <svg class="bk-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <svg class="bk-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
           <span>Reservation time <strong>20:00</strong></span>
         </div>
       </header>
-<nav class="booking-steps" aria-label="Booking progress">
+      <nav class="booking-steps" aria-label="Booking progress">
         <a href="search-flight.html"><span>✓</span>Flight</a><i></i
-        ><a data-booking-navigation="step-travellers" href="travellers.html"><span>2</span>Travellers</a><i></i
-        ><a data-booking-navigation="step-addons" href="add-ons.html"><span>3</span>Add-ons</a><i></i
-        ><a data-booking-navigation="step-payment" href="payment.html"><span>4</span>Payment</a>
+        ><a data-booking-navigation="step-travellers" href="travellers.html"
+          ><span>2</span>Travellers</a
+        ><i></i
+        ><a data-booking-navigation="step-addons" href="add-ons.html"
+          ><span>3</span>Add-ons</a
+        ><i></i
+        ><a data-booking-navigation="step-payment" href="payment.html"
+          ><span>4</span>Payment</a
+        >
       </nav>
-<section
+      <section
         id="payment-panel"
         class="booking-panel payment-panel bk-container"
         aria-labelledby="payment-title"
       >
         <details class="mobile-trip-summary bk-card" open>
-          <summary><strong>Trip summary</strong><svg class="bk-icon bk-chevron" aria-hidden="true"><use href="components/booking-icons.svg#bk-chevron-down" /></svg></summary>
+          <summary>
+            <strong>Trip summary</strong
+            ><svg class="bk-icon bk-chevron" aria-hidden="true">
+              <use href="components/booking-icons.svg#bk-chevron-down" />
+            </svg>
+          </summary>
           <div>
             <b>ISB → DXB</b>
             <p>Tue, 24 Nov 2026 · 1 Adult + 1 Child · Economy</p>
@@ -131,7 +131,9 @@
                 <label for="method-card"
                   ><span class="icon-tile"
                     ><svg class="bk-icon" aria-hidden="true">
-                      <use href="components/booking-icons.svg#bk-card" /></svg></span
+                      <use
+                        href="components/booking-icons.svg#bk-card"
+                      /></svg></span
                   ><span
                     ><strong>Credit or debit card</strong
                     ><small>Visa, Mastercard, Amex, etc.</small></span
@@ -139,7 +141,9 @@
                 ><label for="method-bank"
                   ><span class="icon-tile"
                     ><svg class="bk-icon" aria-hidden="true">
-                      <use href="components/booking-icons.svg#bk-bank" /></svg></span
+                      <use
+                        href="components/booking-icons.svg#bk-bank"
+                      /></svg></span
                   ><span
                     ><strong>Bank transfer</strong
                     ><small>Pay via local bank (PKR)</small></span
@@ -147,7 +151,9 @@
                 ><label for="method-branch"
                   ><span class="icon-tile"
                     ><svg class="bk-icon" aria-hidden="true">
-                      <use href="components/booking-icons.svg#bk-bank" /></svg></span
+                      <use
+                        href="components/booking-icons.svg#bk-bank"
+                      /></svg></span
                   ><span
                     ><strong>Pay at branch</strong
                     ><small>Choose a city for branch payment</small></span
@@ -159,14 +165,28 @@
               <div class="bk-card payment-details">
                 <div class="card-method">
                   <div class="card-heading">
-                    <h2><span class="payment-card-title-desktop">Pay with credit or debit card</span><span class="payment-card-title-mobile">Card details</span></h2>
-                    <img class="card-brands" src="images/payment-card-brands.svg" alt="Visa, Mastercard, American Express, UnionPay" width="158" height="24" />
+                    <h2>
+                      <span class="payment-card-title-desktop"
+                        >Pay with credit or debit card</span
+                      ><span class="payment-card-title-mobile"
+                        >Card details</span
+                      >
+                    </h2>
+                    <img
+                      class="card-brands"
+                      src="images/payment-card-brands.svg"
+                      alt="Visa, Mastercard, American Express, UnionPay"
+                      width="158"
+                      height="24"
+                    />
                   </div>
                   <p class="field-note">
                     Your payment information is encrypted and secure.
                   </p>
                   <p class="bk-info payment-demo-note">
-                    <svg class="bk-icon" aria-hidden="true"><use href="components/booking-icons.svg#bk-info" /></svg>
+                    <svg class="bk-icon" aria-hidden="true">
+                      <use href="components/booking-icons.svg#bk-info" />
+                    </svg>
                     No transfer is required. Continue to simulate payment.
                   </p>
                 </div>
@@ -194,8 +214,12 @@
                 </div>
                 <div class="branch-method">
                   <h2>Pay at branch</h2>
-                  <p>Select the city of the branch where you’ll complete your payment.</p>
-                  <label class="branch-city-field">Branch city
+                  <p>
+                    Select the city of the branch where you’ll complete your
+                    payment.
+                  </p>
+                  <label class="branch-city-field"
+                    >Branch city
                     <select name="branch-city" aria-label="Select branch city">
                       <option value="" selected disabled>Select a city</option>
                       <option value="islamabad">Islamabad</option>
@@ -207,30 +231,48 @@
                   </label>
                 </div>
                 <label class="consent"
-                  ><input type="checkbox" name="consent" id="consent" required /><span
-                    >I agree to the Fare Conditions and Privacy Policy<span class="consent-authorization"> and confirm
-                    that I am authorized to use this payment method.</span></span
+                  ><input
+                    type="checkbox"
+                    name="consent"
+                    id="consent"
+                    required
+                  /><span
+                    >I agree to the Fare Conditions and Privacy Policy<span
+                      class="consent-authorization"
+                    >
+                      and confirm that I am authorized to use this payment
+                      method.</span
+                    ></span
                   ></label
                 >
-                <button class="bk-primary payment-pay-disabled" type="button" disabled>
-                  <svg class="bk-icon" aria-hidden="true"><use href="components/booking-icons.svg#bk-lock" /></svg>
+                <button
+                  class="bk-primary payment-pay-disabled"
+                  type="button"
+                  disabled
+                >
+                  <svg class="bk-icon" aria-hidden="true">
+                    <use href="components/booking-icons.svg#bk-lock" />
+                  </svg>
                   Pay PKR 149,000
-                  <svg class="bk-icon" aria-hidden="true"><use href="components/booking-icons.svg#bk-arrow" /></svg>
+                  <svg class="bk-icon" aria-hidden="true">
+                    <use href="components/booking-icons.svg#bk-arrow" />
+                  </svg>
                 </button>
                 <a
                   class="bk-primary pay-button"
                   tabindex="0"
-                  role="button" href="#payment-processing-state">
+                  role="button"
+                  href="#payment-processing-state"
+                >
                   <svg class="bk-icon" aria-hidden="true">
                     <use href="components/booking-icons.svg#bk-lock" /></svg
-                  >Pay PKR 149,000<svg
-                    class="bk-icon"
-                    aria-hidden="true"
-                  >
+                  >Pay PKR 149,000<svg class="bk-icon" aria-hidden="true">
                     <use href="components/booking-icons.svg#bk-arrow" />
                   </svg>
                 </a>
-                <a class="payment-failure-preview" href="#payment-failed-state">Preview unsuccessful payment</a>
+                <a class="payment-failure-preview" href="#payment-failed-state"
+                  >Preview unsuccessful payment</a
+                >
               </div>
             </div>
             <aside class="payment-sidebar">
@@ -238,40 +280,55 @@
                 <div class="card-heading">
                   <h2>Your booking summary</h2>
                   <a
-                    class="bk-link" data-booking-navigation="step-addons"
+                    class="bk-link"
+                    data-booking-navigation="step-addons"
                     tabindex="0"
-                    role="button" href="add-ons.html"><svg class="bk-icon" aria-hidden="true"><use href="components/booking-icons.svg#bk-edit" /></svg>Edit</a>
+                    role="button"
+                    href="add-ons.html"
+                    ><svg class="bk-icon" aria-hidden="true">
+                      <use href="components/booking-icons.svg#bk-edit" /></svg
+                    >Edit</a
+                  >
                 </div>
                 <h3>Flight to Dubai</h3>
                 <div class="payment-summary-card">
                   <div class="summary-ticket">
-                  <img class="summary-airline-mark" src="images/airlines/emirates-tail-mark.svg" alt="Emirates" />
-                  <div>
-                    <b>ISB <small>08:30</small></b
-                    ><span class="summary-route-track"
-                      >
-                      <svg class="bk-icon" aria-hidden="true">
-                        <use href="components/booking-icons.svg#bk-route-plane" />
-                      </svg></span
-                    ><b>DXB <small>11:10</small></b>
+                    <img
+                      class="summary-airline-mark"
+                      src="images/airlines/emirates-tail-mark.svg"
+                      alt="Emirates"
+                    />
+                    <div>
+                      <b>ISB <small>08:30</small></b
+                      ><span class="summary-route-track">
+                        <svg class="bk-icon" aria-hidden="true">
+                          <use
+                            href="components/booking-icons.svg#bk-route-plane"
+                          /></svg></span
+                      ><b>DXB <small>11:10</small></b>
+                    </div>
+                    <p>
+                      <span>Islamabad</span><span>3h 40m</span
+                      ><span>Dubai</span>
+                    </p>
+                    <small
+                      >Tue, 24 Nov 2026 · 1 Adult + 1 Child · Economy</small
+                    >
                   </div>
-                  <p><span>Islamabad</span><span>3h 40m</span><span>Dubai</span></p>
-                  <small>Tue, 24 Nov 2026 · 1 Adult + 1 Child · Economy</small>
-                </div>
-                <dl class="price-lines">
-                  <div>
-                    <dt>Base fare</dt>
-                    <dd>PKR 130,500</dd>
-                  </div>
-                  <div>
-                    <dt>Taxes and fees</dt>
-                    <dd>PKR 18,500</dd>
-                  </div>
-                  <div class="price-total">
-                    <dt>Total amount</dt>
-                    <dd>PKR 149,000</dd>
-                  </div>
-                </dl>
+                  <dl class="price-lines">
+                    <div>
+                      <dt>Base fare</dt>
+                      <dd>PKR 130,500</dd>
+                    </div>
+                    <div>
+                      <dt>Taxes and fees</dt>
+                      <dd>PKR 18,500</dd>
+                    </div>
+                    <div class="price-total">
+                      <dt>Total amount</dt>
+                      <dd>PKR 149,000</dd>
+                    </div>
+                  </dl>
                 </div>
               </div>
               <details class="bk-card payment-extras">
@@ -311,18 +368,26 @@
             </aside>
           </div>
           <div class="mobile-checkout payment-checkout">
-            <div>
-              <small>Total amount</small><strong>PKR 149,000</strong>
-            </div>
-            <button class="bk-primary payment-mobile-pay-disabled" type="button" disabled>
-              <svg class="bk-icon" aria-hidden="true"><use href="components/booking-icons.svg#bk-lock" /></svg>
+            <div><small>Total amount</small><strong>PKR 149,000</strong></div>
+            <button
+              class="bk-primary payment-mobile-pay-disabled"
+              type="button"
+              disabled
+            >
+              <svg class="bk-icon" aria-hidden="true">
+                <use href="components/booking-icons.svg#bk-lock" />
+              </svg>
               Pay now
-              <svg class="bk-icon" aria-hidden="true"><use href="components/booking-icons.svg#bk-arrow" /></svg>
+              <svg class="bk-icon" aria-hidden="true">
+                <use href="components/booking-icons.svg#bk-arrow" />
+              </svg>
             </button>
             <a
               class="bk-primary payment-mobile-pay"
               tabindex="0"
-              role="button" href="#payment-processing-state">
+              role="button"
+              href="#payment-processing-state"
+            >
               <svg class="bk-icon" aria-hidden="true">
                 <use href="components/booking-icons.svg#bk-lock" /></svg
               >Pay now
@@ -333,151 +398,228 @@
           </div>
         </div>
       </section>
-  <section class="payment-result-pages bk-container" aria-label="Payment result examples">
-    <article id="payment-processing-state" class="payment-result-page payment-result-processing" aria-labelledby="payment-processing-title">
-      <div class="payment-result-heading">
-        <span class="payment-result-spinner" aria-hidden="true"></span>
-        <div><span class="payment-result-eyebrow">Secure payment</span><h1 id="payment-processing-title">Confirming your payment</h1><p>Please keep this page open while we verify your payment and prepare the booking.</p></div>
-      </div>
-      <ol class="payment-processing-steps"><li class="is-complete">Connecting to your bank</li><li class="is-current">Verifying payment details</li><li>Preparing your booking</li></ol>
-      <p class="payment-processing-note">This usually takes a few seconds.</p>
-    </article>
-    <article id="payment-success-state" class="payment-result-page payment-result-success" aria-labelledby="payment-success-title">
-      <div class="payment-result-heading">
-        <span class="payment-result-icon" aria-hidden="true"><svg class="bk-icon" viewBox="0 0 24 24"><use href="components/booking-icons.svg#bk-check" /></svg></span>
-        <div><span class="payment-result-eyebrow">Payment complete</span><h1 id="payment-success-title">Payment successful</h1><p>Your payment is confirmed. Your booking details are ready to view.</p></div>
-      </div>
-      <div class="payment-result-summary"><span>Amount paid</span><strong>PKR 149,000</strong><span>Payment method</span><strong>Selected payment method</strong><span>Booking reference</span><strong>SPW-241126 · Demo</strong></div>
-      <div class="payment-result-actions"><a class="bk-primary" href="flight-booking-details.html">View confirmation details <svg class="bk-icon" aria-hidden="true"><use href="components/booking-icons.svg#bk-arrow" /></svg></a><a class="bk-outline" href="#payment-panel">Return to payment</a></div>
-    </article>
-    <article id="payment-failed-state" class="payment-result-page payment-result-failed" aria-labelledby="payment-failed-title">
-      <div class="payment-result-heading">
-        <span class="payment-result-icon" aria-hidden="true">!</span>
-        <div><span class="payment-result-eyebrow">Payment not completed</span><h1 id="payment-failed-title">Payment unsuccessful</h1><p>We couldn’t complete this demo payment. No payment was taken.</p></div>
-      </div>
-      <div class="payment-result-help"><strong>Before trying again</strong><span>Check your payment details and available balance, or choose another payment method.</span></div>
-      <div class="payment-result-actions"><a class="bk-primary" href="#payment-panel">Try payment again</a><a class="bk-outline" href="#payment-panel">Choose another method</a></div>
-    </article>
-  </section>
-</main>
-<iframe
-  class="booking-footer-frame"
-  src="components/footer.html"
-  title="Site footer"
-  scrolling="no"
-  loading="lazy"
-></iframe>
+      <section
+        class="payment-result-pages bk-container"
+        aria-label="Payment result examples"
+      >
+        <article
+          id="payment-processing-state"
+          class="payment-result-page payment-result-processing"
+          aria-labelledby="payment-processing-title"
+        >
+          <div class="payment-result-heading">
+            <span class="payment-result-spinner" aria-hidden="true"></span>
+            <div>
+              <span class="payment-result-eyebrow">Secure payment</span>
+              <h1 id="payment-processing-title">Confirming your payment</h1>
+              <p>
+                Please keep this page open while we verify your payment and
+                prepare the booking.
+              </p>
+            </div>
+          </div>
+          <ol class="payment-processing-steps">
+            <li class="is-complete">Connecting to your bank</li>
+            <li class="is-current">Verifying payment details</li>
+            <li>Preparing your booking</li>
+          </ol>
+          <p class="payment-processing-note">
+            This usually takes a few seconds.
+          </p>
+        </article>
+        <article
+          id="payment-success-state"
+          class="payment-result-page payment-result-success"
+          aria-labelledby="payment-success-title"
+        >
+          <div class="payment-result-heading">
+            <span class="payment-result-icon" aria-hidden="true"
+              ><svg class="bk-icon" viewBox="0 0 24 24">
+                <use href="components/booking-icons.svg#bk-check" /></svg
+            ></span>
+            <div>
+              <span class="payment-result-eyebrow">Payment complete</span>
+              <h1 id="payment-success-title">Payment successful</h1>
+              <p>
+                Your payment is confirmed. Your booking details are ready to
+                view.
+              </p>
+            </div>
+          </div>
+          <div class="payment-result-summary">
+            <span>Amount paid</span><strong>PKR 149,000</strong
+            ><span>Payment method</span><strong>Selected payment method</strong
+            ><span>Booking reference</span><strong>SPW-241126 · Demo</strong>
+          </div>
+          <div class="payment-result-actions">
+            <a class="bk-primary" href="flight-booking-details.html"
+              >View confirmation details
+              <svg class="bk-icon" aria-hidden="true">
+                <use href="components/booking-icons.svg#bk-arrow" /></svg></a
+            ><a class="bk-outline" href="#payment-panel">Return to payment</a>
+          </div>
+        </article>
+        <article
+          id="payment-failed-state"
+          class="payment-result-page payment-result-failed"
+          aria-labelledby="payment-failed-title"
+        >
+          <div class="payment-result-heading">
+            <span class="payment-result-icon" aria-hidden="true">!</span>
+            <div>
+              <span class="payment-result-eyebrow">Payment not completed</span>
+              <h1 id="payment-failed-title">Payment unsuccessful</h1>
+              <p>
+                We couldn’t complete this demo payment. No payment was taken.
+              </p>
+            </div>
+          </div>
+          <div class="payment-result-help">
+            <strong>Before trying again</strong
+            ><span
+              >Check your payment details and available balance, or choose
+              another payment method.</span
+            >
+          </div>
+          <div class="payment-result-actions">
+            <a class="bk-primary" href="#payment-panel">Try payment again</a
+            ><a class="bk-outline" href="#payment-panel"
+              >Choose another method</a
+            >
+          </div>
+        </article>
+      </section>
+    </main>
+    <iframe
+      class="booking-footer-frame"
+      src="components/footer.html"
+      title="Site footer"
+      scrolling="no"
+      loading="lazy"
+    ></iframe>
 
+    <script>
+      (() => {
+        const pendingKey = "sparrow-payment-confirming";
+        const navigation = performance.getEntriesByType("navigation")[0];
+        if (sessionStorage.getItem(pendingKey)) {
+          sessionStorage.removeItem(pendingKey);
+          if (navigation?.type === "reload") {
+            window.location.hash = "payment-failed-state";
+            return;
+          }
+        }
 
-<script>
-(() => {
-  const pendingKey = "sparrow-payment-confirming";
-  const navigation = performance.getEntriesByType("navigation")[0];
-  if (sessionStorage.getItem(pendingKey)) {
-    sessionStorage.removeItem(pendingKey);
-    if (navigation?.type === "reload") {
-      window.location.hash = "payment-failed-state";
-      return;
-    }
-  }
-
-  document.addEventListener("click", event => {
-    const payLink = event.target.closest(".pay-button, .payment-mobile-pay");
-    if (!payLink) return;
-    sessionStorage.setItem(pendingKey, "1");
-    window.setTimeout(() => {
-      if (window.location.hash !== "#payment-processing-state") {
-        sessionStorage.removeItem(pendingKey);
-        return;
-      }
-      sessionStorage.removeItem(pendingKey);
-      window.location.hash = "payment-success-state";
-    }, 4000);
-  });
-  window.addEventListener("hashchange", () => {
-    if (window.location.hash !== "#payment-processing-state") sessionStorage.removeItem(pendingKey);
-  });
-})();
-</script>
-<script>
-(() => {
-  const frame = [...document.querySelectorAll("iframe")].find(iframe =>
-    (iframe.getAttribute("src") || "").includes("navbar.html"),
-  );
-  if (!frame) return;
-
-  const expandedStyles = {
-    position: "fixed",
-    inset: "0",
-    width: "100vw",
-    height: "100dvh",
-    "max-height": "100dvh",
-    "z-index": "10000",
-    border: "0",
-  };
-
-  let headerObserver;
-  let syncFrame = () => {};
-  const bindDrawer = () => {
-    const doc = frame.contentDocument;
-    const header = doc?.querySelector(".travel-header");
-    const drawer = doc?.getElementById("mobile-auth-drawer");
-    if (!header || !drawer || drawer.dataset.frameResizeBound) return;
-    drawer.dataset.frameResizeBound = "true";
-
-    const sizeHeader = () => {
-      const height = Math.ceil(header.getBoundingClientRect().bottom);
-      document.documentElement.style.setProperty("--site-header-height", `${height}px`);
-      if (!drawer.matches(":popover-open")) frame.style.height = `${height}px`;
-    };
-    const collapseFrame = () => {
-      document.body.classList.remove("site-menu-open");
-      Object.keys(expandedStyles).forEach(name => frame.style.removeProperty(name));
-      sizeHeader();
-    };
-    syncFrame = () => {
-      const open = matchMedia("(max-width: 767px)").matches && drawer.matches(":popover-open");
-      doc.querySelector(".mobile-auth-menu-trigger")?.setAttribute("aria-expanded", String(open));
-      if (open) {
-        document.body.classList.add("site-menu-open");
-        Object.entries(expandedStyles).forEach(([name, value]) =>
-          frame.style.setProperty(name, value, "important"),
+        document.addEventListener("click", (event) => {
+          const payLink = event.target.closest(
+            ".pay-button, .payment-mobile-pay",
+          );
+          if (!payLink) return;
+          sessionStorage.setItem(pendingKey, "1");
+          window.setTimeout(() => {
+            if (window.location.hash !== "#payment-processing-state") {
+              sessionStorage.removeItem(pendingKey);
+              return;
+            }
+            sessionStorage.removeItem(pendingKey);
+            window.location.hash = "payment-success-state";
+          }, 4000);
+        });
+        window.addEventListener("hashchange", () => {
+          if (window.location.hash !== "#payment-processing-state")
+            sessionStorage.removeItem(pendingKey);
+        });
+      })();
+    </script>
+    <script>
+      (() => {
+        const frame = [...document.querySelectorAll("iframe")].find((iframe) =>
+          (iframe.getAttribute("src") || "").includes("navbar.html"),
         );
-      } else {
-        if (drawer.matches(":popover-open")) drawer.hidePopover();
-        collapseFrame();
-      }
-    };
+        if (!frame) return;
 
-    headerObserver?.disconnect();
-    headerObserver = new ResizeObserver(sizeHeader);
-    headerObserver.observe(header);
-    const strip = doc.querySelector(".welcome-strip");
-    if (strip) headerObserver.observe(strip);
-    sizeHeader();
-    drawer.addEventListener("toggle", syncFrame);
-    doc.addEventListener("click", event => {
-      const link = event.target.closest('a[target="_top"][href]');
-      if (link && drawer.contains(link)) {
-        event.preventDefault();
-        if (drawer.matches(":popover-open")) drawer.hidePopover();
-        collapseFrame();
-        window.location.assign(link.href);
-        return;
-      }
-      if (event.target.closest('[popovertarget="mobile-auth-drawer"]')) {
-        requestAnimationFrame(syncFrame);
-      }
-    });
-    doc.addEventListener("keydown", event => {
-      if (event.key === "Escape") setTimeout(syncFrame);
-    });
-  };
+        const expandedStyles = {
+          position: "fixed",
+          inset: "0",
+          width: "100vw",
+          height: "100dvh",
+          "max-height": "100dvh",
+          "z-index": "10000",
+          border: "0",
+        };
 
-  frame.addEventListener("load", bindDrawer);
-  window.addEventListener("resize", () => syncFrame());
-  bindDrawer();
-})();
-</script>
-</body>
+        let headerObserver;
+        let syncFrame = () => {};
+        const bindDrawer = () => {
+          const doc = frame.contentDocument;
+          const header = doc?.querySelector(".travel-header");
+          const drawer = doc?.getElementById("mobile-auth-drawer");
+          if (!header || !drawer || drawer.dataset.frameResizeBound) return;
+          drawer.dataset.frameResizeBound = "true";
+
+          const sizeHeader = () => {
+            const height = Math.ceil(header.getBoundingClientRect().bottom);
+            document.documentElement.style.setProperty(
+              "--site-header-height",
+              `${height}px`,
+            );
+            if (!drawer.matches(":popover-open"))
+              frame.style.height = `${height}px`;
+          };
+          const collapseFrame = () => {
+            document.body.classList.remove("site-menu-open");
+            Object.keys(expandedStyles).forEach((name) =>
+              frame.style.removeProperty(name),
+            );
+            sizeHeader();
+          };
+          syncFrame = () => {
+            const open =
+              matchMedia("(max-width: 767px)").matches &&
+              drawer.matches(":popover-open");
+            doc
+              .querySelector(".mobile-auth-menu-trigger")
+              ?.setAttribute("aria-expanded", String(open));
+            if (open) {
+              document.body.classList.add("site-menu-open");
+              Object.entries(expandedStyles).forEach(([name, value]) =>
+                frame.style.setProperty(name, value, "important"),
+              );
+            } else {
+              if (drawer.matches(":popover-open")) drawer.hidePopover();
+              collapseFrame();
+            }
+          };
+
+          headerObserver?.disconnect();
+          headerObserver = new ResizeObserver(sizeHeader);
+          headerObserver.observe(header);
+          const strip = doc.querySelector(".welcome-strip");
+          if (strip) headerObserver.observe(strip);
+          sizeHeader();
+          drawer.addEventListener("toggle", syncFrame);
+          doc.addEventListener("click", (event) => {
+            const link = event.target.closest('a[target="_top"][href]');
+            if (link && drawer.contains(link)) {
+              event.preventDefault();
+              if (drawer.matches(":popover-open")) drawer.hidePopover();
+              collapseFrame();
+              window.location.assign(link.href);
+              return;
+            }
+            if (event.target.closest('[popovertarget="mobile-auth-drawer"]')) {
+              requestAnimationFrame(syncFrame);
+            }
+          });
+          doc.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") setTimeout(syncFrame);
+          });
+        };
+
+        frame.addEventListener("load", bindDrawer);
+        window.addEventListener("resize", () => syncFrame());
+        bindDrawer();
+      })();
+    </script>
+  </body>
 </html>

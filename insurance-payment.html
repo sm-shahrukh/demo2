@@ -1,303 +1,556 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Complete your Sparrow travel insurance policy checkout." />
-  <link rel="icon" href="images/icon.png?v=2" />
-  <title>Sparrow Insurance — Policy Payment</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="css/theme.css?v=9" />
-  <link rel="stylesheet" href="css/index.css" />
-  <link rel="stylesheet" href="css/search-flight.css" />
-  <link rel="stylesheet" href="css/insurance-listing.css" />
-  <link rel="stylesheet" href="css/insurance-payment.css" />
-</head>
-<body class="flight-results-page insurance-listing-page insurance-payment-page" data-mobile-nav>
-  <input type="radio" name="service" id="service-insurance" checked hidden />
-  <a class="results-skip-link" href="#policy-desk">Skip to policy checkout</a>
-  <iframe class="shared-navbar-frame static-navbar" src="components/navbar.html?v=9" title="Site navigation" scrolling="no"></iframe>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Complete your Sparrow travel insurance policy checkout."
+    />
+    <link rel="icon" href="images/icon.png?v=2" />
+    <title>Sparrow Insurance — Policy Payment</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="css/theme.css?v=9" />
+    <link rel="stylesheet" href="css/index.css" />
+    <link rel="stylesheet" href="css/search-flight.css" />
+    <link rel="stylesheet" href="css/insurance-listing.css" />
+    <link rel="stylesheet" href="css/insurance-payment.css" />
+  </head>
+  <body
+    class="flight-results-page insurance-listing-page insurance-payment-page"
+    data-mobile-nav
+  >
+    <input type="radio" name="service" id="service-insurance" checked hidden />
+    <a class="results-skip-link" href="#policy-desk">Skip to policy checkout</a>
+    <iframe
+      class="shared-navbar-frame static-navbar"
+      src="components/navbar.html?v=9"
+      title="Site navigation"
+      scrolling="no"
+    ></iframe>
 
-  <main>
-    <section class="results-hero">
-      <div class="container">
-        <p class="eyebrow">THE CALM COVER</p>
-        <h1>Protection that fits your plans.</h1>
-        <p>Thoughtful coverage. Clear terms. A better way to travel.</p>
-      </div>
-    </section>
-
-    <div class="container results-main">
-      <!-- Overlapping Search Summary Card -->
-      <section class="search-shell" aria-label="Selected insurance search">
-        <div class="service-dock trip-dock bg-white rounded-4 shadow d-flex insurance-stay-tabs" role="group" aria-label="Trip coverage mode">
-          <label class="dock-service"><input type="radio" name="insuranceCoverage" value="Individual" form="insurance-search-form" /> Individual</label>
-          <label class="dock-service"><input type="radio" name="insuranceCoverage" value="Family" form="insurance-search-form" checked /> Family</label>
+    <main>
+      <section class="results-hero">
+        <div class="container">
+          <p class="eyebrow">THE CALM COVER</p>
+          <h1>Protection that fits your plans.</h1>
+          <p>Thoughtful coverage. Clear terms. A better way to travel.</p>
         </div>
-
-        <form id="insurance-search-form" class="static-booking insurance-search-panel" novalidate>
-          <div class="journey-grid insurance-fields border rounded-3 position-relative" data-insurance-search>
-            <input type="hidden" id="ins-package" name="package" value="single-trip" />
-            <button type="button" id="ins-package-trigger" class="journey-cell text-start" data-ins-picker="package" aria-haspopup="dialog" aria-expanded="false">
-              <small>Package <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i></small>
-              <strong data-ins-display="package">Single Trip</strong>
-              <span class="text-secondary" data-ins-caption="package">Selected package</span>
-            </button>
-
-            <input type="hidden" id="ins-travel-type" name="travelType" value="worldwide" />
-            <button type="button" id="ins-travel-type-trigger" class="journey-cell text-start" data-ins-picker="travelType" aria-haspopup="dialog" aria-expanded="false">
-              <small>Travel Type <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i></small>
-              <strong data-ins-display="travelType">Worldwide</strong>
-              <span class="text-secondary" data-ins-caption="travelType">Selected region</span>
-            </button>
-
-            <input type="hidden" id="ins-dob" name="dob" value="2008-12-10" />
-            <button type="button" id="ins-dob-trigger" class="journey-cell text-start" data-ins-date="dob" aria-haspopup="dialog" aria-expanded="false">
-              <small>Date of Birth <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i></small>
-              <strong data-ins-display="dob">10 <span>Dec ’08</span></strong>
-              <span class="text-secondary" data-ins-caption="dob">Wednesday</span>
-            </button>
-
-            <input type="hidden" id="ins-start" name="startDate" value="2026-12-10" />
-            <button type="button" id="ins-start-trigger" class="journey-cell text-start" data-ins-date="start" aria-haspopup="dialog" aria-expanded="false">
-              <small>Start Date <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i></small>
-              <strong data-ins-display="start">10 <span>Dec ’26</span></strong>
-              <span class="text-secondary" data-ins-caption="start">Thursday</span>
-            </button>
-
-            <input type="hidden" id="ins-end" name="endDate" value="2026-12-11" />
-            <button type="button" id="ins-end-trigger" class="journey-cell text-start" data-ins-date="end" aria-haspopup="dialog" aria-expanded="false">
-              <small>End Date <i class="bi bi-chevron-down text-primary ms-1" aria-hidden="true"></i></small>
-              <strong data-ins-display="end">11 <span>Dec ’26</span></strong>
-              <span class="text-secondary" data-ins-caption="end">Friday</span>
-            </button>
-          </div>
-          <p class="insurance-search-error" id="insurance-search-error" role="alert"></p>
-          <div class="search-floating-cta">
-            <button class="btn btn-primary rounded-pill" type="submit">SEARCH PLANS <span aria-hidden="true">→</span></button>
-          </div>
-        </form>
       </section>
 
-      <!-- Breadcrumb & Policy Desk Header -->
-      <nav class="policy-breadcrumbs" aria-label="Breadcrumb">
-        <a href="index.html">Home</a>
-        <span aria-hidden="true">›</span>
-        <a href="insurance-listing.html">Insurance</a>
-        <span aria-hidden="true">›</span>
-        <span>Worldwide</span>
-        <span aria-hidden="true">›</span>
-        <span class="is-current" data-plan-title>GOLDPLUS Family cover</span>
-      </nav>
-
-      <div class="policy-desk-header" id="policy-desk">
-        <div>
-          <p class="eyebrow">THE POLICY DESK</p>
-          <h2>Every detail. One clear checkout.</h2>
-          <div class="policy-desk-sub">
-            <strong data-plan-title>GOLDPLUS Family cover</strong>
-            <span>Underwritten by <span data-plan-provider>EFU Allianz</span> · Policy #<span data-plan-code>SP-GOLD-100</span></span>
+      <div class="container results-main">
+        <!-- Overlapping Search Summary Card -->
+        <section class="search-shell" aria-label="Selected insurance search">
+          <div
+            class="service-dock trip-dock bg-white rounded-4 shadow d-flex insurance-stay-tabs"
+            role="group"
+            aria-label="Trip coverage mode"
+          >
+            <label class="dock-service"
+              ><input
+                type="radio"
+                name="insuranceCoverage"
+                value="Individual"
+                form="insurance-search-form"
+              />
+              Individual</label
+            >
+            <label class="dock-service"
+              ><input
+                type="radio"
+                name="insuranceCoverage"
+                value="Family"
+                form="insurance-search-form"
+                checked
+              />
+              Family</label
+            >
           </div>
-        </div>
-        <div class="insurance-rating-pill">
-          <strong data-plan-rating>8.9</strong>
-          <span data-plan-rating-label>Excellent · 612 claims</span>
-        </div>
-      </div>
 
-      <!-- Horizontal 3-Step Progress Strip -->
-      <div class="policy-steps-strip">
-        <a href="insurance-listing.html" class="policy-step-link">
-          <span class="policy-step-num">✓</span>
-          <div>
-            <strong>01. Plan &amp; details</strong>
-            <small>Insured, beneficiary &amp; family</small>
-          </div>
-        </a>
-        <a href="#step-payment" class="policy-step-link is-active">
-          <span class="policy-step-num">02</span>
-          <div>
-            <strong>02. Payment</strong>
-            <small>Card or Pay at Branch</small>
-          </div>
-        </a>
-        <span class="policy-step-link is-upcoming">
-          <span class="policy-step-num">03</span>
-          <div>
-            <strong>03. Covered</strong>
-            <small>Instant policy issue</small>
-          </div>
-        </span>
-      </div>
+          <form
+            id="insurance-search-form"
+            class="static-booking insurance-search-panel"
+            novalidate
+          >
+            <div
+              class="journey-grid insurance-fields border rounded-3 position-relative"
+              data-insurance-search
+            >
+              <input
+                type="hidden"
+                id="ins-package"
+                name="package"
+                value="single-trip"
+              />
+              <button
+                type="button"
+                id="ins-package-trigger"
+                class="journey-cell text-start"
+                data-ins-picker="package"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+              >
+                <small
+                  >Package
+                  <i
+                    class="bi bi-chevron-down text-primary ms-1"
+                    aria-hidden="true"
+                  ></i
+                ></small>
+                <strong data-ins-display="package">Single Trip</strong>
+                <span class="text-secondary" data-ins-caption="package"
+                  >Selected package</span
+                >
+              </button>
 
-      <div class="policy-checkout-layout">
-        <!-- Left Form Column -->
-        <form id="policy-checkout-form" class="policy-form-stack">
-          <!-- 01. Your details review -->
-          <section id="step-travellers" class="policy-card is-accent-top">
-            <div class="ins-card-header-strip ins-card-header-strip--red">
-              <i class="bi bi-person-vcard" aria-hidden="true"></i>
-              <span>Traveller summary</span>
-            </div>
-            <div class="policy-card-body">
-              <div class="policy-card-head">
-                <span class="policy-card-step">01</span>
-                <div>
-                  <h3>Your details</h3>
-                  <p data-traveller-summary>Family · 3 traveller(s) · Verified against passport</p>
-                </div>
-                <a href="insurance-listing.html" class="ms-auto insurance-schedule-link">Edit traveller details</a>
-              </div>
-              <div class="policy-review-grid">
-                <div><span>Insured</span><strong data-review-insured>Ali Ahmed</strong></div>
-                <div><span>Passport</span><strong data-review-passport>AB9283741</strong></div>
-                <div><span>Email</span><strong data-review-email>ali.ahmed@sparrow.pk</strong></div>
-                <div><span>Phone</span><strong data-review-mobile>+92 300 4128910</strong></div>
-                <div><span>Beneficiary</span><strong data-review-beneficiary>Sara Ahmed (Spouse)</strong></div>
-                <div><span>Spouse</span><strong data-review-spouse>Sara Ahmed (CD4829103)</strong></div>
-                <div><span>Child</span><strong data-review-child>Zayd Ahmed (EF1029384)</strong></div>
-                <div><span>Destination</span><strong data-review-destination>United Arab Emirates</strong></div>
-              </div>
-            </div>
-          </section>
+              <input
+                type="hidden"
+                id="ins-travel-type"
+                name="travelType"
+                value="worldwide"
+              />
+              <button
+                type="button"
+                id="ins-travel-type-trigger"
+                class="journey-cell text-start"
+                data-ins-picker="travelType"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+              >
+                <small
+                  >Travel Type
+                  <i
+                    class="bi bi-chevron-down text-primary ms-1"
+                    aria-hidden="true"
+                  ></i
+                ></small>
+                <strong data-ins-display="travelType">Worldwide</strong>
+                <span class="text-secondary" data-ins-caption="travelType"
+                  >Selected region</span
+                >
+              </button>
 
-          <!-- 02. Payment method -->
-          <section id="step-payment" class="policy-card">
-            <div class="ins-card-header-strip">
-              <i class="bi bi-credit-card" aria-hidden="true"></i>
-              <span>Payment method</span>
-            </div>
-            <div class="policy-card-body">
-              <div class="policy-card-head">
-                <span class="policy-card-step">02</span>
-                <div>
-                  <h3>Payment method</h3>
-                  <p>256-bit SSL encrypted checkout. Select Card or Pay at Branch.</p>
-                </div>
-              </div>
+              <input type="hidden" id="ins-dob" name="dob" value="2008-12-10" />
+              <button
+                type="button"
+                id="ins-dob-trigger"
+                class="journey-cell text-start"
+                data-ins-date="dob"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+              >
+                <small
+                  >Date of Birth
+                  <i
+                    class="bi bi-chevron-down text-primary ms-1"
+                    aria-hidden="true"
+                  ></i
+                ></small>
+                <strong data-ins-display="dob">10 <span>Dec ’08</span></strong>
+                <span class="text-secondary" data-ins-caption="dob"
+                  >Wednesday</span
+                >
+              </button>
 
-              <div class="policy-payment-options" role="radiogroup" aria-label="Payment method">
-                <label class="policy-payment-option is-active">
-                  <span class="policy-payment-icon"><i class="bi bi-credit-card" aria-hidden="true"></i></span>
-                  <span><strong>Card</strong><small>Debit / Credit card</small></span>
-                  <input type="radio" name="pay-way" value="card" checked />
-                </label>
-                <label class="policy-payment-option">
-                  <span class="policy-payment-icon"><i class="bi bi-shop" aria-hidden="true"></i></span>
-                  <span><strong>Pay at Branch</strong><small>Select your branch</small></span>
-                  <input type="radio" name="pay-way" value="branch" />
-                </label>
-              </div>
+              <input
+                type="hidden"
+                id="ins-start"
+                name="startDate"
+                value="2026-12-10"
+              />
+              <button
+                type="button"
+                id="ins-start-trigger"
+                class="journey-cell text-start"
+                data-ins-date="start"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+              >
+                <small
+                  >Start Date
+                  <i
+                    class="bi bi-chevron-down text-primary ms-1"
+                    aria-hidden="true"
+                  ></i
+                ></small>
+                <strong data-ins-display="start"
+                  >10 <span>Dec ’26</span></strong
+                >
+                <span class="text-secondary" data-ins-caption="start"
+                  >Thursday</span
+                >
+              </button>
 
-              <div class="policy-payment-notice mt-3">
-                <p>Continue to the payment provider to enter your card details and complete payment.</p>
-                <small><i class="bi bi-lock-fill" aria-hidden="true"></i> Your card details are entered on the payment provider's checkout.</small>
-              </div>
-
-              <label class="policy-terms-check">
-                <input type="checkbox" checked required />
-                <span>I confirm all insured, beneficiary, and family details are accurate and agree to the <a href="about-us.html">Policy Wording and Terms of Issue</a>.</span>
-              </label>
-
-              <button type="submit" id="pay-cta" class="btn btn-primary rounded-3 policy-pay-btn">
-                <i class="bi bi-lock-fill me-2" aria-hidden="true"></i>
-                <span id="pay-cta-label">Pay PKR 83,950 &amp; Issue Policy →</span>
+              <input
+                type="hidden"
+                id="ins-end"
+                name="endDate"
+                value="2026-12-11"
+              />
+              <button
+                type="button"
+                id="ins-end-trigger"
+                class="journey-cell text-start"
+                data-ins-date="end"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+              >
+                <small
+                  >End Date
+                  <i
+                    class="bi bi-chevron-down text-primary ms-1"
+                    aria-hidden="true"
+                  ></i
+                ></small>
+                <strong data-ins-display="end">11 <span>Dec ’26</span></strong>
+                <span class="text-secondary" data-ins-caption="end"
+                  >Friday</span
+                >
               </button>
             </div>
-          </section>
+            <p
+              class="insurance-search-error"
+              id="insurance-search-error"
+              role="alert"
+            ></p>
+            <div class="search-floating-cta">
+              <button class="btn btn-primary rounded-pill" type="submit">
+                SEARCH PLANS <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </section>
 
-          <!-- Bottom Choice & Total Bar -->
-          <div class="policy-bottom-bar">
-            <div>
-              <small>Your choice</small>
+        <!-- Breadcrumb & Policy Desk Header -->
+        <nav class="policy-breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">›</span>
+          <a href="insurance-listing.html">Insurance</a>
+          <span aria-hidden="true">›</span>
+          <span>Worldwide</span>
+          <span aria-hidden="true">›</span>
+          <span class="is-current" data-plan-title>GOLDPLUS Family cover</span>
+        </nav>
+
+        <div class="policy-desk-header" id="policy-desk">
+          <div>
+            <p class="eyebrow">THE POLICY DESK</p>
+            <h2>Every detail. One clear checkout.</h2>
+            <div class="policy-desk-sub">
               <strong data-plan-title>GOLDPLUS Family cover</strong>
-              <small data-summary-bar-meta>10 Dec 2026 – 11 Dec 2026 · International · Worldwide</small>
-            </div>
-            <div class="policy-bottom-actions">
-              <div class="policy-bottom-total">
-                <small>Total payable</small>
-                <strong id="bottom-total">PKR 83,950</strong>
-              </div>
-              <button type="button" id="bottom-pay-cta" class="btn btn-primary rounded-3 px-4 py-2 fw-bold">Pay &amp; issue policy →</button>
+              <span
+                >Underwritten by <span data-plan-provider>EFU Allianz</span> ·
+                Policy #<span data-plan-code>SP-GOLD-100</span></span
+              >
             </div>
           </div>
-        </form>
-
-        <!-- Right Sticky Digital Policy Certificate Card -->
-        <aside class="policy-sidebar" aria-label="Digital policy certificate summary">
-          <div class="certificate-card">
-            <div class="certificate-header">
-              <div class="certificate-header-top">
-                <span class="certificate-badge"><span data-plan-badge>Recommended</span></span>
-                <span class="certificate-code">#<span data-plan-code>SP-GOLD-100</span></span>
-              </div>
-              <h3 data-plan-title>GOLDPLUS Family cover</h3>
-              <p>Underwritten by <span data-plan-provider>EFU Allianz</span></p>
-            </div>
-
-            <div class="certificate-body">
-              <div class="certificate-rows">
-                <div class="certificate-row">
-                  <span>Cover</span>
-                  <strong class="text-uppercase" data-summary-region>WORLDWIDE</strong>
-                </div>
-                <div class="certificate-row">
-                  <span>Dates</span>
-                  <strong data-summary-dates>10 Dec 2026 – 11 Dec 2026</strong>
-                </div>
-                <div class="certificate-row">
-                  <span>Travel type</span>
-                  <strong data-summary-travel-type>International</strong>
-                </div>
-                <div class="certificate-row">
-                  <span>Travellers</span>
-                  <strong data-summary-travellers-count>3</strong>
-                </div>
-              </div>
-
-              <div class="certificate-breakdown">
-                <div class="certificate-row">
-                  <span>Premium</span>
-                  <strong id="summary-base">PKR 71,735</strong>
-                </div>
-                <div class="certificate-row">
-                  <span>Advance tax</span>
-                  <strong id="summary-advance-tax">PKR 0</strong>
-                </div>
-                <div class="certificate-total">
-                  <span>Total payable</span>
-                  <span id="summary-total">PKR 83,950</span>
-                </div>
-              </div>
-
-              <a href="insurance-listing.html" class="policy-change-link">Change plan or details</a>
-            </div>
+          <div class="insurance-rating-pill">
+            <strong data-plan-rating>8.9</strong>
+            <span data-plan-rating-label>Excellent · 612 claims</span>
           </div>
+        </div>
 
-          <div class="trust-signals-card">
-            <div class="trust-signal-item">
-              <i class="bi bi-shield-check" aria-hidden="true"></i>
-              <span>Instant PDF policy certificate on payment</span>
+        <!-- Horizontal 3-Step Progress Strip -->
+        <div class="policy-steps-strip">
+          <a href="insurance-listing.html" class="policy-step-link">
+            <span class="policy-step-num">✓</span>
+            <div>
+              <strong>01. Plan &amp; details</strong>
+              <small>Insured, beneficiary &amp; family</small>
             </div>
-            <div class="trust-signal-item">
-              <i class="bi bi-calendar-check" aria-hidden="true"></i>
-              <span>14-day free-look full refund guarantee</span>
+          </a>
+          <a href="#step-payment" class="policy-step-link is-active">
+            <span class="policy-step-num">02</span>
+            <div>
+              <strong>02. Payment</strong>
+              <small>Card or Pay at Branch</small>
             </div>
-            <div class="trust-signal-item">
-              <i class="bi bi-headset" aria-hidden="true"></i>
-              <span>24/7 multilingual emergency medical desk</span>
+          </a>
+          <span class="policy-step-link is-upcoming">
+            <span class="policy-step-num">03</span>
+            <div>
+              <strong>03. Covered</strong>
+              <small>Instant policy issue</small>
             </div>
-          </div>
-        </aside>
+          </span>
+        </div>
+
+        <div class="policy-checkout-layout">
+          <!-- Left Form Column -->
+          <form id="policy-checkout-form" class="policy-form-stack">
+            <!-- 01. Your details review -->
+            <section id="step-travellers" class="policy-card is-accent-top">
+              <div class="ins-card-header-strip ins-card-header-strip--red">
+                <i class="bi bi-person-vcard" aria-hidden="true"></i>
+                <span>Traveller summary</span>
+              </div>
+              <div class="policy-card-body">
+                <div class="policy-card-head">
+                  <span class="policy-card-step">01</span>
+                  <div>
+                    <h3>Your details</h3>
+                    <p data-traveller-summary>
+                      Family · 3 traveller(s) · Verified against passport
+                    </p>
+                  </div>
+                  <a
+                    href="insurance-listing.html"
+                    class="ms-auto insurance-schedule-link"
+                    >Edit traveller details</a
+                  >
+                </div>
+                <div class="policy-review-grid">
+                  <div>
+                    <span>Insured</span
+                    ><strong data-review-insured>Ali Ahmed</strong>
+                  </div>
+                  <div>
+                    <span>Passport</span
+                    ><strong data-review-passport>AB9283741</strong>
+                  </div>
+                  <div>
+                    <span>Email</span
+                    ><strong data-review-email>ali.ahmed@sparrow.pk</strong>
+                  </div>
+                  <div>
+                    <span>Phone</span
+                    ><strong data-review-mobile>+92 300 4128910</strong>
+                  </div>
+                  <div>
+                    <span>Beneficiary</span
+                    ><strong data-review-beneficiary
+                      >Sara Ahmed (Spouse)</strong
+                    >
+                  </div>
+                  <div>
+                    <span>Spouse</span
+                    ><strong data-review-spouse>Sara Ahmed (CD4829103)</strong>
+                  </div>
+                  <div>
+                    <span>Child</span
+                    ><strong data-review-child>Zayd Ahmed (EF1029384)</strong>
+                  </div>
+                  <div>
+                    <span>Destination</span
+                    ><strong data-review-destination
+                      >United Arab Emirates</strong
+                    >
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 02. Payment method -->
+            <section id="step-payment" class="policy-card">
+              <div class="ins-card-header-strip">
+                <i class="bi bi-credit-card" aria-hidden="true"></i>
+                <span>Payment method</span>
+              </div>
+              <div class="policy-card-body">
+                <div class="policy-card-head">
+                  <span class="policy-card-step">02</span>
+                  <div>
+                    <h3>Payment method</h3>
+                    <p>
+                      256-bit SSL encrypted checkout. Select Card or Pay at
+                      Branch.
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  class="policy-payment-options"
+                  role="radiogroup"
+                  aria-label="Payment method"
+                >
+                  <label class="policy-payment-option is-active">
+                    <span class="policy-payment-icon"
+                      ><i class="bi bi-credit-card" aria-hidden="true"></i
+                    ></span>
+                    <span
+                      ><strong>Card</strong
+                      ><small>Debit / Credit card</small></span
+                    >
+                    <input type="radio" name="pay-way" value="card" checked />
+                  </label>
+                  <label class="policy-payment-option">
+                    <span class="policy-payment-icon"
+                      ><i class="bi bi-shop" aria-hidden="true"></i
+                    ></span>
+                    <span
+                      ><strong>Pay at Branch</strong
+                      ><small>Select your branch</small></span
+                    >
+                    <input type="radio" name="pay-way" value="branch" />
+                  </label>
+                </div>
+
+                <div class="policy-payment-notice mt-3">
+                  <p>
+                    Continue to the payment provider to enter your card details
+                    and complete payment.
+                  </p>
+                  <small
+                    ><i class="bi bi-lock-fill" aria-hidden="true"></i> Your
+                    card details are entered on the payment provider's
+                    checkout.</small
+                  >
+                </div>
+
+                <label class="policy-terms-check">
+                  <input type="checkbox" checked required />
+                  <span
+                    >I confirm all insured, beneficiary, and family details are
+                    accurate and agree to the
+                    <a href="about-us.html">Policy Wording and Terms of Issue</a
+                    >.</span
+                  >
+                </label>
+
+                <button
+                  type="submit"
+                  id="pay-cta"
+                  class="btn btn-primary rounded-3 policy-pay-btn"
+                >
+                  <i class="bi bi-lock-fill me-2" aria-hidden="true"></i>
+                  <span id="pay-cta-label"
+                    >Pay PKR 83,950 &amp; Issue Policy →</span
+                  >
+                </button>
+              </div>
+            </section>
+
+            <!-- Bottom Choice & Total Bar -->
+            <div class="policy-bottom-bar">
+              <div>
+                <small>Your choice</small>
+                <strong data-plan-title>GOLDPLUS Family cover</strong>
+                <small data-summary-bar-meta
+                  >10 Dec 2026 – 11 Dec 2026 · International · Worldwide</small
+                >
+              </div>
+              <div class="policy-bottom-actions">
+                <div class="policy-bottom-total">
+                  <small>Total payable</small>
+                  <strong id="bottom-total">PKR 83,950</strong>
+                </div>
+                <button
+                  type="button"
+                  id="bottom-pay-cta"
+                  class="btn btn-primary rounded-3 px-4 py-2 fw-bold"
+                >
+                  Pay &amp; issue policy →
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Right Sticky Digital Policy Certificate Card -->
+          <aside
+            class="policy-sidebar"
+            aria-label="Digital policy certificate summary"
+          >
+            <div class="certificate-card">
+              <div class="certificate-header">
+                <div class="certificate-header-top">
+                  <span class="certificate-badge"
+                    ><span data-plan-badge>Recommended</span></span
+                  >
+                  <span class="certificate-code"
+                    >#<span data-plan-code>SP-GOLD-100</span></span
+                  >
+                </div>
+                <h3 data-plan-title>GOLDPLUS Family cover</h3>
+                <p>
+                  Underwritten by <span data-plan-provider>EFU Allianz</span>
+                </p>
+              </div>
+
+              <div class="certificate-body">
+                <div class="certificate-rows">
+                  <div class="certificate-row">
+                    <span>Cover</span>
+                    <strong class="text-uppercase" data-summary-region
+                      >WORLDWIDE</strong
+                    >
+                  </div>
+                  <div class="certificate-row">
+                    <span>Dates</span>
+                    <strong data-summary-dates
+                      >10 Dec 2026 – 11 Dec 2026</strong
+                    >
+                  </div>
+                  <div class="certificate-row">
+                    <span>Travel type</span>
+                    <strong data-summary-travel-type>International</strong>
+                  </div>
+                  <div class="certificate-row">
+                    <span>Travellers</span>
+                    <strong data-summary-travellers-count>3</strong>
+                  </div>
+                </div>
+
+                <div class="certificate-breakdown">
+                  <div class="certificate-row">
+                    <span>Premium</span>
+                    <strong id="summary-base">PKR 71,735</strong>
+                  </div>
+                  <div class="certificate-row">
+                    <span>Advance tax</span>
+                    <strong id="summary-advance-tax">PKR 0</strong>
+                  </div>
+                  <div class="certificate-total">
+                    <span>Total payable</span>
+                    <span id="summary-total">PKR 83,950</span>
+                  </div>
+                </div>
+
+                <a href="insurance-listing.html" class="policy-change-link"
+                  >Change plan or details</a
+                >
+              </div>
+            </div>
+
+            <div class="trust-signals-card">
+              <div class="trust-signal-item">
+                <i class="bi bi-shield-check" aria-hidden="true"></i>
+                <span>Instant PDF policy certificate on payment</span>
+              </div>
+              <div class="trust-signal-item">
+                <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                <span>14-day free-look full refund guarantee</span>
+              </div>
+              <div class="trust-signal-item">
+                <i class="bi bi-headset" aria-hidden="true"></i>
+                <span>24/7 multilingual emergency medical desk</span>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
-    </div>
-  </main>
+    </main>
 
-  <iframe class="shared-footer-frame" src="components/footer.html" title="Site footer" scrolling="no"></iframe>
-  <iframe class="shared-bottom-nav-frame" src="components/mobile-navigation.html#nav-explore" title="Mobile navigation" scrolling="no"></iframe>
+    <iframe
+      class="shared-footer-frame"
+      src="components/footer.html"
+      title="Site footer"
+      scrolling="no"
+    ></iframe>
+    <iframe
+      class="shared-bottom-nav-frame"
+      src="components/mobile-navigation.html#nav-explore"
+      title="Mobile navigation"
+      scrolling="no"
+    ></iframe>
 
-  <script src="js/insurance-search.js" defer></script>
-  <script src="js/insurance-payment.js" defer></script>
-</body>
+    <script src="js/insurance-search.js" defer></script>
+    <script src="js/insurance-payment.js" defer></script>
+  </body>
 </html>

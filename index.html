@@ -1118,7 +1118,10 @@
               </div>
             </section>
             <section class="static-panel visa-panel" aria-label="Visa planning">
-              <h1 class="mb-4">Explore visa options</h1>
+              <p class="visa-purpose-copy mb-3">
+                <strong>Visa purpose</strong>
+                <span>Choose the reason for your trip before selecting visa options.</span>
+              </p>
               <div
                 class="journey-grid border rounded-3 position-relative service-journey-grid visa-journey-grid"
               >
@@ -1130,23 +1133,10 @@
                   aria-haspopup="dialog"
                 >
                   <small
-                    >Passport Country
+                    >Visa For
                     <i class="bi bi-chevron-down text-primary ms-1"></i></small
-                  ><strong data-current-value>Pakistan</strong
+                  ><strong data-current-value>Pakistan (PK)</strong
                   ><span class="text-secondary">Your passport country</span>
-                </button>
-                <button
-                  id="visa-destination-trigger"
-                  class="journey-cell text-start service-picker-trigger"
-                  type="button"
-                  popovertarget="visa-destination-picker"
-                  aria-haspopup="dialog"
-                >
-                  <small
-                    >Destination
-                    <i class="bi bi-chevron-down text-primary ms-1"></i></small
-                  ><strong data-current-value>United Arab Emirates</strong
-                  ><span class="text-secondary">Choose your destination</span>
                 </button>
                 <button
                   id="visa-travel-date-trigger"
@@ -1158,87 +1148,42 @@
                   <small
                     >Travel Date
                     <i class="bi bi-chevron-down text-primary ms-1"></i></small
-                  ><strong>24 <span>Nov ’26</span></strong
-                  ><span class="text-secondary">Tuesday</span>
-                </button>
-                <button
-                  id="visa-type-trigger"
-                  class="journey-cell text-start service-picker-trigger"
-                  type="button"
-                  popovertarget="visa-type-picker"
-                  aria-haspopup="dialog"
-                >
-                  <small
-                    >Visa Type
-                    <i class="bi bi-chevron-down text-primary ms-1"></i></small
-                  ><strong data-current-value>Tourist</strong
-                  ><span class="text-secondary">Choose visa type</span>
-                </button>
-                <button
-                  id="visa-processing-trigger"
-                  class="journey-cell text-start service-picker-trigger"
-                  type="button"
-                  popovertarget="visa-processing-picker"
-                  aria-haspopup="dialog"
-                >
-                  <small
-                    >Processing
-                    <i class="bi bi-chevron-down text-primary ms-1"></i></small
-                  ><strong data-current-value>Standard</strong
-                  ><span class="text-secondary">Choose processing</span>
-                </button>
-                <button
-                  id="visa-travellers-trigger"
-                  class="journey-cell text-start"
-                  type="button"
-                  popovertarget="travellers"
-                  aria-haspopup="dialog"
-                >
-                  <small
-                    >Travellers
-                    <i class="bi bi-chevron-down text-primary ms-1"></i></small
-                  ><strong>1</strong><span class="text-secondary">Adult</span>
+                  ><strong>16 <span>Jan ’27</span></strong
+                  ><span class="text-secondary">Saturday</span>
                 </button>
               </div>
               <div
                 class="static-fares d-flex align-items-stretch gap-2 flex-wrap mt-4"
               >
                 <strong class="align-self-center me-3"
-                  >Select a<br />special fare</strong
+                  >Choose a<br />visa purpose</strong
                 ><label class="border rounded-3 p-3"
                   ><input
                     class="visually-hidden"
                     type="radio"
-                    name="visa-fare"
+                    name="visaPurpose"
+                  /><span>Tourist</span><small>Visit for leisure</small></label
+                ><label class="border rounded-3 p-3"
+                  ><input
+                    class="visually-hidden"
+                    type="radio"
+                    name="visaPurpose"
+                  /><span>Family Visit</span><small>Visit loved ones</small></label
+                ><label class="border rounded-3 p-3"
+                  ><input
+                    class="visually-hidden"
+                    type="radio"
+                    name="visaPurpose"
+                  /><span>Business</span
+                  ><small>Work-related travel</small></label
+                ><label class="border rounded-3 p-3"
+                  ><input
+                    class="visually-hidden"
+                    type="radio"
+                    name="visaPurpose"
                     checked
-                  /><span>Regular</span><small>Standard fares</small></label
-                ><label class="border rounded-3 p-3"
-                  ><input
-                    class="visually-hidden"
-                    type="radio"
-                    name="visa-fare"
-                  /><span>Student</span><small>Student travel</small></label
-                ><label class="border rounded-3 p-3"
-                  ><input
-                    class="visually-hidden"
-                    type="radio"
-                    name="visa-fare"
-                  /><span>Armed forces</span
-                  ><small>Service personnel</small></label
-                ><label class="border rounded-3 p-3"
-                  ><input
-                    class="visually-hidden"
-                    type="radio"
-                    name="visa-fare"
-                  /><span>Senior citizen</span
-                  ><small>Senior travel</small></label
-                ><label class="border rounded-3 p-3"
-                  ><input
-                    class="visually-hidden"
-                    type="radio"
-                    name="visa-fare"
-                  /><span>Doctors &amp; nurses</span
-                  ><small>Healthcare professionals</small></label
+                  /><span>Umrah</span
+                  ><small>Religious journey</small></label
                 >
               </div>
               <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
@@ -1254,18 +1199,21 @@
                   ></i></label
                 ><button
                   class="btn btn-outline-secondary p-3"
+                  type="button"
                   popovertarget="support"
                 >
                   <i class="bi bi-headset text-primary me-2"></i>Visa support
                 </button>
               </div>
               <div class="static-search-action text-center">
-                <button
+                <a
+                  id="visa-search-link"
                   class="btn btn-primary rounded-pill px-5 py-3 fw-bold"
-                  popovertarget="support"
+                  href="visa-listing.html"
+                  role="button"
                 >
-                  EXPLORE VISAS
-                </button>
+                  SEE VISA DETAILS <span aria-hidden="true">→</span>
+                </a>
               </div>
             </section>
             <section
@@ -3502,34 +3450,137 @@
           type="button"
           class="service-picker-option"
           data-picker-target="visa-passport-trigger"
-          data-picker-value="Pakistan"
-          aria-pressed="true"
+          data-picker-value="Malaysia"
+          data-country-code="my"
+          aria-pressed="false"
         >
-          Pakistan</button
+          <img class="country-flag" src="images/flags/my.svg" alt="" /><span>Malaysia</span></button
         ><button
           type="button"
           class="service-picker-option"
           data-picker-target="visa-passport-trigger"
-          data-picker-value="United Kingdom"
+          data-picker-value="Thailand"
+          data-country-code="th"
           aria-pressed="false"
         >
-          United Kingdom</button
+          <img class="country-flag" src="images/flags/th.svg" alt="" /><span>Thailand</span></button
         ><button
           type="button"
           class="service-picker-option"
           data-picker-target="visa-passport-trigger"
-          data-picker-value="United States"
+          data-picker-value="Indonesia"
+          data-country-code="id"
           aria-pressed="false"
         >
-          United States</button
+          <img class="country-flag" src="images/flags/id.svg" alt="" /><span>Indonesia</span></button
+        ><button
+          type="button"
+          class="service-picker-option"
+          data-picker-target="visa-passport-trigger"
+          data-picker-value="Singapore"
+          data-country-code="sg"
+          aria-pressed="false"
+        >
+          <img class="country-flag" src="images/flags/sg.svg" alt="" /><span>Singapore</span></button
+        ><button
+          type="button"
+          class="service-picker-option"
+          data-picker-target="visa-passport-trigger"
+          data-picker-value="Sri Lanka"
+          data-country-code="lk"
+          aria-pressed="false"
+        >
+          <img class="country-flag" src="images/flags/lk.svg" alt="" /><span>Sri Lanka</span></button
+        ><button
+          type="button"
+          class="service-picker-option"
+          data-picker-target="visa-passport-trigger"
+          data-picker-value="Azerbaijan (Baku)"
+          data-country-code="az"
+          aria-pressed="false"
+        >
+          <img class="country-flag" src="images/flags/az.svg" alt="" /><span>Azerbaijan (Baku)</span></button
+        ><button
+          type="button"
+          class="service-picker-option"
+          data-picker-target="visa-passport-trigger"
+          data-picker-value="Uzbekistan"
+          data-country-code="uz"
+          aria-pressed="false"
+        >
+          <img class="country-flag" src="images/flags/uz.svg" alt="" /><span>Uzbekistan</span></button
+        ><button
+          type="button"
+          class="service-picker-option"
+          data-picker-target="visa-passport-trigger"
+          data-picker-value="Bangladesh"
+          data-country-code="bd"
+          aria-pressed="false"
+        >
+          <img class="country-flag" src="images/flags/bd.svg" alt="" /><span>Bangladesh</span></button
+        ><button
+          type="button"
+          class="service-picker-option"
+          data-picker-target="visa-passport-trigger"
+          data-picker-value="Kenya"
+          data-country-code="ke"
+          aria-pressed="false"
+        >
+          <img class="country-flag" src="images/flags/ke.svg" alt="" /><span>Kenya</span></button
+        ><button
+          type="button"
+          class="service-picker-option"
+          data-picker-target="visa-passport-trigger"
+          data-picker-value="Tajikistan"
+          data-country-code="tj"
+          aria-pressed="false"
+        >
+          <img class="country-flag" src="images/flags/tj.svg" alt="" /><span>Tajikistan</span></button
         ><button
           type="button"
           class="service-picker-option"
           data-picker-target="visa-passport-trigger"
           data-picker-value="United Arab Emirates"
+          data-country-code="ae"
           aria-pressed="false"
         >
-          United Arab Emirates
+          <img class="country-flag" src="images/flags/ae.svg" alt="" /><span>United Arab Emirates</span></button
+        ><button
+          type="button"
+          class="service-picker-option"
+          data-picker-target="visa-passport-trigger"
+          data-picker-value="Bahrain"
+          data-country-code="bh"
+          aria-pressed="false"
+        >
+          <img class="country-flag" src="images/flags/bh.svg" alt="" /><span>Bahrain</span></button
+        ><button
+          type="button"
+          class="service-picker-option"
+          data-picker-target="visa-passport-trigger"
+          data-picker-value="Philippines"
+          data-country-code="ph"
+          aria-pressed="false"
+        >
+          <img class="country-flag" src="images/flags/ph.svg" alt="" /><span>Philippines</span></button
+        ><button
+          type="button"
+          class="service-picker-option"
+          data-picker-target="visa-passport-trigger"
+          data-picker-value="Nepal"
+          data-country-code="np"
+          aria-pressed="false"
+        >
+          <img class="country-flag" src="images/flags/np.svg" alt="" /><span>Nepal</span></button
+        ><button
+          type="button"
+          class="service-picker-option"
+          data-picker-target="visa-passport-trigger"
+          data-picker-value="Pakistan (PK)"
+          data-country-code="pk"
+          aria-pressed="true"
+        >
+          <img class="country-flag" src="images/flags/pk.svg" alt="" /><span>Pakistan (PK)</span>
         </button>
       </div>
     </div>
@@ -3560,33 +3611,37 @@
           class="service-picker-option"
           data-picker-target="visa-destination-trigger"
           data-picker-value="United Arab Emirates"
+          data-country-code="ae"
           aria-pressed="true"
         >
-          United Arab Emirates</button
+          <img class="country-flag" src="images/flags/ae.svg" alt="" /><span>United Arab Emirates</span></button
         ><button
           type="button"
           class="service-picker-option"
           data-picker-target="visa-destination-trigger"
           data-picker-value="Saudi Arabia"
+          data-country-code="sa"
           aria-pressed="false"
         >
-          Saudi Arabia</button
+          <img class="country-flag" src="images/flags/sa.svg" alt="" /><span>Saudi Arabia</span></button
         ><button
           type="button"
           class="service-picker-option"
           data-picker-target="visa-destination-trigger"
           data-picker-value="United Kingdom"
+          data-country-code="gb"
           aria-pressed="false"
         >
-          United Kingdom</button
+          <img class="country-flag" src="images/flags/gb.svg" alt="" /><span>United Kingdom</span></button
         ><button
           type="button"
           class="service-picker-option"
           data-picker-target="visa-destination-trigger"
           data-picker-value="Turkey"
+          data-country-code="tr"
           aria-pressed="false"
         >
-          Turkey
+          <img class="country-flag" src="images/flags/tr.svg" alt="" /><span>Turkey</span>
         </button>
       </div>
     </div>
@@ -3685,6 +3740,58 @@
       </div>
     </div>
 
+    <script>
+      (() => {
+        const link = document.getElementById("visa-search-link");
+        if (!link) return;
+        const selected = (name) => {
+          const input = document.querySelector(`input[name="${name}"]:checked`);
+          return input?.value || input?.nextElementSibling?.textContent?.trim() || "";
+        };
+        link.addEventListener("click", () => {
+          const passport = document
+            .querySelector("#visa-passport-trigger [data-current-value]")
+            ?.textContent.trim();
+          const purpose = selected("visaPurpose");
+          const params = new URLSearchParams({
+            destination: "Pakistan",
+            passport: passport || "Pakistan (PK)",
+            purpose: purpose || "Umrah",
+            date: "2027-01-16",
+          });
+          link.href = `visa-listing.html?${params.toString()}`;
+        });
+      })();
+    </script>
+    <script>
+      (() => {
+        document.querySelectorAll("[data-picker-target]").forEach((option) => {
+          option.addEventListener("click", () => {
+            const trigger = document.getElementById(option.dataset.pickerTarget);
+            if (!trigger) return;
+
+            const currentValue = trigger.querySelector("[data-current-value]");
+            if (currentValue) {
+              currentValue.textContent =
+                option.dataset.pickerValue || option.textContent.trim();
+            }
+
+            const popup = option.closest('[popover]');
+            if (popup?.hidePopover) popup.hidePopover();
+
+            const siblingOptions = popup
+              ? [...popup.querySelectorAll("[data-picker-target]")]
+              : [];
+            siblingOptions.forEach((sibling) =>
+              sibling.setAttribute(
+                "aria-pressed",
+                String(sibling === option),
+              ),
+            );
+          });
+        });
+      })();
+    </script>
     <script>
       (() => {
         const frame = [...document.querySelectorAll("iframe")].find((iframe) =>
@@ -4418,6 +4525,32 @@
             new ResizeObserver(fitMobileFooter).observe(footer);
         });
         window.addEventListener("resize", fitMobileFooter);
+      })();
+    </script>
+    <script>
+      (() => {
+        const visaLink = document.getElementById("visa-search-link");
+        if (!visaLink) return;
+        visaLink.addEventListener("click", (event) => {
+          event.preventDefault();
+          const panel = visaLink.closest(".visa-panel");
+          const rawCountry =
+            panel?.querySelector("#visa-passport-trigger [data-current-value]")?.textContent?.trim() ||
+            "Pakistan";
+          const destination = rawCountry.replace(/^[^\p{L}\p{N}]+/u, "").trim() || "Pakistan";
+          const purpose =
+            panel?.querySelector('input[name="visaPurpose"]:checked')?.value || "Tourist";
+          const dateText =
+            panel?.querySelector("#visa-travel-date-trigger strong")?.textContent?.replace(/\s+/g, " ").trim() ||
+            "16 Jan ’27";
+          const params = new URLSearchParams({
+            destination,
+            purpose,
+            dateLabel: dateText,
+            date: "2027-01-16",
+          });
+          window.location.href = `visa-listing.html?${params.toString()}`;
+        });
       })();
     </script>
     <script src="js/insurance-search.js" defer></script>
