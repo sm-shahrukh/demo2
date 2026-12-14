@@ -179,7 +179,7 @@
   const handleCheckout = (event) => {
     if (event) event.preventDefault();
     if (checkoutForm && !checkoutForm.reportValidity()) return;
-    window.location.href = 'booking-confirmation.html';
+    window.location.href = 'flight-booking-details.html';
   };
   checkoutForm?.addEventListener('submit', handleCheckout);
   $('#bottom-pay-cta')?.addEventListener('click', () => checkoutForm?.requestSubmit());

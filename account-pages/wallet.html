@@ -1,21 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <link rel="icon" type="image/png" href="../images/icon.png?v=2">
-<meta charset="utf-8">
+  <link rel="icon" type="image/png" href="../images/icon.png?v=2">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="View your Sparrow Flights wallet balance and transaction history.">
-  <title>Wallet | Sparrow Flights</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <meta name="description" content="View your Sparrow Flights wallet sales, refunds and receipts.">
+  <title>Wallet — My Account — Sparrow Flights</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="../css/theme.css?v=9">
   <link rel="stylesheet" href="account-shared.css">
   <link rel="stylesheet" href="wallet.css">
 </head>
-<body class="account-page account-demo-page page-wallet" data-mobile-nav>
+<body data-mobile-nav class="account-page account-demo-page page-wallet">
   <a class="acc-skip-link" href="#main-content">Skip to content</a>
   <iframe class="shared-navbar-frame home-navbar" src="../components/navbar.html?v=9" title="Site navigation" scrolling="no"></iframe>
 
+  <!-- Sparrow Hero Banner -->
   <section class="acc-hero">
     <img src="../images/about-hero.jpg" alt="" class="acc-hero-bg" aria-hidden="true">
     <div class="acc-hero-overlay" aria-hidden="true"></div>
@@ -28,93 +29,206 @@
         </div>
       </div>
       <div class="d-none d-sm-flex align-items-center gap-2">
-        <span class="acc-hero-pill">
+        <span class="acc-hero-pill tabular-nums">
           <i class="bi bi-wallet2" aria-hidden="true"></i>
-          <span>PKR 24,800</span>
+          <span>PKR 0.00</span>
         </span>
       </div>
     </div>
   </section>
 
+  <!-- Floating 4-Tab Account Navigation -->
   <div class="acc-tabs-wrap">
     <nav aria-label="Account sections" class="acc-tabs-nav">
-      <a href="my-bookings.html" class="acc-tab"><i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>My Bookings</span></a>
-      <a href="rewards.html" class="acc-tab"><i class="bi bi-gift" aria-hidden="true"></i><span>Rewards</span></a>
-      <a href="profile.html" class="acc-tab"><i class="bi bi-person" aria-hidden="true"></i><span>Profile</span></a>
-      <a href="wallet.html" aria-current="page" class="acc-tab is-active"><i class="bi bi-wallet2" aria-hidden="true"></i><span>Wallet</span></a>
+      <a href="my-bookings.html" class="acc-tab">
+        <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+        <span>My Bookings</span>
+      </a>
+      <a href="rewards.html" class="acc-tab">
+        <i class="bi bi-gift" aria-hidden="true"></i>
+        <span>Rewards</span>
+      </a>
+      <a href="profile.html" class="acc-tab">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Profile</span>
+      </a>
+      <a href="wallet.html" aria-current="page" class="acc-tab is-active">
+        <i class="bi bi-wallet2" aria-hidden="true"></i>
+        <span>Wallet</span>
+      </a>
     </nav>
   </div>
 
+  <!-- Main Content -->
   <main id="main-content" class="acc-main">
+    <!-- Page Title -->
     <div class="d-flex align-items-start gap-3">
-      <span class="acc-page-icon"><i class="bi bi-wallet2" aria-hidden="true"></i></span>
+      <span class="acc-page-icon">
+        <i class="bi bi-wallet2" aria-hidden="true"></i>
+      </span>
       <div>
-        <h2 class="acc-page-title">Wallet</h2>
-        <p class="acc-page-subtitle">See your balance, payments and recent account activity.</p>
+        <h2 class="acc-page-title">My wallet</h2>
+        <p class="acc-page-subtitle">Your wallet sales, refunds and receipts.</p>
       </div>
     </div>
-        <section class="wallet-balance-card" aria-labelledby="wallet-balance-title">
-          <div class="wallet-balance-copy">
-            <span class="wallet-balance-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2"/><path d="M2 9h20m-5 5h2"/><path d="M5 5V3h14v2"/></svg></span>
-            <div><p id="wallet-balance-title">Available balance</p><strong>PKR 24,800</strong><span>Ready for your next journey</span></div>
+
+    <!-- Wallet Summary Strip -->
+    <div class="row g-3">
+      <div class="col-12 col-sm-4">
+        <div class="acc-summary-card">
+          <span class="acc-summary-icon"><i class="bi bi-wallet2" aria-hidden="true"></i></span>
+          <div>
+            <span class="acc-summary-label">Available balance</span>
+            <span class="acc-summary-value">PKR 0.00</span>
           </div>
-          <a class="btn button wallet-balance-action" href="payment-methods.html">Manage payment methods <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-        </section>
+        </div>
+      </div>
+      <div class="col-12 col-sm-4">
+        <div class="acc-summary-card acc-summary-card--red">
+          <span class="acc-summary-icon acc-summary-icon--red"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></span>
+          <div>
+            <span class="acc-summary-label">Total refunds</span>
+            <span class="acc-summary-value">PKR 0.00</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-4">
+        <div class="acc-summary-card">
+          <span class="acc-summary-icon"><i class="bi bi-receipt" aria-hidden="true"></i></span>
+          <div>
+            <span class="acc-summary-label">Total receipts</span>
+            <span class="acc-summary-value">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        <section class="wallet-summary-grid" aria-label="Wallet summary">
-          <article class="wallet-summary-card"><span class="wallet-summary-icon wallet-summary-icon-blue"><i class="bi bi-arrow-down-left" aria-hidden="true"></i></span><div><span>Added this year</span><strong>PKR 38,500</strong><small>Across 8 transactions</small></div></article>
-          <article class="wallet-summary-card"><span class="wallet-summary-icon wallet-summary-icon-green"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></span><div><span>Refunds received</span><strong>PKR 4,200</strong><small>Across 2 bookings</small></div></article>
-          <article class="wallet-summary-card"><span class="wallet-summary-icon wallet-summary-icon-navy"><i class="bi bi-credit-card-2-front" aria-hidden="true"></i></span><div><span>Saved methods</span><strong>2 cards</strong><small>Visa ending 4242</small></div></article>
-        </section>
+    <!-- Elevated Wallet Card with Underline Sub-Tabs -->
+    <section class="acc-card">
+      <div class="acc-card-strip">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-wallet2" id="wallet-panel-icon" aria-hidden="true"></i>
+          <span id="wallet-panel-title">Wallet Sales</span>
+        </div>
+        <span role="status" class="wlt-record-pill">
+          <i class="bi bi-receipt" aria-hidden="true"></i>
+          <span id="wallet-record-count">0 record(s)</span>
+        </span>
+      </div>
 
-        <section class="wallet-history-card" aria-labelledby="wallet-history-title">
-          <div class="wallet-history-heading">
-            <div><h2 id="wallet-history-title">Wallet activity</h2><p>Review payments, additions and refunds.</p></div>
-            <a class="wallet-history-link" href="my-bookings.html">View bookings <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      <div class="p-4 d-flex flex-column gap-3">
+        <!-- Underline 3-Tab Switcher -->
+        <div class="acc-subtabs" role="tablist" aria-label="Wallet sections">
+          <button type="button" role="tab" aria-selected="true" id="wallet-tab-sales" data-wallet-tab="sales" class="acc-subtab is-active">
+            <i class="bi bi-wallet2" aria-hidden="true"></i>
+            <span>Wallet Sales</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" id="wallet-tab-refund" data-wallet-tab="refund" class="acc-subtab">
+            <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+            <span>Wallet Refund</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" id="wallet-tab-receipt" data-wallet-tab="receipt" class="acc-subtab">
+            <i class="bi bi-receipt" aria-hidden="true"></i>
+            <span>Wallet Receipt</span>
+          </button>
+        </div>
+
+        <!-- Data Table -->
+        <div class="wlt-table-wrap">
+          <div class="table-responsive">
+            <table class="wlt-table">
+              <thead>
+                <tr>
+                  <th scope="col"><i class="bi bi-hash me-1" aria-hidden="true"></i>Record #</th>
+                  <th scope="col"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>Date</th>
+                  <th scope="col"><i class="bi bi-person me-1" aria-hidden="true"></i>Passenger</th>
+                  <th scope="col"><i class="bi bi-airplane me-1" aria-hidden="true"></i>Airline</th>
+                  <th scope="col"><i class="bi bi-ticket-perforated me-1" aria-hidden="true"></i>PNR</th>
+                  <th scope="col" class="text-end"><i class="bi bi-cash-stack text-danger me-1" aria-hidden="true"></i>Amount (PKR)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="6">
+                    <div class="d-inline-flex flex-column align-items-center gap-1">
+                      <i class="bi bi-wallet2 fs-3 text-primary opacity-50" aria-hidden="true"></i>
+                      <span class="small text-muted" id="wallet-empty-msg">No wallet sales records found.</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          <div class="wallet-tab-set">
-            <input class="wallet-tab-input" type="radio" name="wallet-history-tab" id="wallet-tab-all" checked>
-            <input class="wallet-tab-input" type="radio" name="wallet-history-tab" id="wallet-tab-payments">
-            <input class="wallet-tab-input" type="radio" name="wallet-history-tab" id="wallet-tab-refunds">
-            <div class="wallet-tab-list" role="group" aria-label="Filter wallet activity">
-              <label for="wallet-tab-all">All activity</label>
-              <label for="wallet-tab-payments">Payments</label>
-              <label for="wallet-tab-refunds">Refunds</label>
+          <!-- Table Pagination Footer -->
+          <div class="wlt-pagination-bar">
+            <div class="d-flex align-items-center gap-1">
+              <button type="button" disabled aria-label="First page" class="wlt-page-btn">
+                <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+              </button>
+              <button type="button" disabled aria-label="Previous page" class="wlt-page-btn">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button type="button" disabled aria-label="Next page" class="wlt-page-btn">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+              <button type="button" disabled aria-label="Last page" class="wlt-page-btn">
+                <i class="bi bi-chevron-double-right" aria-hidden="true"></i>
+              </button>
             </div>
-            <div class="wallet-panels">
-              <div class="wallet-panel wallet-panel-all" role="tabpanel">
-                <div class="table-responsive">
-                  <table class="table wallet-table align-middle mb-0">
-                    <thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col">Reference</th><th scope="col">Status</th><th scope="col" class="text-end">Amount</th></tr></thead>
-                    <tbody>
-                      <tr><td>10 Nov 2026</td><td><strong>Flight booking</strong><small>Islamabad to Bangkok</small></td><td>BK7X2P</td><td><span class="wallet-status wallet-status-paid">Paid</span></td><td class="text-end wallet-amount-negative">− PKR 52,000</td></tr>
-                      <tr><td>05 Nov 2026</td><td><strong>Wallet top-up</strong><small>Visa ···· 4242</small></td><td>WL8D4K</td><td><span class="wallet-status wallet-status-complete">Completed</span></td><td class="text-end wallet-amount-positive">+ PKR 25,000</td></tr>
-                      <tr><td>29 Oct 2026</td><td><strong>Booking refund</strong><small>Dubai to Islamabad</small></td><td>RF2M8Q</td><td><span class="wallet-status wallet-status-refund">Refunded</span></td><td class="text-end wallet-amount-positive">+ PKR 4,200</td></tr>
-                      <tr><td>21 Oct 2026</td><td><strong>Flight booking</strong><small>Islamabad to Dubai</small></td><td>BK3M9Q</td><td><span class="wallet-status wallet-status-paid">Paid</span></td><td class="text-end wallet-amount-negative">− PKR 38,500</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-              <div class="wallet-panel wallet-panel-payments" role="tabpanel">
-                <div class="table-responsive"><table class="table wallet-table align-middle mb-0"><thead><tr><th scope="col">Date</th><th scope="col">Payment</th><th scope="col">Reference</th><th scope="col">Status</th><th scope="col" class="text-end">Amount</th></tr></thead><tbody><tr><td>10 Nov 2026</td><td><strong>Flight booking</strong><small>Islamabad to Bangkok</small></td><td>BK7X2P</td><td><span class="wallet-status wallet-status-paid">Paid</span></td><td class="text-end wallet-amount-negative">− PKR 52,000</td></tr><tr><td>05 Nov 2026</td><td><strong>Wallet top-up</strong><small>Visa ···· 4242</small></td><td>WL8D4K</td><td><span class="wallet-status wallet-status-complete">Completed</span></td><td class="text-end wallet-amount-positive">+ PKR 25,000</td></tr><tr><td>21 Oct 2026</td><td><strong>Flight booking</strong><small>Islamabad to Dubai</small></td><td>BK3M9Q</td><td><span class="wallet-status wallet-status-paid">Paid</span></td><td class="text-end wallet-amount-negative">− PKR 38,500</td></tr></tbody></table></div>
-              </div>
-              <div class="wallet-panel wallet-panel-refunds" role="tabpanel">
-                <div class="table-responsive"><table class="table wallet-table align-middle mb-0"><thead><tr><th scope="col">Date</th><th scope="col">Refund</th><th scope="col">Reference</th><th scope="col">Status</th><th scope="col" class="text-end">Amount</th></tr></thead><tbody><tr><td>29 Oct 2026</td><td><strong>Booking refund</strong><small>Dubai to Islamabad</small></td><td>RF2M8Q</td><td><span class="wallet-status wallet-status-refund">Refunded</span></td><td class="text-end wallet-amount-positive">+ PKR 4,200</td></tr></tbody></table></div>
-              </div>
-            </div>
+            <span class="small text-muted tabular-nums">0 - 0 of 0 items</span>
           </div>
-        </section>
-
-        <section class="wallet-payment-prompt">
-          <div><h2>Payment methods</h2><p>Keep your preferred card ready for a quicker checkout.</p></div>
-          <a class="btn button button-outline" href="payment-methods.html">Manage cards <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-        </section>
-      </main>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <iframe class="shared-footer-frame" src="../components/footer.html" title="Site footer" width="100%" scrolling="no" loading="lazy" style="display:block;border:0"></iframe>
   <iframe class="shared-bottom-nav-frame" src="../components/mobile-navigation.html#nav-account" title="Mobile navigation" scrolling="no"></iframe>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
   <script src="account-navbar.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const WALLET_TABS = {
+        sales: {
+          title: 'Wallet Sales',
+          iconClass: 'bi bi-wallet2',
+          empty: 'No wallet sales records found.'
+        },
+        refund: {
+          title: 'Wallet Refund',
+          iconClass: 'bi bi-arrow-left-right',
+          empty: 'No wallet refund records found.'
+        },
+        receipt: {
+          title: 'Wallet Receipt',
+          iconClass: 'bi bi-receipt',
+          empty: 'No wallet receipt records found.'
+        }
+      };
+
+      const tabs = document.querySelectorAll('[data-wallet-tab]');
+      const panelTitle = document.getElementById('wallet-panel-title');
+      const panelIcon = document.getElementById('wallet-panel-icon');
+      const emptyMsg = document.getElementById('wallet-empty-msg');
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.walletTab;
+          const info = WALLET_TABS[id];
+          if (!info) return;
+          tabs.forEach((t) => {
+            const active = t === btn;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          panelTitle.textContent = info.title;
+          panelIcon.className = info.iconClass;
+          emptyMsg.textContent = info.empty;
+        });
+      });
+    });
+  </script>
 </body>
 </html>
