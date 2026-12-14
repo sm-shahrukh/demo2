@@ -48,19 +48,15 @@ body.account-demo-page {
 }
 .acc-hero-inner {
   position: relative;
-  max-width: 1152px;
+  max-width: var(--page-container-max-width, 1320px);
+  width: 100%;
   margin: 0 auto;
-  padding: 24px 16px 8px;
+  padding: 24px var(--page-container-gutter, 12px) 8px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-}
-@media (min-width: 768px) {
-  .acc-hero-inner {
-    padding: 24px 24px 8px;
-  }
 }
 .acc-hero-avatar {
   width: 48px;
@@ -106,17 +102,12 @@ body.account-demo-page {
 
 /* Floating 4-Tab Account Navigation */
 .acc-tabs-wrap {
-  max-width: 1152px;
+  max-width: var(--page-container-max-width, 1320px);
   width: 100%;
   margin: -32px auto 0;
-  padding: 0 16px;
+  padding: 0 var(--page-container-gutter, 12px);
   position: relative;
   z-index: 20;
-}
-@media (min-width: 768px) {
-  .acc-tabs-wrap {
-    padding: 0 24px;
-  }
 }
 .acc-tabs-nav {
   background: var(--color-surface);
@@ -160,18 +151,13 @@ body.account-demo-page {
 /* Main Container */
 .acc-main {
   flex: 1 0 auto;
-  max-width: 1152px;
+  max-width: var(--page-container-max-width, 1320px);
   width: 100%;
   margin: 0 auto;
-  padding: 24px 16px 40px;
+  padding: 24px var(--page-container-gutter, 12px) 48px;
   display: flex;
   flex-direction: column;
   gap: 24px;
-}
-@media (min-width: 768px) {
-  .acc-main {
-    padding: 24px 24px 48px;
-  }
 }
 
 /* Page Heading */
