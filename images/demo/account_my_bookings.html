@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="../../images/icon.png?v=2">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="My Bookings — Sparrow Flights, The Calm Journey.">
+  <title>My Bookings — My Account — Sparrow Flights</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../css/theme.css?v=9">
+  <link rel="stylesheet" href="account-shared.css">
+  <link rel="stylesheet" href="my-bookings.css">
+</head>
+<body data-mobile-nav class="account-page account-demo-page page-my-bookings">
+  <a class="acc-skip-link" href="#main-content">Skip to content</a>
+  <iframe class="shared-navbar-frame home-navbar" src="../../components/navbar.html?v=9" title="Site navigation" scrolling="no"></iframe>
+
+  <!-- Sparrow Hero Banner -->
+  <section class="acc-hero">
+    <img src="../../images/about-hero.jpg" alt="" class="acc-hero-bg" aria-hidden="true">
+    <div class="acc-hero-overlay" aria-hidden="true"></div>
+    <div class="acc-hero-inner">
+      <div class="d-flex align-items-center gap-3">
+        <img src="../../images/demo-profile.jpg" alt="Ali Ahmed" class="acc-hero-avatar">
+        <div>
+          <p class="acc-hero-eyebrow">MY ACCOUNT</p>
+          <h1 class="acc-hero-title">Hi, Ali Ahmed</h1>
+        </div>
+      </div>
+      <div class="d-none d-sm-flex align-items-center gap-2">
+        <span class="acc-hero-pill">
+          <i class="bi bi-award" aria-hidden="true"></i>
+          <span>Blue Tier</span>
+        </span>
+        <span class="acc-hero-pill acc-hero-pill--red">
+          <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+          <span>Sparrow Member</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating 4-Tab Account Navigation -->
+  <div class="acc-tabs-wrap">
+    <nav aria-label="Account sections" class="acc-tabs-nav">
+      <a href="account_my_bookings.html" aria-current="page" class="acc-tab is-active">
+        <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+        <span>My Bookings</span>
+      </a>
+      <a href="account_rewards.html" class="acc-tab">
+        <i class="bi bi-gift" aria-hidden="true"></i>
+        <span>Rewards</span>
+      </a>
+      <a href="account_profile.html" class="acc-tab">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Profile</span>
+      </a>
+      <a href="account_wallet.html" class="acc-tab">
+        <i class="bi bi-wallet2" aria-hidden="true"></i>
+        <span>Wallet</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content" class="acc-main">
+    <!-- Page Title + Primary Action -->
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+      <div class="d-flex align-items-start gap-3">
+        <span class="acc-page-icon">
+          <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+        </span>
+        <div>
+          <h2 class="acc-page-title">My bookings</h2>
+          <p class="acc-page-subtitle">Your flights, hotel stays and travel insurance, all in one place.</p>
+        </div>
+      </div>
+      <a href="../../search-flight.html" class="bk-book-btn align-self-start align-self-sm-auto">
+        <i class="bi bi-airplane" aria-hidden="true"></i>
+        <span>Book a Flight</span>
+      </a>
+    </div>
+
+    <!-- Compact Booking Summary Strip -->
+    <div class="row g-3">
+      <div class="col-12 col-sm-4">
+        <div class="acc-summary-card">
+          <span class="acc-summary-icon"><i class="bi bi-airplane" aria-hidden="true"></i></span>
+          <div>
+            <span class="acc-summary-label">Total bookings</span>
+            <span class="acc-summary-value">2 Flights</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-4">
+        <div class="acc-summary-card acc-summary-card--red">
+          <span class="acc-summary-icon acc-summary-icon--red"><i class="bi bi-clock" aria-hidden="true"></i></span>
+          <div>
+            <span class="acc-summary-label">Pending status</span>
+            <span class="acc-summary-value">2 Not Booked</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-4">
+        <div class="acc-summary-card">
+          <span class="acc-summary-icon"><i class="bi bi-cash-stack" aria-hidden="true"></i></span>
+          <div>
+            <span class="acc-summary-label">Combined total</span>
+            <span class="acc-summary-value">PKR 60,800.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Underline Category Tabs -->
+    <div class="acc-subtabs" role="tablist" aria-label="Booking categories">
+      <button type="button" role="tab" aria-selected="true" id="cat-tab-flights" data-category="flights" class="acc-subtab is-active">
+        <i class="bi bi-airplane" aria-hidden="true"></i>
+        <span>Flights</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" id="cat-tab-insurance" data-category="insurance" class="acc-subtab">
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        <span>Insurance</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" id="cat-tab-hotels" data-category="hotels" class="acc-subtab">
+        <i class="bi bi-building" aria-hidden="true"></i>
+        <span>Hotels</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" id="cat-tab-transport" data-category="transport" class="acc-subtab">
+        <i class="bi bi-car-front" aria-hidden="true"></i>
+        <span>Transport</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" id="cat-tab-umrah" data-category="umrah" class="acc-subtab">
+        <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        <span>Umrah</span>
+      </button>
+    </div>
+
+    <!-- Flights Booking List -->
+    <div id="panel-flights" class="d-flex flex-column gap-3">
+      <!-- Booking Card 1 -->
+      <article class="acc-card">
+        <div class="acc-card-strip">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-airplane" aria-hidden="true"></i>
+            <span>Flight booking · F7BCA1</span>
+          </div>
+          <span role="status" class="bk-status-pill">
+            <i class="bi bi-clock" aria-hidden="true"></i>
+            <span>Not Booked</span>
+          </span>
+        </div>
+
+        <div class="p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4">
+          <div class="flex-grow-1 d-flex flex-column gap-3">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="bk-monogram">PF</span>
+                <div>
+                  <p class="bk-pnr-code">F7BCA1</p>
+                  <span class="small text-muted d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-airplane-engines text-primary" aria-hidden="true"></i> Airline: PF
+                  </span>
+                </div>
+              </div>
+              <span class="bk-pnr-tag">
+                <i class="bi bi-luggage" aria-hidden="true"></i>
+                <span>PNR Record</span>
+              </span>
+            </div>
+
+            <div class="row g-3 bk-meta-grid">
+              <div class="col-6 col-sm-3">
+                <span class="bk-meta-label"><span class="bk-meta-icon"><i class="bi bi-person" aria-hidden="true"></i></span> Travellers</span>
+                <span class="bk-meta-value">ALI AHMED</span>
+              </div>
+              <div class="col-6 col-sm-3">
+                <span class="bk-meta-label"><span class="bk-meta-icon"><i class="bi bi-calendar3" aria-hidden="true"></i></span> Booked on</span>
+                <span class="bk-meta-value">07 Dec 2026</span>
+              </div>
+              <div class="col-6 col-sm-3">
+                <span class="bk-meta-label"><span class="bk-meta-icon"><i class="bi bi-hash" aria-hidden="true"></i></span> Booking ref</span>
+                <span class="bk-meta-value text-muted">—</span>
+              </div>
+              <div class="col-6 col-sm-3">
+                <span class="bk-meta-label"><span class="bk-meta-icon"><i class="bi bi-receipt" aria-hidden="true"></i></span> Ticket number</span>
+                <span class="bk-meta-value text-muted">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bk-price-col flex-shrink-0">
+            <span class="small text-muted d-inline-flex align-items-center gap-1">
+              <i class="bi bi-cash-stack text-danger" aria-hidden="true"></i> Booking total
+            </span>
+            <p class="bk-price-amount">PKR 31,150.00</p>
+            <button type="button" class="bk-details-btn" data-bs-toggle="modal" data-bs-target="#bookingDetailsModal" data-pnr="F7BCA1" data-total="PKR 31,150.00" data-airline="PF" data-date="07 Dec 2026">
+              <span>Details</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Booking Card 2 -->
+      <article class="acc-card acc-card--red">
+        <div class="acc-card-strip acc-card-strip--red">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-airplane" aria-hidden="true"></i>
+            <span>Flight booking · 31262E</span>
+          </div>
+          <span role="status" class="bk-status-pill">
+            <i class="bi bi-clock" aria-hidden="true"></i>
+            <span>Not Booked</span>
+          </span>
+        </div>
+
+        <div class="p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4">
+          <div class="flex-grow-1 d-flex flex-column gap-3">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="bk-monogram bk-monogram--red">PF</span>
+                <div>
+                  <p class="bk-pnr-code">31262E</p>
+                  <span class="small text-muted d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-airplane-engines text-danger" aria-hidden="true"></i> Airline: PF
+                  </span>
+                </div>
+              </div>
+              <span class="bk-pnr-tag bk-pnr-tag--red">
+                <i class="bi bi-luggage" aria-hidden="true"></i>
+                <span>PNR Record</span>
+              </span>
+            </div>
+
+            <div class="row g-3 bk-meta-grid bk-meta-grid--red">
+              <div class="col-6 col-sm-3">
+                <span class="bk-meta-label"><span class="bk-meta-icon bk-meta-icon--red"><i class="bi bi-person" aria-hidden="true"></i></span> Travellers</span>
+                <span class="bk-meta-value">ALI AHMED</span>
+              </div>
+              <div class="col-6 col-sm-3">
+                <span class="bk-meta-label"><span class="bk-meta-icon bk-meta-icon--red"><i class="bi bi-calendar3" aria-hidden="true"></i></span> Booked on</span>
+                <span class="bk-meta-value">07 Dec 2026</span>
+              </div>
+              <div class="col-6 col-sm-3">
+                <span class="bk-meta-label"><span class="bk-meta-icon bk-meta-icon--red"><i class="bi bi-hash" aria-hidden="true"></i></span> Booking ref</span>
+                <span class="bk-meta-value text-muted">—</span>
+              </div>
+              <div class="col-6 col-sm-3">
+                <span class="bk-meta-label"><span class="bk-meta-icon bk-meta-icon--red"><i class="bi bi-receipt" aria-hidden="true"></i></span> Ticket number</span>
+                <span class="bk-meta-value text-muted">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bk-price-col bk-price-col--red flex-shrink-0">
+            <span class="small text-muted d-inline-flex align-items-center gap-1">
+              <i class="bi bi-cash-stack text-danger" aria-hidden="true"></i> Booking total
+            </span>
+            <p class="bk-price-amount">PKR 29,650.00</p>
+            <button type="button" class="bk-details-btn" data-bs-toggle="modal" data-bs-target="#bookingDetailsModal" data-pnr="31262E" data-total="PKR 29,650.00" data-airline="PF" data-date="07 Dec 2026">
+              <span>Details</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Empty State Panel for Other Categories -->
+    <div id="panel-empty" class="acc-card d-none">
+      <div class="acc-card-strip">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+          <span>Category bookings</span>
+        </div>
+      </div>
+      <div class="p-5 text-center d-flex flex-column align-items-center justify-content-center gap-2">
+        <span class="bk-empty-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
+        <h3 class="h5 fw-bold text-primary mb-0" id="empty-title">No insurance bookings found</h3>
+        <p class="small text-muted mb-0">Bookings returned from the API for this category will appear here.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Booking Details Modal -->
+  <div class="modal fade" id="bookingDetailsModal" tabindex="-1" aria-labelledby="bookingDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom">
+          <div>
+            <h2 class="modal-title h5 fw-bold text-primary mb-0" id="bookingDetailsModalLabel">Flight Booking · <span id="modal-pnr">F7BCA1</span></h2>
+            <small class="text-muted">PNR Record · Not Booked</small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body d-flex flex-column gap-2 small">
+          <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">Traveller</span><strong class="text-primary">ALI AHMED</strong></div>
+          <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">Airline</span><strong class="text-primary" id="modal-airline">PF</strong></div>
+          <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">Booked on</span><strong class="text-primary" id="modal-date">07 Dec 2026</strong></div>
+          <div class="d-flex justify-content-between py-1"><span class="text-muted">Booking total</span><strong class="text-primary" id="modal-total">PKR 31,150.00</strong></div>
+        </div>
+        <div class="modal-footer border-top-0">
+          <button type="button" class="btn btn-primary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <iframe class="shared-footer-frame" src="../../components/footer.html" title="Site footer" width="100%" scrolling="no" loading="lazy" style="display:block;border:0"></iframe>
+  <iframe class="shared-bottom-nav-frame" src="../../components/mobile-navigation.html#nav-trips" title="Mobile navigation" scrolling="no"></iframe>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="account-navbar.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('[data-category]');
+      const flightsPanel = document.getElementById('panel-flights');
+      const emptyPanel = document.getElementById('panel-empty');
+      const emptyTitle = document.getElementById('empty-title');
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.category;
+          tabs.forEach((t) => {
+            const active = t === btn;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          if (cat === 'flights') {
+            flightsPanel.classList.remove('d-none');
+            emptyPanel.classList.add('d-none');
+          } else {
+            flightsPanel.classList.add('d-none');
+            emptyPanel.classList.remove('d-none');
+            emptyTitle.textContent = `No ${cat} bookings found`;
+          }
+        });
+      });
+
+      document.querySelectorAll('.bk-details-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('modal-pnr').textContent = btn.dataset.pnr || '';
+          document.getElementById('modal-total').textContent = btn.dataset.total || '';
+          document.getElementById('modal-airline').textContent = btn.dataset.airline || '';
+          document.getElementById('modal-date').textContent = btn.dataset.date || '';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

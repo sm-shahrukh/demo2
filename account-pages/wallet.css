@@ -1,4 +1,19 @@
 /* Wallet page uses the shared Sparrow theme and uniquely prefixed components. */
+.page-wallet .acc-main {
+  gap: 18px;
+}
+.page-wallet .wallet-balance-card,
+.page-wallet .wallet-summary-grid,
+.page-wallet .wallet-history-card,
+.page-wallet .wallet-payment-prompt {
+  width: 100%;
+}
+.page-wallet .wallet-summary-grid {
+  margin: 0;
+}
+.page-wallet .wallet-payment-prompt {
+  margin-top: 0;
+}
 .page-wallet {
   min-height: 100vh;
   margin: 0;

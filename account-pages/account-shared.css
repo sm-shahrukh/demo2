@@ -1,0 +1,322 @@
+/* Shared Account Shell & Card System matching Sparrow Flights Demo designs */
+body.account-demo-page {
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.acc-skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.acc-skip-link:focus {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  z-index: 10001;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+/* Hero Banner */
+.acc-hero {
+  position: relative;
+  background: var(--gradient-3);
+  color: var(--color-on-primary);
+  overflow: hidden;
+  padding-bottom: 64px;
+}
+.acc-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.2;
+}
+.acc-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--hero-overlay-dark, rgba(16, 35, 74, 0.72)), var(--color-hero-overlay-start), var(--color-hero-overlay-end));
+}
+.acc-hero-inner {
+  position: relative;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 24px 16px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  .acc-hero-inner {
+    padding: 24px 24px 8px;
+  }
+}
+.acc-hero-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  object-fit: cover;
+  border: 2px solid var(--color-surface);
+  flex-shrink: 0;
+}
+.acc-hero-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-on-image-strong);
+}
+.acc-hero-title {
+  margin: 2px 0 0;
+  font-size: 24px;
+  line-height: 30px;
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-on-primary);
+}
+.acc-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background: var(--color-primary-active);
+  border: 1px solid var(--color-feature-border);
+  color: var(--color-on-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+.acc-hero-pill--red {
+  background: var(--color-accent);
+  border-color: transparent;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* Floating 4-Tab Account Navigation */
+.acc-tabs-wrap {
+  max-width: 1152px;
+  width: 100%;
+  margin: -32px auto 0;
+  padding: 0 16px;
+  position: relative;
+  z-index: 20;
+}
+@media (min-width: 768px) {
+  .acc-tabs-wrap {
+    padding: 0 24px;
+  }
+}
+.acc-tabs-nav {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 4px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+@media (min-width: 576px) {
+  .acc-tabs-nav {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.acc-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.acc-tab:hover {
+  color: var(--color-primary);
+  background: var(--color-field-hover);
+}
+.acc-tab.is-active {
+  background: var(--gradient-3);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-brand-button);
+}
+
+/* Main Container */
+.acc-main {
+  flex: 1 0 auto;
+  max-width: 1152px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  .acc-main {
+    padding: 24px 24px 48px;
+  }
+}
+
+/* Page Heading */
+.acc-page-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-card);
+  background: var(--color-selected-bg);
+  border: 1px solid var(--color-feature-border);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 22px;
+  box-shadow: 0 1px 2px rgba(15, 41, 92, 0.06);
+}
+.acc-page-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-page-title-desktop);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+}
+.acc-page-subtitle {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* Gradient Cards & Strips */
+.acc-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.acc-card--red {
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+}
+.acc-card-strip {
+  background: var(--gradient-3);
+  color: var(--color-on-primary);
+  padding: 10px 24px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.acc-card-strip--red {
+  background: linear-gradient(90deg, var(--color-accent-hover), var(--color-accent));
+}
+.acc-card-strip .bi {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Summary Metric Strip */
+.acc-summary-card {
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(15, 41, 92, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+.acc-summary-card--red {
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+}
+.acc-summary-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--color-selected-bg);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.acc-summary-icon--red {
+  background: var(--color-surface-secondary);
+  color: var(--color-accent);
+}
+.acc-summary-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+}
+.acc-summary-value {
+  display: block;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Underline Sub-tabs */
+.acc-subtabs {
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  overflow-x: auto;
+}
+.acc-subtab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent !important;
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.acc-subtab:hover {
+  color: var(--color-primary);
+}
+.acc-subtab.is-active {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+body.account-demo-page,
+body.account-demo-page :is(button, input, select, textarea, table, label),
+body.account-demo-page :is(a, p, span, strong, small, h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-body);
+}

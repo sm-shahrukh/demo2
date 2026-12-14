@@ -1,201 +1,353 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <link rel="icon" type="image/png" href="../images/icon.png?v=2">
-<meta charset="utf-8">
+  <link rel="icon" type="image/png" href="../images/icon.png?v=2">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="My Bookings — Sparrow Flights, The Calm Journey.">
-  <title>My Bookings | Sparrow Flights</title>
+  <title>My Bookings — My Account — Sparrow Flights</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="../css/theme.css?v=9">
+  <link rel="stylesheet" href="account-shared.css">
   <link rel="stylesheet" href="my-bookings.css">
-  
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-  </head>
-<body data-mobile-nav class="account-page page-my-bookings booking-view">
-<a class="skip-link" href="#main-content">Skip to content</a>
-<iframe class="shared-navbar-frame home-navbar" src="../components/navbar.html?v=9" title="Site navigation" scrolling="no"></iframe>
-<div class="app-shell container-fluid p-0">
+</head>
+<body data-mobile-nav class="account-page account-demo-page page-my-bookings">
+  <a class="acc-skip-link" href="#main-content">Skip to content</a>
+  <iframe class="shared-navbar-frame home-navbar" src="../components/navbar.html?v=9" title="Site navigation" scrolling="no"></iframe>
 
-<div class="booking-layout "><aside class="sidebar booking-sidebar" aria-label="Account navigation">
- <div class="sidebar-profile"><span class="art art-bookingAlex avatar " aria-hidden="true"><span class="art-window"><img src="../images/demo-profile.jpg" alt="" draggable="false"></span></span><strong>Ali Ahmed</strong><span>ali.ahmed@gmail.com</span></div>
- <nav><a href="my-account.html" class="side-link "><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/></svg><span>Overview</span></a>
-<a href="my-bookings.html" class="side-link is-active" aria-current="page"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M7 14h3m4 0h3M7 17h3"/></svg><span>My Bookings</span></a>
-<a href="profile.html" class="side-link "><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3z"/></svg><span>Profile</span></a>
-<a href="saved-travellers.html" class="side-link "><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3zM16 4a3 3 0 0 1 0 6m2 3a6 6 0 0 1 4 6v2h-4"/></svg><span>Saved Travellers</span></a>
-<a href="payment-methods.html" class="side-link "><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 15h4"/></svg><span>Payment Methods</span></a>
-<a href="wallet.html" class="side-link "><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="2"/><path d="M2 9h20m-5 5h2"/><path d="M5 5V3h14v2"/></svg><span>Wallet</span></a>
-<a href="travel-preferences.html" class="side-link "><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Zm11 12 1 4 4 1-4 1-1 4-1-4-4-1 4-1 1-4Z"/></svg><span>Travel Preferences</span></a>
-<a href="notifications.html" class="side-link "><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0v6l3 4H3l3-4V9m4 13h4"/></svg><span>Notifications</span></a>
-<a href="rewards.html" class="side-link "><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.5 7.2 1-5.2 5.1 1.2 7.2L12 18.4l-6.3 3.4 1.2-7.2L1.7 9.5l7.2-1z"/></svg><span>Loyalty & Rewards</span></a>
-<a href="help-support.html" class="side-link "><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 8a3 3 0 1 1 5 2c-2 1-2 2-2 4m0 3h.01"/></svg><span>Help & Support</span></a></nav>
- <a href="../index.html" class="side-link sign-out"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v18h6m5-15 6 6-6 6m-7-6h13"/></svg><span>Sign out</span></a>
- <div class="booking-ad"><span class="art art-bookingAd " aria-hidden="true"><span class="art-window"><img src="../images/travel-ad.png" alt="" draggable="false"></span></span><div><h3>More journeys<br>More rewards</h3><p>Earn points on every booking<br>and unlock exclusive benefits.</p><a href="rewards.html" class="btn button button-white button-small">Explore rewards <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></a></div></div>
- 
- </aside><main id="main-content" class="booking-main"><div class="booking-heading"><p class="eyebrow">MY BOO<span>KINGS</span></p><h1>Your journeys, all in one place.</h1><h2 class="mobile-heading">My bookings</h2><p><span class="desktop-intro">View, manage and relive your trips with Sparrow Flights.</span><span class="mobile-intro">Your journeys, all in one place.</span></p></div><div class="booking-tools"><nav class="booking-tabs" aria-label="Booking status"><a data-booking-tab="upcoming" href="my-bookings.html?tab=upcoming" class="is-active" aria-current="page">Upcoming (1)</a><a data-booking-tab="past" href="my-bookings.html?tab=past" class="">Past (1)</a><a data-booking-tab="cancelled" href="my-bookings.html?tab=cancelled" class="">Cancelled (0)</a></nav><label class="booking-search"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input type="search" data-search-bookings aria-label="Search booking reference" placeholder="Search booking reference"></label></div><div class="booking-list"><article data-booking-state="upcoming" class="trip-card upcoming" data-booking="BK7X2P Islamabad Dubai">
- <div class="trip-photo"><span class="art art-upcoming photo-desktop" role="img" aria-label="Dubai skyline"><span class="art-window"><img src="../images/destination-hunza.png" alt="" draggable="false"></span></span><span class="art art-upcomingMobile photo-mobile" role="img" aria-label="Dubai skyline"><span class="art-window"><img src="../images/destination-hunza.png" alt="" draggable="false"></span></span><span class="badge badge-upcoming"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M7 14h3m4 0h3M7 17h3"/></svg>Upcoming trip</span><span class="badge mobile-confirmed"><span class="status-dot"></span>Confirmed</span></div>
- <div class="trip-body"><div class="trip-status-line"><span class="badge badge-confirmed"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Confirmed</span><span class="booking-reference"><small>Booking ref.</small><b>BK7X2P</b></span></div><h2 class="trip-mobile-title">Islamabad to Dubai</h2><p class="trip-mobile-date">Tue, 24 Nov 2026　·　1 traveller</p>
- <div class="flight-route"><span class="airport"><strong>ISB</strong><span>Islamabad</span></span><span class="route-line"><i class="icon bi bi-airplane" aria-hidden="true"></i></span><span class="airport"><strong>DXB</strong><span>Dubai</span></span></div>
- <div class="trip-meta"><span class="desktop-only"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M7 14h3m4 0h3M7 17h3"/></svg>Tue, 24 Nov 2026</span><span class="mobile-only"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l4 2"/></svg>09:15</span><span class="desktop-only"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3z"/></svg>1 traveller</span><span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 3 12h10l3 6H6L2 5m7 4h8l2 4"/></svg>Economy</span><span class="mobile-only"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l4 2"/></svg>3h 45m</span></div>
- <div class="trip-actions"><button type="button" class="btn button "  data-booking-detail="BK7X2P">View booking<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></button><button type="button" class="btn button button-outline download"  data-download-itinerary="BK7X2P">Download itinerary<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg></button></div></div></article><article data-booking-state="past" class="trip-card past" data-booking="BK3M9Q Islamabad Dubai">
- <div class="trip-photo"><span class="art art-completed photo-desktop" role="img" aria-label="Dubai skyline"><span class="art-window"><img src="../images/destination-istanbul.png" alt="" draggable="false"></span></span><span class="art art-completedMobile photo-mobile" role="img" aria-label="Dubai skyline"><span class="art-window"><img src="../images/destination-istanbul.png" alt="" draggable="false"></span></span><span class="badge badge-completed"><span class="status-dot"></span>Completed</span></div>
- <div class="trip-body"><div class="trip-status-line"><span class="booking-reference"><small>Booking ref.</small><b>BK3M9Q</b></span></div><h2 class="trip-mobile-title">Islamabad to Dubai</h2><p class="trip-mobile-date">Sun, 12 Mar 2026　·　1 traveller</p>
- <div class="flight-route"><span class="airport"><strong>ISB</strong><span>Islamabad</span></span><span class="route-line"><i class="icon bi bi-airplane" aria-hidden="true"></i></span><span class="airport"><strong>DXB</strong><span>Dubai</span></span></div>
- <div class="trip-meta"><span class="desktop-only"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M7 14h3m4 0h3M7 17h3"/></svg>Sun, 12 Mar 2026</span><span class="mobile-only"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l4 2"/></svg>08:10</span><span class="desktop-only"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3z"/></svg>1 traveller</span><span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 3 12h10l3 6H6L2 5m7 4h8l2 4"/></svg>Economy</span><span class="mobile-only"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l4 2"/></svg>3h 50m</span></div>
- <div class="trip-actions"><button type="button" class="btn button button-outline"  data-booking-detail="BK3M9Q">View details</button><button type="button" class="btn button button-outline download"  data-download-itinerary="BK3M9Q">Download itinerary<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg></button></div></div></article></div><section class="card empty-bookings" data-booking-empty hidden><h2>No cancelled bookings</h2><p>You have no cancelled bookings.</p></section><p class="search-empty" hidden>No bookings match that reference.</p><section class="card adventure-card"><span class="art art-adventure " role="img" aria-label="Illustration of luggage and palm trees"><span class="art-window"><img src="../images/destination-dubai.png" alt="" draggable="false"></span></span><div><h3>Your next adventure is waiting.</h3><p>Discover amazing destinations and make new memories with Sparrow Flights.</p><a href="../search-flight.html" class="btn button button-small"  >Explore flights<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></a></div></section></main><aside class="booking-details" aria-label="Selected booking details"><div class="details-heading"><h2>Booking details</h2><button class="icon-button" type="button" data-collapse-details aria-label="Close booking details"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
-<div class="detail-photo"><span class="art art-detailCity " role="img" aria-label="Dubai skyline at sunset"><span class="art-window"><img src="../images/destination-hunza.png" alt="" draggable="false"></span></span><span class="badge">• Confirmed</span><span class="reference-overlay">Booking reference<b>BK7X2P <button type="button" class="copy-button" data-copy="BK7X2P" aria-label="Copy booking reference"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="13" height="15" rx="2"/><path d="M16 7V2H3v15h5"/></svg></button></b></span></div>
-<h3>Islamabad to Dubai</h3><p class="trip-date">Tue, 24 Nov 2026　·　1 traveller</p>
-<h4 class="section-title">Flight itinerary</h4>
-<div class="itinerary"><div class="itinerary-time"><strong>09:15</strong>ISB</div><div class="itinerary-axis"></div><div class="itinerary-station">Islamabad International Airport<small>Tue, 24 Nov 2026</small></div><div class="itinerary-flight"><i class="icon bi bi-airplane" aria-hidden="true"></i></div><div class="itinerary-duration">3h 45m　·　Non-stop</div><div class="itinerary-time"><strong>12:00</strong>DXB</div><div class="itinerary-axis end"></div><div class="itinerary-station">Dubai International Airport<small>Tue, 24 Nov 2026</small></div></div>
-<div class="airline-line"><b>♜ Emirates</b><span>EK 613　·　Economy Class</span></div>
-<div class="baggage-box"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="15" rx="2"/><path d="M9 7V3h6v4M8 7v15M16 7v15"/></svg><span>Baggage allowance<small>1 × 23 kg checked　·　1 × 7 kg cabin</small></span></div>
-<h4 class="section-title">Passenger details</h4><div class="passenger"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3z"/></svg><span>Ali Ahmed<small>Adult　·　Passport: XN1234567</small></span></div>
-<h4 class="section-title">Payment summary</h4><div class="payment-lines"><div><span>Fare (1 adult)</span><span>PKR　52,000</span></div><div><span>Taxes &amp; charges</span><span>PKR　8,500</span></div><div class="total"><span>Total paid</span><span>PKR　60,500</span></div></div>
-<div class="booking-assistance"><button type="button" data-open="request-change"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 16 13-13 5 5L8 21H3v-5ZM13 6l5 5M12 22h10"/></svg>Request change<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" data-open="cancellation-policy"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h11l4 4v16H5zM15 2v5h5M8 11h9M8 15h9M8 19h5"/></svg>Cancellation policy<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><a href="../contact-us.html"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v7c0 4-5 4-8 4M3 12h4v8H3zM17 12h4v8h-4z"/></svg>Contact support<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div></aside></div>
-</div>
-<iframe class="shared-footer-frame" src="../components/footer.html" title="Site footer" width="100%" scrolling="no" loading="lazy" style="display:block;border:0"></iframe>
-<iframe class="shared-bottom-nav-frame" src="../components/mobile-navigation.html#nav-trips" title="Mobile navigation" scrolling="no"></iframe>
-<dialog id="booking-dialog" class="dialog booking-dialog"><div class="dialog-heading"><h2>Booking details</h2><button type="button" class="icon-button" data-close aria-label="Close dialog"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="booking-dialog-content"><div class="details-heading"><h2>Booking details</h2><button class="icon-button" type="button" data-collapse-details aria-label="Close booking details"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
-<div class="detail-photo"><span class="art art-detailCity " role="img" aria-label="Dubai skyline at sunset"><span class="art-window"><img src="../images/destination-hunza.png" alt="" draggable="false"></span></span><span class="badge">• Confirmed</span><span class="reference-overlay">Booking reference<b>BK7X2P <button type="button" class="copy-button" data-copy="BK7X2P" aria-label="Copy booking reference"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="13" height="15" rx="2"/><path d="M16 7V2H3v15h5"/></svg></button></b></span></div>
-<h3>Islamabad to Dubai</h3><p class="trip-date">Tue, 24 Nov 2026　·　1 traveller</p>
-<h4 class="section-title">Flight itinerary</h4>
-<div class="itinerary"><div class="itinerary-time"><strong>09:15</strong>ISB</div><div class="itinerary-axis"></div><div class="itinerary-station">Islamabad International Airport<small>Tue, 24 Nov 2026</small></div><div class="itinerary-flight"><i class="icon bi bi-airplane" aria-hidden="true"></i></div><div class="itinerary-duration">3h 45m　·　Non-stop</div><div class="itinerary-time"><strong>12:00</strong>DXB</div><div class="itinerary-axis end"></div><div class="itinerary-station">Dubai International Airport<small>Tue, 24 Nov 2026</small></div></div>
-<div class="airline-line"><b>♜ Emirates</b><span>EK 613　·　Economy Class</span></div>
-<div class="baggage-box"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="15" rx="2"/><path d="M9 7V3h6v4M8 7v15M16 7v15"/></svg><span>Baggage allowance<small>1 × 23 kg checked　·　1 × 7 kg cabin</small></span></div>
-<h4 class="section-title">Passenger details</h4><div class="passenger"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3z"/></svg><span>Ali Ahmed<small>Adult　·　Passport: XN1234567</small></span></div>
-<h4 class="section-title">Payment summary</h4><div class="payment-lines"><div><span>Fare (1 adult)</span><span>PKR　52,000</span></div><div><span>Taxes &amp; charges</span><span>PKR　8,500</span></div><div class="total"><span>Total paid</span><span>PKR　60,500</span></div></div>
-<div class="booking-assistance"><button type="button" data-open="request-change"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 16 13-13 5 5L8 21H3v-5ZM13 6l5 5M12 22h10"/></svg>Request change<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" data-open="cancellation-policy"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h11l4 4v16H5zM15 2v5h5M8 11h9M8 15h9M8 19h5"/></svg>Cancellation policy<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><a href="../contact-us.html"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v7c0 4-5 4-8 4M3 12h4v8H3zM17 12h4v8h-4z"/></svg>Contact support<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div></div></dialog><dialog id="request-change" class="dialog "><div class="dialog-heading"><h2>Request a booking change</h2><button type="button" class="icon-button" data-close aria-label="Close dialog"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><form data-preview-form="Your change request has been prepared."><label class="field"><span>Booking reference</span><input class="form-control" type="text" name="reference" value="BK7X2P" readonly></label><label class="field"><span>Preferred travel date</span><input class="form-control" type="date" name="date" value="" required></label><label class="field"><span>What would you like to change?</span><select class="form-select" name="change"><option>Travel date</option><option>Passenger details</option><option>Seat or baggage</option></select></label><div class="dialog-actions"><button type="button" class="btn button button-subtle"  data-close>Cancel</button><button class="button" type="submit">Prepare request</button></div></form></dialog><dialog id="cancellation-policy" class="dialog "><div class="dialog-heading"><h2>Cancellation policy</h2><button type="button" class="icon-button" data-close aria-label="Close dialog"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><p>Cancellation conditions depend on the fare and airline. Review the fare conditions in your itinerary or contact our support team for the refund amount before cancelling.</p><div class="dialog-actions"><a href="../contact-us.html" class="btn button "  >Contact support</a></div></dialog>
-<dialog id="notifications-dialog" class="dialog "><div class="dialog-heading"><h2>Notifications</h2><button type="button" class="icon-button" data-close aria-label="Close dialog"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="notification-empty">You’re all caught up.<p>Updates about your trips will appear here.</p></div></dialog>
-<div class="toast" role="status" aria-live="polite" hidden></div>
-<script>
-(() => {
-  const frame = [...document.querySelectorAll("iframe")].find(iframe =>
-    (iframe.getAttribute("src") || "").includes("navbar.html"),
-  );
-  if (!frame) return;
+  <!-- Sparrow Hero Banner -->
+  <section class="acc-hero">
+    <img src="../images/about-hero.jpg" alt="" class="acc-hero-bg" aria-hidden="true">
+    <div class="acc-hero-overlay" aria-hidden="true"></div>
+    <div class="acc-hero-inner">
+      <div class="d-flex align-items-center gap-3">
+        <img src="../images/demo-profile.jpg" alt="Ali Ahmed" class="acc-hero-avatar">
+        <div>
+          <p class="acc-hero-eyebrow">MY ACCOUNT</p>
+          <h1 class="acc-hero-title">Hi, Ali Ahmed</h1>
+        </div>
+      </div>
+      <div class="d-none d-sm-flex align-items-center gap-2">
+        <span class="acc-hero-pill">
+          <i class="bi bi-award" aria-hidden="true"></i>
+          <span>Blue Tier</span>
+        </span>
+        <span class="acc-hero-pill acc-hero-pill--red">
+          <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+          <span>Sparrow Member</span>
+        </span>
+      </div>
+    </div>
+  </section>
 
-  const expandedStyles = {
-    position: "fixed",
-    inset: "0",
-    width: "100vw",
-    height: "100dvh",
-    "max-height": "100dvh",
-    "z-index": "10000",
-    border: "0",
-  };
+  <!-- Floating 4-Tab Account Navigation -->
+  <div class="acc-tabs-wrap">
+    <nav aria-label="Account sections" class="acc-tabs-nav">
+      <a href="my-bookings.html" aria-current="page" class="acc-tab is-active">
+        <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+        <span>My Bookings</span>
+      </a>
+      <a href="rewards.html" class="acc-tab">
+        <i class="bi bi-gift" aria-hidden="true"></i>
+        <span>Rewards</span>
+      </a>
+      <a href="profile.html" class="acc-tab">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Profile</span>
+      </a>
+      <a href="wallet.html" class="acc-tab">
+        <i class="bi bi-wallet2" aria-hidden="true"></i>
+        <span>Wallet</span>
+      </a>
+    </nav>
+  </div>
 
-  let headerObserver;
-  let syncFrame = () => {};
-  const bindDrawer = () => {
-    const doc = frame.contentDocument;
-    const header = doc?.querySelector(".travel-header");
-    const drawer = doc?.getElementById("mobile-auth-drawer");
-    if (!header || !drawer || drawer.dataset.frameResizeBound) return;
-    drawer.dataset.frameResizeBound = "true";
+  <!-- Main Content -->
+  <main id="main-content" class="acc-main">
+    <!-- Page Title + Primary Action -->
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+      <div class="d-flex align-items-start gap-3">
+        <span class="acc-page-icon">
+          <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+        </span>
+        <div>
+          <h2 class="acc-page-title">My bookings</h2>
+          <p class="acc-page-subtitle">Your flights, hotel stays and travel insurance, all in one place.</p>
+        </div>
+      </div>
+      <a href="../search-flight.html" class="bk-book-btn align-self-start align-self-sm-auto">
+        <i class="bi bi-airplane" aria-hidden="true"></i>
+        <span>Book a Flight</span>
+      </a>
+    </div>
 
-    const sizeHeader = () => {
-      const height = Math.ceil(header.getBoundingClientRect().bottom);
-      document.documentElement.style.setProperty("--site-header-height", `${height}px`);
-      if (!drawer.matches(":popover-open")) frame.style.height = `${height}px`;
-    };
-    const collapseFrame = () => {
-      document.body.classList.remove("site-menu-open");
-      Object.keys(expandedStyles).forEach(name => frame.style.removeProperty(name));
-      sizeHeader();
-    };
-    syncFrame = () => {
-      const open = matchMedia("(max-width: 767px)").matches && drawer.matches(":popover-open");
-      doc.querySelector(".mobile-auth-menu-trigger")?.setAttribute("aria-expanded", String(open));
-      if (open) {
-        document.body.classList.add("site-menu-open");
-        Object.entries(expandedStyles).forEach(([name, value]) =>
-          frame.style.setProperty(name, value, "important"),
-        );
-      } else {
-        if (drawer.matches(":popover-open")) drawer.hidePopover();
-        collapseFrame();
-      }
-    };
+    <!-- Compact Booking Summary Strip -->
+    <div class="row g-3">
+      <div class="col-12 col-sm-4">
+        <div class="acc-summary-card">
+          <span class="acc-summary-icon"><i class="bi bi-airplane" aria-hidden="true"></i></span>
+          <div>
+            <span class="acc-summary-label">Total bookings</span>
+            <span class="acc-summary-value">2 Flights</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-4">
+        <div class="acc-summary-card acc-summary-card--red">
+          <span class="acc-summary-icon acc-summary-icon--red"><i class="bi bi-clock" aria-hidden="true"></i></span>
+          <div>
+            <span class="acc-summary-label">Pending status</span>
+            <span class="acc-summary-value">2 Not Booked</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-4">
+        <div class="acc-summary-card">
+          <span class="acc-summary-icon"><i class="bi bi-cash-stack" aria-hidden="true"></i></span>
+          <div>
+            <span class="acc-summary-label">Combined total</span>
+            <span class="acc-summary-value">PKR 60,800.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
 
-    headerObserver?.disconnect();
-    headerObserver = new ResizeObserver(sizeHeader);
-    headerObserver.observe(header);
-    const strip = doc.querySelector(".welcome-strip");
-    if (strip) headerObserver.observe(strip);
-    sizeHeader();
-    drawer.addEventListener("toggle", syncFrame);
-    doc.addEventListener("click", event => {
-      const link = event.target.closest('a[target="_top"][href]');
-      if (link && drawer.contains(link)) {
-        event.preventDefault();
-        if (drawer.matches(":popover-open")) drawer.hidePopover();
-        collapseFrame();
-        window.location.assign(link.href);
-        return;
-      }
-      if (event.target.closest('[popovertarget="mobile-auth-drawer"]')) {
-        requestAnimationFrame(syncFrame);
-      }
+    <!-- Underline Category Tabs -->
+    <div class="acc-subtabs" role="tablist" aria-label="Booking categories">
+      <button type="button" role="tab" aria-selected="true" id="cat-tab-flights" data-category="flights" class="acc-subtab is-active">
+        <i class="bi bi-airplane" aria-hidden="true"></i>
+        <span>Flights</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" id="cat-tab-insurance" data-category="insurance" class="acc-subtab">
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        <span>Insurance</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" id="cat-tab-hotels" data-category="hotels" class="acc-subtab">
+        <i class="bi bi-building" aria-hidden="true"></i>
+        <span>Hotels</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" id="cat-tab-transport" data-category="transport" class="acc-subtab">
+        <i class="bi bi-car-front" aria-hidden="true"></i>
+        <span>Transport</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" id="cat-tab-umrah" data-category="umrah" class="acc-subtab">
+        <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        <span>Umrah</span>
+      </button>
+    </div>
+
+    <!-- Flights Booking List -->
+    <div id="panel-flights" class="d-flex flex-column gap-3">
+      <!-- Booking Card 1 -->
+      <article class="acc-card">
+        <div class="acc-card-strip">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-airplane" aria-hidden="true"></i>
+            <span>Flight booking · F7BCA1</span>
+          </div>
+          <span role="status" class="bk-status-pill">
+            <i class="bi bi-clock" aria-hidden="true"></i>
+            <span>Not Booked</span>
+          </span>
+        </div>
+
+        <div class="p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4">
+          <div class="flex-grow-1 d-flex flex-column gap-3">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="bk-monogram">PF</span>
+                <div>
+                  <p class="bk-pnr-code">F7BCA1</p>
+                  <span class="small text-muted d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-airplane-engines text-primary" aria-hidden="true"></i> Airline: PF
+                  </span>
+                </div>
+              </div>
+              <span class="bk-pnr-tag">
+                <i class="bi bi-luggage" aria-hidden="true"></i>
+                <span>PNR Record</span>
+              </span>
+            </div>
+
+            <div class="row g-3 bk-meta-grid">
+              <div class="col-6 col-sm-3">
+                <span class="bk-meta-label"><span class="bk-meta-icon"><i class="bi bi-person" aria-hidden="true"></i></span> Travellers</span>
+                <span class="bk-meta-value">ALI AHMED</span>
+              </div>
+              <div class="col-6 col-sm-3">
+                <span class="bk-meta-label"><span class="bk-meta-icon"><i class="bi bi-calendar3" aria-hidden="true"></i></span> Booked on</span>
+                <span class="bk-meta-value">07 Dec 2026</span>
+              </div>
+              <div class="col-6 col-sm-3">
+                <span class="bk-meta-label"><span class="bk-meta-icon"><i class="bi bi-hash" aria-hidden="true"></i></span> Booking ref</span>
+                <span class="bk-meta-value text-muted">—</span>
+              </div>
+              <div class="col-6 col-sm-3">
+                <span class="bk-meta-label"><span class="bk-meta-icon"><i class="bi bi-receipt" aria-hidden="true"></i></span> Ticket number</span>
+                <span class="bk-meta-value text-muted">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bk-price-col flex-shrink-0">
+            <span class="small text-muted d-inline-flex align-items-center gap-1">
+              <i class="bi bi-cash-stack text-danger" aria-hidden="true"></i> Booking total
+            </span>
+            <p class="bk-price-amount">PKR 31,150.00</p>
+            <button type="button" class="bk-details-btn" data-bs-toggle="modal" data-bs-target="#bookingDetailsModal" data-pnr="F7BCA1" data-total="PKR 31,150.00" data-airline="PF" data-date="07 Dec 2026">
+              <span>Details</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Booking Card 2 -->
+      <article class="acc-card acc-card--red">
+        <div class="acc-card-strip acc-card-strip--red">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-airplane" aria-hidden="true"></i>
+            <span>Flight booking · 31262E</span>
+          </div>
+          <span role="status" class="bk-status-pill">
+            <i class="bi bi-clock" aria-hidden="true"></i>
+            <span>Not Booked</span>
+          </span>
+        </div>
+
+        <div class="p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4">
+          <div class="flex-grow-1 d-flex flex-column gap-3">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="bk-monogram bk-monogram--red">PF</span>
+                <div>
+                  <p class="bk-pnr-code">31262E</p>
+                  <span class="small text-muted d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-airplane-engines text-danger" aria-hidden="true"></i> Airline: PF
+                  </span>
+                </div>
+              </div>
+              <span class="bk-pnr-tag bk-pnr-tag--red">
+                <i class="bi bi-luggage" aria-hidden="true"></i>
+                <span>PNR Record</span>
+              </span>
+            </div>
+
+            <div class="row g-3 bk-meta-grid bk-meta-grid--red">
+              <div class="col-6 col-sm-3">
+                <span class="bk-meta-label"><span class="bk-meta-icon bk-meta-icon--red"><i class="bi bi-person" aria-hidden="true"></i></span> Travellers</span>
+                <span class="bk-meta-value">ALI AHMED</span>
+              </div>
+              <div class="col-6 col-sm-3">
+                <span class="bk-meta-label"><span class="bk-meta-icon bk-meta-icon--red"><i class="bi bi-calendar3" aria-hidden="true"></i></span> Booked on</span>
+                <span class="bk-meta-value">07 Dec 2026</span>
+              </div>
+              <div class="col-6 col-sm-3">
+                <span class="bk-meta-label"><span class="bk-meta-icon bk-meta-icon--red"><i class="bi bi-hash" aria-hidden="true"></i></span> Booking ref</span>
+                <span class="bk-meta-value text-muted">—</span>
+              </div>
+              <div class="col-6 col-sm-3">
+                <span class="bk-meta-label"><span class="bk-meta-icon bk-meta-icon--red"><i class="bi bi-receipt" aria-hidden="true"></i></span> Ticket number</span>
+                <span class="bk-meta-value text-muted">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bk-price-col bk-price-col--red flex-shrink-0">
+            <span class="small text-muted d-inline-flex align-items-center gap-1">
+              <i class="bi bi-cash-stack text-danger" aria-hidden="true"></i> Booking total
+            </span>
+            <p class="bk-price-amount">PKR 29,650.00</p>
+            <button type="button" class="bk-details-btn" data-bs-toggle="modal" data-bs-target="#bookingDetailsModal" data-pnr="31262E" data-total="PKR 29,650.00" data-airline="PF" data-date="07 Dec 2026">
+              <span>Details</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Empty State Panel for Other Categories -->
+    <div id="panel-empty" class="acc-card d-none">
+      <div class="acc-card-strip">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+          <span>Category bookings</span>
+        </div>
+      </div>
+      <div class="p-5 text-center d-flex flex-column align-items-center justify-content-center gap-2">
+        <span class="bk-empty-icon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i></span>
+        <h3 class="h5 fw-bold text-primary mb-0" id="empty-title">No insurance bookings found</h3>
+        <p class="small text-muted mb-0">Bookings returned from the API for this category will appear here.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Booking Details Modal -->
+  <div class="modal fade" id="bookingDetailsModal" tabindex="-1" aria-labelledby="bookingDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom">
+          <div>
+            <h2 class="modal-title h5 fw-bold text-primary mb-0" id="bookingDetailsModalLabel">Flight Booking · <span id="modal-pnr">F7BCA1</span></h2>
+            <small class="text-muted">PNR Record · Not Booked</small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body d-flex flex-column gap-2 small">
+          <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">Traveller</span><strong class="text-primary">ALI AHMED</strong></div>
+          <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">Airline</span><strong class="text-primary" id="modal-airline">PF</strong></div>
+          <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">Booked on</span><strong class="text-primary" id="modal-date">07 Dec 2026</strong></div>
+          <div class="d-flex justify-content-between py-1"><span class="text-muted">Booking total</span><strong class="text-primary" id="modal-total">PKR 31,150.00</strong></div>
+        </div>
+        <div class="modal-footer border-top-0">
+          <button type="button" class="btn btn-primary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <iframe class="shared-footer-frame" src="../components/footer.html" title="Site footer" width="100%" scrolling="no" loading="lazy" style="display:block;border:0"></iframe>
+  <iframe class="shared-bottom-nav-frame" src="../components/mobile-navigation.html#nav-trips" title="Mobile navigation" scrolling="no"></iframe>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="account-navbar.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('[data-category]');
+      const flightsPanel = document.getElementById('panel-flights');
+      const emptyPanel = document.getElementById('panel-empty');
+      const emptyTitle = document.getElementById('empty-title');
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.category;
+          tabs.forEach((t) => {
+            const active = t === btn;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          if (cat === 'flights') {
+            flightsPanel.classList.remove('d-none');
+            emptyPanel.classList.add('d-none');
+          } else {
+            flightsPanel.classList.add('d-none');
+            emptyPanel.classList.remove('d-none');
+            emptyTitle.textContent = `No ${cat} bookings found`;
+          }
+        });
+      });
+
+      document.querySelectorAll('.bk-details-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('modal-pnr').textContent = btn.dataset.pnr || '';
+          document.getElementById('modal-total').textContent = btn.dataset.total || '';
+          document.getElementById('modal-airline').textContent = btn.dataset.airline || '';
+          document.getElementById('modal-date').textContent = btn.dataset.date || '';
+        });
+      });
     });
-    doc.addEventListener("keydown", event => {
-      if (event.key === "Escape") setTimeout(syncFrame);
-    });
-  };
-
-  frame.addEventListener("load", bindDrawer);
-  window.addEventListener("resize", () => syncFrame());
-  bindDrawer();
-})();
-</script>
-<script>
-(() => {
-  const tabs = [...document.querySelectorAll('[data-booking-tab]')];
-  if (!tabs.length) return;
-  const selectTab = (name) => {
-    const tab = ['upcoming', 'past', 'cancelled'].includes(name) ? name : 'upcoming';
-    tabs.forEach((link) => {
-      const active = link.dataset.bookingTab === tab;
-      link.classList.toggle('is-active', active);
-      if (active) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
-    document.querySelectorAll('[data-booking-state]').forEach((card) => { card.hidden = card.dataset.bookingState !== tab; });
-    const empty = document.querySelector('[data-booking-empty]');
-    if (empty) empty.hidden = tab !== 'cancelled';
-    document.querySelector('.booking-layout')?.classList.toggle('no-details', tab === 'cancelled');
-  };
-  selectTab(new URLSearchParams(location.search).get('tab') || 'upcoming');
-  tabs.forEach((link) => link.addEventListener('click', (event) => {
-    event.preventDefault();
-    history.pushState({}, '', link.href);
-    selectTab(link.dataset.bookingTab);
-  }));
-  addEventListener('popstate', () => selectTab(new URLSearchParams(location.search).get('tab') || 'upcoming'));
-})();
-</script>
+  </script>
 </body>
 </html>
