@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Review confirmed and released Umrah package reservations with Sparrow Flights."
+    />
+    <link rel="icon" href="images/icon.png?v=2" />
+    <title>Umrah Package Bookings — Sparrow Flights</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="css/theme.css?v=9" />
+    <link rel="stylesheet" href="css/index.css" />
+    <link rel="stylesheet" href="css/search-flight.css" />
+    <link rel="stylesheet" href="css/umrah-book.css" />
+    <link rel="stylesheet" href="css/umrah-bookings.css" />
+  </head>
+  <body
+    class="flight-results-page umrah-book-page umrah-bookings-page"
+    data-mobile-nav
+  >
+    <input type="radio" name="service" id="service-umrah" checked hidden />
+    <a class="results-skip-link" href="#umrah-bookings"
+      >Skip to Umrah bookings</a
+    >
+    <iframe
+      class="shared-navbar-frame static-navbar"
+      src="components/navbar.html?v=9"
+      title="Site navigation"
+      scrolling="no"
+    ></iframe>
+
+    <main>
+      <section class="results-hero umrah-book-hero umrah-bookings-hero">
+        <div class="container">
+          <div class="umrah-book-hero-layout">
+            <div>
+              <p class="eyebrow">
+                <i class="bi bi-moon-stars icon" aria-hidden="true"></i>
+                UMRAH RESERVATIONS
+              </p>
+              <h1>Umrah Package Bookings</h1>
+              <p>
+                Review confirmed and released Umrah package reservations or add
+                passenger passport details.
+              </p>
+            </div>
+            <a
+              class="btn umrah-browse-btn"
+              href="umrah-listing.html"
+            >
+              <i class="bi bi-plus-circle" aria-hidden="true"></i>
+              Browse Packages
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div
+        class="container results-main umrah-book-main umrah-bookings-main"
+        id="umrah-bookings"
+      >
+        <section
+          class="umrah-bookings-filter"
+          aria-label="Filter Umrah bookings"
+        >
+          <div class="umrah-bookings-filter-inner">
+            <div
+              class="umrah-filter-tabs"
+              role="group"
+              aria-label="Booking status"
+            >
+              <button
+                type="button"
+                class="umrah-filter-tab is-active"
+                data-booking-filter="all"
+                aria-pressed="true"
+              >
+                All Bookings (
+                <span data-filter-count="all">2</span>)
+              </button>
+              <button
+                type="button"
+                class="umrah-filter-tab"
+                data-booking-filter="confirmed"
+                aria-pressed="false"
+              >
+                Confirmed (
+                <span data-filter-count="confirmed">1</span>)
+              </button>
+              <button
+                type="button"
+                class="umrah-filter-tab"
+                data-booking-filter="released"
+                aria-pressed="false"
+              >
+                Released (
+                <span data-filter-count="released">1</span>)
+              </button>
+            </div>
+            <span class="umrah-filter-note">
+              Compact reservation view · Click to add passenger details
+            </span>
+          </div>
+        </section>
+
+        <div class="umrah-booking-list">
+          <article
+            class="umrah-book-card umrah-book-card-blue umrah-booking-card"
+            data-booking-status="confirmed"
+          >
+            <header class="umrah-book-card-head">
+              <div class="umrah-book-heading umrah-booking-heading">
+                <span class="umrah-ribbon umrah-ribbon-blue">
+                  <i class="bi bi-ticket-perforated icon" aria-hidden="true"></i>
+                  Booking #140
+                </span>
+                <span class="umrah-booking-carrier">FlyJinnah</span>
+                <span class="umrah-booking-pnr">PNR: 48QWMR</span>
+                <span class="umrah-booking-status is-confirmed">
+                  <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                  CONFIRMED
+                </span>
+                <span class="umrah-booking-created"
+                  >Created 2026-12-14 15:28:55</span
+                >
+              </div>
+              <a
+                class="btn umrah-booking-action umrah-booking-action-success"
+                href="umrah-booking-details.html"
+              >
+                Add Passengers Detail
+                <i class="bi bi-arrow-right icon" aria-hidden="true"></i>
+              </a>
+            </header>
+
+            <div class="umrah-booking-compact-body">
+              <div class="umrah-booking-zone umrah-booking-route-zone">
+                <div class="umrah-booking-route-tags">
+                  <strong>LHE-JED-LHE</strong>
+                  <span class="umrah-booking-chip umrah-chip-blue"
+                    >21 Days</span
+                  >
+                  <span class="umrah-booking-chip umrah-chip-amber"
+                    >triple</span
+                  >
+                  <span class="umrah-booking-chip umrah-chip-green"
+                    >Meal Not Included</span
+                  >
+                </div>
+                <p class="umrah-booking-baggage">
+                  OB 20 / IB 30 IN 02 PCS + 10 KG HAND CARRY
+                </p>
+                <div class="umrah-booking-flights">
+                  <div>
+                    <span class="is-outbound">LHE → JED</span>
+                    <code>9P586</code>
+                    <time>19-Dec · 17:30 – 21:45</time>
+                  </div>
+                  <div>
+                    <span class="is-return">JED → LHE</span>
+                    <code>9P587</code>
+                    <time>08-Jan · 22:45 – 05:35</time>
+                  </div>
+                </div>
+              </div>
+
+              <div class="umrah-booking-zone umrah-booking-stay-zone">
+                <div class="umrah-booking-hotel">
+                  <i class="bi bi-building icon" aria-hidden="true"></i>
+                  <p>
+                    <span>Makkah:</span>
+                    <strong>SAFWA AL MIAD / SIMILAR</strong>
+                  </p>
+                </div>
+                <div class="umrah-booking-hotel">
+                  <i class="bi bi-moon-stars icon" aria-hidden="true"></i>
+                  <p>
+                    <span>Madinah:</span>
+                    <strong>RABWA TUL SAFWA</strong>
+                  </p>
+                </div>
+                <div class="umrah-booking-travelers">
+                  <span class="umrah-booking-chip umrah-chip-blue"
+                    >3 Adults</span
+                  >
+                  <span class="umrah-booking-chip">0 Child</span>
+                  <span class="umrah-booking-chip">0 Infant</span>
+                  <span class="umrah-booking-chip umrah-chip-seats"
+                    >3 Seats</span
+                  >
+                </div>
+              </div>
+
+              <div class="umrah-booking-fares">
+                <div>
+                  <span>Adult Price</span>
+                  <strong>PKR 255,500</strong>
+                </div>
+                <div>
+                  <span>Child Price</span>
+                  <strong>PKR 210,000</strong>
+                </div>
+                <div>
+                  <span>Infant Price</span>
+                  <strong>PKR 70,000</strong>
+                </div>
+                <div class="umrah-booking-total">
+                  <span>Total</span>
+                  <strong>PKR 751,500</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="umrah-book-card umrah-book-card-red umrah-booking-card"
+            data-booking-status="released"
+          >
+            <header class="umrah-book-card-head">
+              <div class="umrah-book-heading umrah-booking-heading">
+                <span class="umrah-ribbon umrah-ribbon-red">
+                  <i class="bi bi-ticket-perforated icon" aria-hidden="true"></i>
+                  Booking #17
+                </span>
+                <span class="umrah-booking-carrier is-green">PIA</span>
+                <span class="umrah-booking-pnr">PNR: BF73ND</span>
+                <span class="umrah-booking-status is-released">RELEASED</span>
+                <span class="umrah-booking-created"
+                  >Created 2026-07-07 11:14:24</span
+                >
+              </div>
+              <a
+                class="btn umrah-booking-action umrah-booking-action-outline"
+                href="umrah-booking-details.html?booking=17"
+              >
+                View Details
+                <i class="bi bi-arrow-right icon" aria-hidden="true"></i>
+              </a>
+            </header>
+
+            <div class="umrah-booking-compact-body">
+              <div class="umrah-booking-zone umrah-booking-route-zone">
+                <div class="umrah-booking-route-tags">
+                  <strong>ISB-MED-ISB</strong>
+                  <span class="umrah-booking-chip umrah-chip-blue"
+                    >15 Days</span
+                  >
+                  <span class="umrah-booking-chip umrah-chip-amber"
+                    >sharing</span
+                  >
+                  <span class="umrah-booking-chip umrah-chip-green"
+                    >Meal Included</span
+                  >
+                </div>
+                <p class="umrah-booking-baggage">
+                  OB 30 / IB 30 + 07 KG HAND CARRY
+                </p>
+                <div class="umrah-booking-flights">
+                  <div>
+                    <span class="is-outbound">ISB → MED</span>
+                    <code>PK713</code>
+                    <time>19-Jul · 02:20 – 05:20</time>
+                  </div>
+                  <div>
+                    <span class="is-return">JED → ISB</span>
+                    <code>PK742</code>
+                    <time>02-Aug · 02:30 – 10:00</time>
+                  </div>
+                </div>
+              </div>
+
+              <div class="umrah-booking-zone umrah-booking-stay-zone">
+                <div class="umrah-booking-hotel">
+                  <i class="bi bi-building icon" aria-hidden="true"></i>
+                  <p>
+                    <span>Makkah:</span>
+                    <strong>RUKAN AL ZAWIA / SIMILAR</strong>
+                  </p>
+                </div>
+                <div class="umrah-booking-hotel">
+                  <i class="bi bi-moon-stars icon" aria-hidden="true"></i>
+                  <p>
+                    <span>Madinah:</span>
+                    <strong>DIYAR SAFA / SIMILAR</strong>
+                  </p>
+                </div>
+                <div class="umrah-booking-travelers">
+                  <span class="umrah-booking-chip umrah-chip-blue"
+                    >1 Adult</span
+                  >
+                  <span class="umrah-booking-chip">0 Child</span>
+                  <span class="umrah-booking-chip">0 Infant</span>
+                  <span class="umrah-booking-chip umrah-chip-seats"
+                    >0 Seats</span
+                  >
+                </div>
+              </div>
+
+              <div class="umrah-booking-fares">
+                <div>
+                  <span>Adult Price</span>
+                  <strong>PKR 282,000</strong>
+                </div>
+                <div>
+                  <span>Child Price</span>
+                  <strong>PKR 282,000</strong>
+                </div>
+                <div>
+                  <span>Infant Price</span>
+                  <strong>PKR 80,500</strong>
+                </div>
+                <div class="umrah-booking-total">
+                  <span>Total</span>
+                  <strong>PKR 272,000</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <iframe
+      class="shared-footer-frame"
+      src="components/footer.html"
+      title="Site footer"
+      width="100%"
+      scrolling="no"
+      loading="lazy"
+      style="display: block; border: 0"
+    ></iframe>
+    <iframe
+      class="shared-bottom-nav-frame"
+      src="components/mobile-navigation.html#nav-trips"
+      title="Mobile navigation"
+      scrolling="no"
+    ></iframe>
+
+    <script src="js/umrah-bookings.js" defer></script>
+  </body>
+</html>

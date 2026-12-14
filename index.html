@@ -972,17 +972,23 @@
                 class="journey-grid border rounded-3 position-relative service-journey-grid umrah-journey-grid"
               >
                 <button
-                  id="umrah-destination-trigger"
+                  id="umrah-origin-trigger"
                   class="journey-cell text-start service-picker-trigger"
                   type="button"
-                  popovertarget="umrah-destination-picker"
+                  popovertarget="umrah-origin-picker"
                   aria-haspopup="dialog"
+                  data-origin-city="Karachi"
+                  data-origin-code="KHI"
                 >
                   <small
-                    >Destination
+                    >Flying From
                     <i class="bi bi-chevron-down text-primary ms-1"></i></small
-                  ><strong data-current-value>Jeddah</strong
-                  ><span class="text-secondary">Saudi Arabia</span>
+                  ><strong data-umrah-origin-city>Karachi</strong
+                  ><span
+                    class="text-secondary text-truncate"
+                    data-umrah-origin-airport
+                    >KHI, Jinnah International Airport</span
+                  >
                 </button>
                 <button
                   id="umrah-start-trigger"
@@ -992,129 +998,111 @@
                   aria-haspopup="dialog"
                 >
                   <small
-                    >Start Date
+                    >Travel Date
                     <i class="bi bi-chevron-down text-primary ms-1"></i></small
-                  ><strong>24 <span>Nov ’26</span></strong
-                  ><span class="text-secondary">Tuesday</span>
-                </button>
-                <button
-                  id="umrah-end-trigger"
-                  class="journey-cell text-start"
-                  type="button"
-                  popovertarget="return-calendar"
-                  aria-haspopup="dialog"
-                >
-                  <small
-                    >End Date
-                    <i class="bi bi-chevron-down text-primary ms-1"></i></small
-                  ><strong>08 <span>Dec ’26</span></strong
-                  ><span class="text-secondary">Tuesday</span>
-                </button>
-                <button
-                  id="umrah-package-trigger"
-                  class="journey-cell text-start service-picker-trigger"
-                  type="button"
-                  popovertarget="umrah-package-picker"
-                  aria-haspopup="dialog"
-                >
-                  <small
-                    >Package Type
-                    <i class="bi bi-chevron-down text-primary ms-1"></i></small
-                  ><strong data-current-value>Economy</strong
-                  ><span class="text-secondary">Choose your package</span>
-                </button>
-                <button
-                  id="umrah-services-trigger"
-                  class="journey-cell text-start service-picker-trigger"
-                  type="button"
-                  popovertarget="umrah-services-picker"
-                  aria-haspopup="dialog"
-                >
-                  <small
-                    >Services
-                    <i class="bi bi-chevron-down text-primary ms-1"></i></small
-                  ><strong data-current-value>Flights only</strong
-                  ><span class="text-secondary">Choose a service</span>
+                  ><strong data-umrah-travel-date
+                    >24 <span>Nov ’26</span></strong
+                  ><span class="text-secondary" data-umrah-travel-weekday
+                    >Tuesday</span
+                  >
                 </button>
                 <button
                   id="umrah-travellers-trigger"
-                  class="journey-cell text-start"
+                  class="journey-cell text-start service-picker-trigger"
                   type="button"
-                  popovertarget="travellers"
+                  popovertarget="umrah-travellers-picker"
                   aria-haspopup="dialog"
                 >
                   <small
                     >Travellers
                     <i class="bi bi-chevron-down text-primary ms-1"></i></small
-                  ><strong>1</strong><span class="text-secondary">Adult</span>
+                  ><strong data-umrah-travellers-value>1 Traveler</strong
+                  ><span class="text-secondary">Select travelers</span>
                 </button>
               </div>
               <div
-                class="static-fares d-flex align-items-stretch gap-2 flex-wrap mt-4"
+                class="static-fares d-flex align-items-stretch gap-2 flex-wrap mt-4 umrah-nights-options"
+                role="radiogroup"
+                aria-label="Number of nights"
               >
                 <strong class="align-self-center me-3"
-                  >Select a<br />special fare</strong
-                ><label class="border rounded-3 p-3"
+                  >Number of<br />nights</strong
+                >
+                <label class="border rounded-3 p-3"
                   ><input
                     class="visually-hidden"
                     type="radio"
-                    name="umrah-fare"
-                    checked
-                  /><span>Regular</span><small>Standard fares</small></label
-                ><label class="border rounded-3 p-3"
+                    name="umrahNights"
+                    value="7"
+                    checked /><span>7 Nights</span
+                    ><small>Short stay</small></label
+                >
+                <label class="border rounded-3 p-3"
                   ><input
                     class="visually-hidden"
                     type="radio"
-                    name="umrah-fare"
-                  /><span>Student</span><small>Student travel</small></label
-                ><label class="border rounded-3 p-3"
+                    name="umrahNights"
+                    value="10" /><span>10 Nights</span
+                    ><small>Flexible stay</small></label
+                >
+                <label class="border rounded-3 p-3"
                   ><input
                     class="visually-hidden"
                     type="radio"
-                    name="umrah-fare"
-                  /><span>Armed forces</span
-                  ><small>Service personnel</small></label
-                ><label class="border rounded-3 p-3"
+                    name="umrahNights"
+                    value="14" /><span>14 Nights</span
+                    ><small>Two-week stay</small></label
+                >
+                <label class="border rounded-3 p-3"
                   ><input
                     class="visually-hidden"
                     type="radio"
-                    name="umrah-fare"
-                  /><span>Senior citizen</span
-                  ><small>Senior travel</small></label
-                ><label class="border rounded-3 p-3"
+                    name="umrahNights"
+                    value="21" /><span>21 Nights</span
+                    ><small>Extended stay</small></label
+                >
+                <label class="border rounded-3 p-3"
                   ><input
                     class="visually-hidden"
                     type="radio"
-                    name="umrah-fare"
-                  /><span>Doctors &amp; nurses</span
-                  ><small>Healthcare professionals</small></label
+                    name="umrahNights"
+                    value="28" /><span>28 Nights</span
+                    ><small>Full four weeks</small></label
                 >
               </div>
-              <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+              <div
+                class="d-flex flex-wrap align-items-center gap-3 mt-4 umrah-options-row"
+              >
                 <label
                   class="travel-assurance border rounded-3 p-3 flex-grow-1 d-flex align-items-center gap-2"
                   ><input
                     class="form-check-input mt-0"
-                    type="checkbox" /><strong>Include airport transfers</strong
+                    type="checkbox"
+                    name="umrahTransfers" /><strong
+                    >Include airport transfers</strong
                   ><span class="text-secondary d-none d-md-inline"
                     >Add transport between the airport and your hotel.</span
                   ><i
                     class="bi bi-shield-check text-primary ms-auto fs-4"
-                  ></i></label
-                ><button
+                    aria-hidden="true"
+                  ></i
+                ></label>
+                <button
                   class="btn btn-outline-secondary p-3"
+                  type="button"
                   popovertarget="support"
                 >
                   <i class="bi bi-headset text-primary me-2"></i>Umrah support
                 </button>
               </div>
               <div class="static-search-action text-center">
-                <button
+                <a
+                  id="umrah-search-link"
                   class="btn btn-primary rounded-pill px-5 py-3 fw-bold"
-                  popovertarget="support"
+                  href="umrah-listing.html"
                 >
-                  EXPLORE UMRAH
-                </button>
+                  SEARCH UMRAH
+                </a>
               </div>
             </section>
             <section class="static-panel visa-panel" aria-label="Visa planning">
@@ -3286,67 +3274,200 @@
       </div>
     </div>
     <div
-      id="umrah-destination-picker"
-      class="popup service-picker border rounded-4 shadow-lg"
+      id="umrah-origin-picker"
+      class="popup airport-picker border rounded-4 shadow-lg"
       popover="auto"
       role="dialog"
-      aria-labelledby="umrah-destination-title"
+      aria-labelledby="umrah-origin-title"
     >
       <div
-        class="service-picker-head d-flex justify-content-between align-items-center border-bottom p-3"
+        class="d-flex align-items-center justify-content-between px-3 pt-3 pb-2"
       >
-        <h2 id="umrah-destination-title" class="mb-0">Choose destination</h2>
+        <h2 id="umrah-origin-title" class="mb-0">Flying from</h2>
         <button
           type="button"
-          popovertarget="umrah-destination-picker"
-          aria-label="Close destination list"
+          popovertarget="umrah-origin-picker"
+          aria-label="Close departure cities"
+          class="fs-4"
         >
           ×
         </button>
       </div>
-      <div class="service-picker-options p-2">
+      <div
+        class="airport-search-box d-flex align-items-center gap-2 border rounded-3 mx-3 mb-3 px-3"
+      >
+        <i class="bi bi-search text-primary" aria-hidden="true"></i
+        ><input
+          id="umrah-origin-search"
+          type="search"
+          class="form-control border-0 shadow-none px-0"
+          placeholder="Search city or airport"
+          aria-label="Search departure city or airport"
+          autocomplete="off"
+        />
+      </div>
+      <div class="px-3 pb-2 text-secondary airport-list-title">
+        DEPARTURE CITIES
+      </div>
+      <div class="airport-list umrah-origin-options pb-2">
         <button
           type="button"
-          class="service-picker-option"
-          data-picker-target="umrah-destination-trigger"
-          data-picker-value="Jeddah"
+          class="airport-choice d-flex align-items-center gap-3 w-100 text-start px-3 py-3"
+          popovertarget="umrah-origin-picker"
+          popovertargetaction="hide"
+          data-umrah-departure
+          data-city="Karachi"
+          data-code="KHI"
+          data-airport="Jinnah International Airport"
           aria-pressed="true"
         >
-          Jeddah</button
-        ><button
+          <span class="airport-plane rounded-circle"
+            ><i class="bi bi-airplane" aria-hidden="true"></i></span
+          ><span class="airport-choice-copy"
+            ><strong class="d-block"
+              >Karachi <span class="text-secondary">(KHI)</span></strong
+            ><small class="text-secondary d-block"
+              >Jinnah International Airport</small
+            ></span
+          ><span class="airport-country text-secondary ms-auto text-end"
+            >Pakistan</span
+          >
+        </button>
+        <button
           type="button"
-          class="service-picker-option"
-          data-picker-target="umrah-destination-trigger"
-          data-picker-value="Makkah"
+          class="airport-choice d-flex align-items-center gap-3 w-100 text-start px-3 py-3"
+          popovertarget="umrah-origin-picker"
+          popovertargetaction="hide"
+          data-umrah-departure
+          data-city="Lahore"
+          data-code="LHE"
+          data-airport="Allama Iqbal International Airport"
           aria-pressed="false"
         >
-          Makkah</button
-        ><button
+          <span class="airport-plane rounded-circle"
+            ><i class="bi bi-airplane" aria-hidden="true"></i></span
+          ><span class="airport-choice-copy"
+            ><strong class="d-block"
+              >Lahore <span class="text-secondary">(LHE)</span></strong
+            ><small class="text-secondary d-block"
+              >Allama Iqbal International Airport</small
+            ></span
+          ><span class="airport-country text-secondary ms-auto text-end"
+            >Pakistan</span
+          >
+        </button>
+        <button
           type="button"
-          class="service-picker-option"
-          data-picker-target="umrah-destination-trigger"
-          data-picker-value="Madinah"
+          class="airport-choice d-flex align-items-center gap-3 w-100 text-start px-3 py-3"
+          popovertarget="umrah-origin-picker"
+          popovertargetaction="hide"
+          data-umrah-departure
+          data-city="Islamabad"
+          data-code="ISB"
+          data-airport="Islamabad International Airport"
           aria-pressed="false"
         >
-          Madinah
+          <span class="airport-plane rounded-circle"
+            ><i class="bi bi-airplane" aria-hidden="true"></i></span
+          ><span class="airport-choice-copy"
+            ><strong class="d-block"
+              >Islamabad <span class="text-secondary">(ISB)</span></strong
+            ><small class="text-secondary d-block"
+              >Islamabad International Airport</small
+            ></span
+          ><span class="airport-country text-secondary ms-auto text-end"
+            >Pakistan</span
+          >
+        </button>
+        <button
+          type="button"
+          class="airport-choice d-flex align-items-center gap-3 w-100 text-start px-3 py-3"
+          popovertarget="umrah-origin-picker"
+          popovertargetaction="hide"
+          data-umrah-departure
+          data-city="Multan"
+          data-code="MUX"
+          data-airport="Multan International Airport"
+          aria-pressed="false"
+        >
+          <span class="airport-plane rounded-circle"
+            ><i class="bi bi-airplane" aria-hidden="true"></i></span
+          ><span class="airport-choice-copy"
+            ><strong class="d-block"
+              >Multan <span class="text-secondary">(MUX)</span></strong
+            ><small class="text-secondary d-block"
+              >Multan International Airport</small
+            ></span
+          ><span class="airport-country text-secondary ms-auto text-end"
+            >Pakistan</span
+          >
+        </button>
+        <button
+          type="button"
+          class="airport-choice d-flex align-items-center gap-3 w-100 text-start px-3 py-3"
+          popovertarget="umrah-origin-picker"
+          popovertargetaction="hide"
+          data-umrah-departure
+          data-city="Peshawar"
+          data-code="PEW"
+          data-airport="Bacha Khan International Airport"
+          aria-pressed="false"
+        >
+          <span class="airport-plane rounded-circle"
+            ><i class="bi bi-airplane" aria-hidden="true"></i></span
+          ><span class="airport-choice-copy"
+            ><strong class="d-block"
+              >Peshawar <span class="text-secondary">(PEW)</span></strong
+            ><small class="text-secondary d-block"
+              >Bacha Khan International Airport</small
+            ></span
+          ><span class="airport-country text-secondary ms-auto text-end"
+            >Pakistan</span
+          >
+        </button>
+        <button
+          type="button"
+          class="airport-choice d-flex align-items-center gap-3 w-100 text-start px-3 py-3"
+          popovertarget="umrah-origin-picker"
+          popovertargetaction="hide"
+          data-umrah-departure
+          data-city="Quetta"
+          data-code="UET"
+          data-airport="Quetta International Airport"
+          aria-pressed="false"
+        >
+          <span class="airport-plane rounded-circle"
+            ><i class="bi bi-airplane" aria-hidden="true"></i></span
+          ><span class="airport-choice-copy"
+            ><strong class="d-block"
+              >Quetta <span class="text-secondary">(UET)</span></strong
+            ><small class="text-secondary d-block"
+              >Quetta International Airport</small
+            ></span
+          ><span class="airport-country text-secondary ms-auto text-end"
+            >Pakistan</span
+          >
         </button>
       </div>
+      <p class="umrah-origin-empty px-3 py-3 mb-0 text-secondary" hidden>
+        No departure cities match your search.
+      </p>
     </div>
     <div
-      id="umrah-package-picker"
+      id="umrah-travellers-picker"
       class="popup service-picker border rounded-4 shadow-lg"
       popover="auto"
       role="dialog"
-      aria-labelledby="umrah-package-title"
+      aria-labelledby="umrah-travellers-title"
     >
       <div
         class="service-picker-head d-flex justify-content-between align-items-center border-bottom p-3"
       >
-        <h2 id="umrah-package-title" class="mb-0">Choose package type</h2>
+        <h2 id="umrah-travellers-title" class="mb-0">Choose travelers</h2>
         <button
           type="button"
-          popovertarget="umrah-package-picker"
-          aria-label="Close package list"
+          popovertarget="umrah-travellers-picker"
+          aria-label="Close travelers"
         >
           ×
         </button>
@@ -3355,74 +3476,38 @@
         <button
           type="button"
           class="service-picker-option"
-          data-picker-target="umrah-package-trigger"
-          data-picker-value="Economy"
+          data-umrah-travelers-value="1 Traveler"
           aria-pressed="true"
         >
-          Economy</button
+          1 Traveler</button
         ><button
           type="button"
           class="service-picker-option"
-          data-picker-target="umrah-package-trigger"
-          data-picker-value="Premium"
+          data-umrah-travelers-value="2 Travelers"
           aria-pressed="false"
         >
-          Premium</button
+          2 Travelers</button
         ><button
           type="button"
           class="service-picker-option"
-          data-picker-target="umrah-package-trigger"
-          data-picker-value="Luxury"
+          data-umrah-travelers-value="3 Travelers"
           aria-pressed="false"
         >
-          Luxury
-        </button>
-      </div>
-    </div>
-    <div
-      id="umrah-services-picker"
-      class="popup service-picker border rounded-4 shadow-lg"
-      popover="auto"
-      role="dialog"
-      aria-labelledby="umrah-services-title"
-    >
-      <div
-        class="service-picker-head d-flex justify-content-between align-items-center border-bottom p-3"
-      >
-        <h2 id="umrah-services-title" class="mb-0">Choose services</h2>
-        <button
-          type="button"
-          popovertarget="umrah-services-picker"
-          aria-label="Close services list"
-        >
-          ×
-        </button>
-      </div>
-      <div class="service-picker-options p-2">
-        <button
-          type="button"
-          class="service-picker-option"
-          data-picker-target="umrah-services-trigger"
-          data-picker-value="Flights only"
-          aria-pressed="true"
-        >
-          Flights only</button
+          3 Travelers</button
         ><button
           type="button"
           class="service-picker-option"
-          data-picker-target="umrah-services-trigger"
-          data-picker-value="Hotel and transport"
+          data-umrah-travelers-value="4 Travelers"
           aria-pressed="false"
         >
-          Hotel and transport</button
+          4 Travelers</button
         ><button
           type="button"
           class="service-picker-option"
-          data-picker-target="umrah-services-trigger"
-          data-picker-value="Complete Umrah package"
+          data-umrah-travelers-value="5+ Travelers"
           aria-pressed="false"
         >
-          Complete Umrah package
+          5+ Travelers
         </button>
       </div>
     </div>
@@ -3789,6 +3874,158 @@
               ),
             );
           });
+        });
+      })();
+    </script>
+    <script>
+      (() => {
+        const panel = document.querySelector(".umrah-panel");
+        if (!panel) return;
+
+        const originTrigger = document.getElementById("umrah-origin-trigger");
+        const originPicker = document.getElementById("umrah-origin-picker");
+        const originSearch = document.getElementById("umrah-origin-search");
+        const originEmpty = originPicker?.querySelector(".umrah-origin-empty");
+        const departureButtons = [
+          ...panel.ownerDocument.querySelectorAll("[data-umrah-departure]"),
+        ];
+
+        const filterDepartures = () => {
+          if (!originSearch || !originEmpty) return;
+          const query = originSearch.value.trim().toLowerCase();
+          let visible = 0;
+          departureButtons.forEach((button) => {
+            const searchable = [
+              button.dataset.city,
+              button.dataset.code,
+              button.dataset.airport,
+            ]
+              .filter(Boolean)
+              .join(" ")
+              .toLowerCase();
+            const matches = !query || searchable.includes(query);
+            button.hidden = !matches;
+            if (matches) visible += 1;
+          });
+          originEmpty.hidden = visible > 0;
+        };
+
+        if (originTrigger && originPicker) {
+          departureButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+              originTrigger.querySelector("[data-umrah-origin-city]").textContent =
+                button.dataset.city;
+              originTrigger.querySelector(
+                "[data-umrah-origin-airport]",
+              ).textContent = `${button.dataset.code}, ${button.dataset.airport}`;
+              originTrigger.dataset.originCity = button.dataset.city;
+              originTrigger.dataset.originCode = button.dataset.code;
+              departureButtons.forEach((option) =>
+                option.setAttribute(
+                  "aria-pressed",
+                  String(option === button),
+                ),
+              );
+            });
+          });
+
+          originSearch?.addEventListener("input", filterDepartures);
+          originPicker.addEventListener("toggle", () => {
+            if (!originPicker.matches(":popover-open")) return;
+            originSearch.value = "";
+            filterDepartures();
+            requestAnimationFrame(() => originSearch.focus());
+          });
+          filterDepartures();
+        }
+
+        const travellerTrigger = document.getElementById(
+          "umrah-travellers-trigger",
+        );
+        const travellerPicker = document.getElementById(
+          "umrah-travellers-picker",
+        );
+        const travellerOptions = [
+          ...(travellerPicker?.querySelectorAll(
+            "[data-umrah-travelers-value]",
+          ) || []),
+        ];
+        travellerOptions.forEach((option) => {
+          option.addEventListener("click", () => {
+            travellerTrigger.querySelector(
+              "[data-umrah-travellers-value]",
+            ).textContent = option.dataset.umrahTravelersValue;
+            travellerOptions.forEach((item) =>
+              item.setAttribute("aria-pressed", String(item === option)),
+            );
+            travellerPicker?.hidePopover();
+            travellerTrigger.focus();
+          });
+        });
+
+        const dateTrigger = document.getElementById("umrah-start-trigger");
+        const dateValue = dateTrigger?.querySelector("[data-umrah-travel-date]");
+        const weekdayValue = dateTrigger?.querySelector(
+          "[data-umrah-travel-weekday]",
+        );
+        const departureDays = [
+          ...document.querySelectorAll(
+            '#departure-calendar input[name="departure-day"]',
+          ),
+        ];
+        const syncTravelDate = () => {
+          const selected = departureDays.find((input) => input.checked);
+          if (!selected || !dateValue || !weekdayValue) return;
+          const date = new Date(`${selected.getAttribute("aria-label")} UTC`);
+          if (Number.isNaN(date.getTime())) return;
+          const month = new Intl.DateTimeFormat("en", {
+            month: "short",
+            timeZone: "UTC",
+          }).format(date);
+          const weekday = new Intl.DateTimeFormat("en", {
+            weekday: "long",
+            timeZone: "UTC",
+          }).format(date);
+          const year = String(date.getUTCFullYear()).slice(-2);
+          const monthLabel = document.createElement("span");
+          monthLabel.textContent = `${month} \u2019${year}`;
+          dateValue.replaceChildren(
+            document.createTextNode(`${date.getUTCDate()} `),
+            monthLabel,
+          );
+          weekdayValue.textContent = weekday;
+        };
+        departureDays.forEach((input) =>
+          input.addEventListener("change", syncTravelDate),
+        );
+        syncTravelDate();
+
+        const searchLink = document.getElementById("umrah-search-link");
+        searchLink?.addEventListener("click", (event) => {
+          event.preventDefault();
+          const nights =
+            panel.querySelector('input[name="umrahNights"]:checked')?.value ||
+            "7";
+          const selectedDate = departureDays.find((input) => input.checked);
+          const parsedDate = new Date(
+            `${selectedDate?.getAttribute("aria-label") || "24 November 2026"} UTC`,
+          );
+          const date = Number.isNaN(parsedDate.getTime())
+            ? "2026-11-24"
+            : parsedDate.toISOString().slice(0, 10);
+          const params = new URLSearchParams({
+            nights,
+            from: originTrigger.dataset.originCity || "Karachi",
+            fromCode: originTrigger.dataset.originCode || "KHI",
+            date,
+            travelers:
+              travellerTrigger?.querySelector("[data-umrah-travellers-value]")
+                ?.textContent.trim() || "1 Traveler",
+            transfers: String(
+              Boolean(panel.querySelector('input[name="umrahTransfers"]')?.checked),
+            ),
+          });
+          window.location.href = `umrah-listing.html?${params.toString()}`;
         });
       })();
     </script>

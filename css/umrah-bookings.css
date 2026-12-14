@@ -1,0 +1,550 @@
+/* Umrah reservations dashboard, reusing umrah-book.css cards and ribbons. */
+
+.umrah-bookings-page .umrah-bookings-hero {
+  min-height: var(--flight-results-hero-height);
+}
+
+.umrah-bookings-page .umrah-bookings-hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.umrah-bookings-page .umrah-bookings-hero .eyebrow .icon {
+  width: 16px;
+  height: 16px;
+  color: #c6d6f5 !important;
+  -webkit-text-fill-color: #c6d6f5 !important;
+  background-image: none !important;
+}
+
+.umrah-bookings-page .umrah-browse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 43px;
+  padding: 9px 19px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-accent);
+  box-shadow: 0 5px 14px rgb(200 30 43 / 24%);
+  color: #ffffff;
+  font-size: var(--font-size-flight-small);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.umrah-bookings-page .umrah-browse-btn:hover {
+  background: var(--color-accent-hover);
+  color: #ffffff;
+}
+
+.umrah-bookings-page .umrah-browse-btn .bi {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background-image: none !important;
+}
+
+.umrah-bookings-page .umrah-bookings-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Status filter strip */
+.umrah-bookings-page .umrah-bookings-filter {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
+}
+
+.umrah-bookings-page .umrah-bookings-filter-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  background:
+    linear-gradient(
+      110deg,
+      var(--color-selected-bg),
+      #ffffff 46%,
+      #fff1f2 100%
+    );
+}
+
+.umrah-bookings-page .umrah-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.umrah-bookings-page .umrah-filter-tab {
+  min-height: 30px;
+  padding: 5px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--color-muted);
+  font-size: var(--font-size-flight-micro);
+  font-weight: 700;
+  transition: var(--transition-interactive);
+}
+
+.umrah-bookings-page .umrah-filter-tab:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.umrah-bookings-page .umrah-filter-tab.is-active {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.umrah-bookings-page .umrah-filter-note {
+  color: var(--color-muted);
+  font-size: var(--font-size-flight-caption);
+}
+
+/* Compact reservation cards */
+.umrah-bookings-page .umrah-booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.umrah-bookings-page .umrah-booking-card {
+  overflow: hidden;
+  box-shadow: 0 7px 22px rgb(24 47 85 / 7%);
+}
+
+.umrah-bookings-page .umrah-booking-card[hidden] {
+  display: none;
+}
+
+.umrah-bookings-page .umrah-booking-card .umrah-book-card-head {
+  min-height: 55px;
+  padding: 0 18px 10px;
+}
+
+.umrah-bookings-page .umrah-book-heading.umrah-booking-heading {
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 7px 9px;
+}
+
+.umrah-bookings-page .umrah-booking-hotel .icon,
+.umrah-bookings-page .umrah-booking-flights code,
+.umrah-bookings-page .umrah-book-heading .umrah-ribbon {
+  flex-shrink: 0;
+}
+
+.umrah-bookings-page .umrah-booking-carrier,
+.umrah-bookings-page .umrah-booking-pnr,
+.umrah-bookings-page .umrah-booking-status,
+.umrah-bookings-page .umrah-booking-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 23px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: var(--font-size-flight-micro);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.umrah-bookings-page .umrah-booking-carrier {
+  background: #fff0f1;
+  color: var(--color-accent);
+}
+
+.umrah-bookings-page .umrah-booking-carrier.is-green {
+  border: 1px solid var(--umrah-success-border);
+  background: var(--umrah-success-bg);
+  color: var(--umrah-success);
+}
+
+.umrah-bookings-page .umrah-booking-pnr {
+  background: var(--color-brand-blue-dark);
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.umrah-bookings-page .umrah-booking-status {
+  border-radius: 999px;
+}
+
+.umrah-bookings-page .umrah-booking-status.is-confirmed {
+  border: 1px solid var(--umrah-success-border);
+  background: var(--umrah-success-bg);
+  color: var(--umrah-success);
+}
+
+.umrah-bookings-page .umrah-booking-status.is-released {
+  background: #ffdad6;
+  color: #93000a;
+}
+
+.umrah-bookings-page .umrah-booking-created {
+  color: var(--color-muted);
+  font-size: var(--font-size-flight-micro);
+  white-space: nowrap;
+}
+
+.umrah-bookings-page .umrah-booking-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: var(--font-size-flight-micro);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.umrah-bookings-page .umrah-booking-action-success {
+  border: 1px solid var(--umrah-success);
+  background: var(--umrah-success);
+  color: #ffffff;
+}
+
+.umrah-bookings-page .umrah-booking-action-success:hover {
+  border-color: var(--umrah-success);
+  background: var(--umrah-success);
+  color: #ffffff;
+  filter: brightness(1.05);
+}
+
+.umrah-bookings-page .umrah-booking-action-outline {
+  border: 1px solid var(--color-border);
+  background: #ffffff;
+  color: var(--color-primary);
+}
+
+.umrah-bookings-page .umrah-booking-action-outline:hover {
+  border-color: var(--color-primary);
+  background: var(--color-selected-bg);
+  color: var(--color-primary);
+}
+
+.umrah-bookings-page .umrah-booking-action .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.umrah-bookings-page .umrah-booking-action-success .icon {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background-image: none !important;
+}
+
+.umrah-bookings-page .umrah-booking-action-outline .icon {
+  color: var(--color-primary) !important;
+  -webkit-text-fill-color: var(--color-primary) !important;
+  background-image: none !important;
+}
+
+.umrah-bookings-page .umrah-booking-compact-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+  gap: 18px;
+  align-items: center;
+  padding: 16px 18px 18px;
+}
+
+.umrah-bookings-page .umrah-booking-zone {
+  min-width: 0;
+}
+
+.umrah-bookings-page .umrah-booking-stay-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 100%;
+  padding: 3px 18px;
+  border-right: 1px solid color-mix(in srgb, var(--color-border) 62%, white);
+  border-left: 1px solid color-mix(in srgb, var(--color-border) 62%, white);
+}
+
+.umrah-bookings-page .umrah-booking-route-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.umrah-bookings-page .umrah-booking-route-tags strong {
+  color: var(--color-primary);
+  font-size: var(--font-size-flight-small);
+  font-weight: 700;
+}
+
+.umrah-bookings-page .umrah-booking-chip {
+  border-radius: 5px;
+  background: var(--color-feature-bg);
+  color: var(--color-muted);
+}
+
+.umrah-bookings-page .umrah-chip-blue {
+  background: var(--color-selected-bg);
+  color: var(--color-primary);
+}
+
+.umrah-bookings-page .umrah-chip-green {
+  border: 1px solid var(--umrah-success-border);
+  background: var(--umrah-success-bg);
+  color: var(--umrah-success);
+}
+
+.umrah-bookings-page .umrah-chip-amber {
+  background: var(--umrah-warning-bg);
+  color: var(--umrah-warning-text);
+}
+
+.umrah-bookings-page .umrah-chip-seats {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.umrah-bookings-page .umrah-booking-baggage {
+  margin: 7px 0 8px;
+  color: var(--color-muted);
+  font-size: var(--font-size-flight-micro);
+}
+
+.umrah-bookings-page .umrah-booking-flights {
+  display: grid;
+  gap: 5px;
+}
+
+.umrah-bookings-page .umrah-booking-flights > div {
+  display: grid;
+  grid-template-columns: minmax(70px, 0.7fr) auto minmax(130px, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 29px;
+  padding: 4px 9px;
+  border: 1px solid color-mix(in srgb, var(--color-border) 62%, white);
+  border-radius: 7px;
+  background: rgb(255 255 255 / 86%);
+  font-size: var(--font-size-flight-micro);
+}
+
+.umrah-bookings-page .umrah-booking-flights span {
+  font-weight: 700;
+}
+
+.umrah-bookings-page .umrah-booking-flights .is-outbound {
+  color: var(--color-primary);
+}
+
+.umrah-bookings-page .umrah-booking-flights .is-return {
+  color: var(--color-accent);
+}
+
+.umrah-bookings-page .umrah-booking-flights code {
+  color: var(--color-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--font-size-flight-micro);
+  font-weight: 700;
+}
+
+.umrah-bookings-page .umrah-booking-flights time {
+  color: var(--color-muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.umrah-bookings-page .umrah-booking-hotel {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-flight-caption);
+}
+
+.umrah-bookings-page .umrah-booking-hotel .icon {
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: var(--color-primary);
+}
+
+.umrah-bookings-page .umrah-booking-hotel:nth-child(2) .icon {
+  color: var(--color-accent);
+}
+
+.umrah-bookings-page .umrah-booking-hotel p {
+  margin: 0;
+  line-height: 1.35;
+}
+
+.umrah-bookings-page .umrah-booking-hotel strong {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.umrah-bookings-page .umrah-booking-travelers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.umrah-bookings-page .umrah-booking-fares {
+  display: grid;
+  gap: 5px;
+  font-size: var(--font-size-flight-caption);
+}
+
+.umrah-bookings-page .umrah-booking-fares > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.umrah-bookings-page .umrah-booking-fares span {
+  color: var(--color-muted);
+}
+
+.umrah-bookings-page .umrah-booking-fares strong {
+  color: var(--color-primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.umrah-bookings-page .umrah-booking-total {
+  margin-top: 3px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.umrah-bookings-page .umrah-booking-total span {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.umrah-bookings-page .umrah-booking-total strong {
+  color: var(--umrah-success);
+  font-size: var(--font-size-flight-title);
+}
+
+@media (max-width: 1199px) {
+  .umrah-bookings-page .umrah-booking-compact-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .umrah-bookings-page .umrah-booking-stay-zone {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .umrah-bookings-page .umrah-booking-fares {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-top: 12px;
+    border-top: 1px dashed var(--color-border);
+  }
+
+  .umrah-bookings-page .umrah-booking-fares > div,
+  .umrah-bookings-page .umrah-booking-total {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .umrah-bookings-page .umrah-booking-fares span,
+  .umrah-bookings-page .umrah-booking-fares strong {
+    display: block;
+  }
+
+  .umrah-bookings-page .umrah-booking-fares strong {
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 991px) {
+  .umrah-bookings-page .umrah-book-hero-layout {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .umrah-bookings-page .umrah-book-card-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .umrah-bookings-page .umrah-booking-compact-body {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    padding: 14px;
+  }
+
+  .umrah-bookings-page .umrah-booking-stay-zone {
+    padding: 13px 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-border) 62%, white);
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--color-border) 62%, white);
+    border-left: 0;
+  }
+
+  .umrah-bookings-page .umrah-booking-fares {
+    grid-column: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .umrah-bookings-page .umrah-booking-flights > div {
+    grid-template-columns: minmax(62px, auto) auto minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .umrah-bookings-page .umrah-booking-flights time {
+    white-space: normal;
+  }
+
+  .umrah-bookings-page .umrah-bookings-filter-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 575px) {
+  .umrah-bookings-page .umrah-browse-btn {
+    width: 100%;
+  }
+
+  .umrah-bookings-page .umrah-booking-flights > div {
+    grid-template-columns: 1fr auto;
+  }
+
+  .umrah-bookings-page .umrah-booking-flights time {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .umrah-bookings-page .umrah-booking-action {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .umrah-bookings-page .umrah-booking-created {
+    flex-basis: 100%;
+  }
+}

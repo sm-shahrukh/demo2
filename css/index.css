@@ -2731,7 +2731,8 @@ body:has(#service-visa:checked)
 }
 @supports (top: anchor(bottom)) {
   #origin.airport-picker,
-  #destination.airport-picker {
+  #destination.airport-picker,
+  #umrah-origin-picker.airport-picker {
     position: fixed;
     position-anchor: auto;
     inset: auto;
@@ -2741,8 +2742,12 @@ body:has(#service-visa:checked)
     position-try-fallbacks: flip-block, flip-inline;
   }
   #origin::backdrop,
-  #destination::backdrop {
+  #destination::backdrop,
+  #umrah-origin-picker::backdrop {
     background: transparent;
+  }
+  #umrah-origin-picker.airport-picker {
+    position-anchor: --umrah-origin-field;
   }
 }
 @media (max-width: 480px) {
@@ -2784,8 +2789,8 @@ body:has(#service-visa:checked)
 #umrah-start-trigger {
   anchor-name: --umrah-start-field;
 }
-#umrah-end-trigger {
-  anchor-name: --umrah-end-field;
+#umrah-origin-trigger {
+  anchor-name: --umrah-origin-field;
 }
 #umrah-travellers-trigger {
   anchor-name: --umrah-travellers-field;
@@ -2799,7 +2804,10 @@ body:has(#service-visa:checked)
 #departure-trigger:hover,
 #return-trigger:hover,
 #travellers-trigger:hover,
-#cabin-trigger:hover {
+#cabin-trigger:hover,
+#umrah-start-trigger:hover,
+#umrah-origin-trigger:hover,
+#umrah-travellers-trigger:hover {
   background: var(--color-field-hover);
 }
 .service-picker-trigger {
@@ -2871,15 +2879,6 @@ body:has(#service-visa:checked)
 }
 @supports (top: anchor(bottom)) {
   @media (min-width: 768px) {
-    #umrah-destination-trigger {
-      anchor-name: --umrah-destination-field;
-    }
-    #umrah-package-trigger {
-      anchor-name: --umrah-package-field;
-    }
-    #umrah-services-trigger {
-      anchor-name: --umrah-services-field;
-    }
     #visa-passport-trigger {
       anchor-name: --visa-passport-field;
     }
@@ -2897,18 +2896,8 @@ body:has(#service-visa:checked)
       inset: auto;
       margin: var(--space-8px) 0 0;
     }
-    #umrah-destination-picker {
-      position-anchor: --umrah-destination-field;
-      top: anchor(bottom);
-      left: anchor(left);
-    }
-    #umrah-package-picker {
-      position-anchor: --umrah-package-field;
-      top: anchor(bottom);
-      left: anchor(left);
-    }
-    #umrah-services-picker {
-      position-anchor: --umrah-services-field;
+    #umrah-travellers-picker {
+      position-anchor: --umrah-travellers-field;
       top: anchor(bottom);
       left: anchor(left);
     }
@@ -2991,15 +2980,7 @@ body:has(#service-visa:checked)
   body:has(#service-visa:checked) #departure-calendar {
     position-anchor: --visa-travel-date-field;
   }
-  body:has(#service-umrah:checked) #return-calendar {
-    position: fixed;
-    inset: auto;
-    position-anchor: --umrah-end-field;
-    top: anchor(bottom);
-    left: anchor(left);
-    margin: var(--space-8px) 0 0;
-  }
-  body:has(#service-umrah:checked) #travellers,
+  body:has(#service-umrah:checked) #umrah-travellers-picker,
   body:has(#service-visa:checked) #travellers {
     position: fixed;
     inset: auto;
@@ -3007,7 +2988,7 @@ body:has(#service-visa:checked)
     left: anchor(left);
     margin: var(--space-8px) 0 0;
   }
-  body:has(#service-umrah:checked) #travellers {
+  body:has(#service-umrah:checked) #umrah-travellers-picker {
     position-anchor: --umrah-travellers-field;
   }
   body:has(#service-visa:checked) #travellers {
@@ -4128,15 +4109,12 @@ body:has(#travellers:popover-open) .static-booking [popovertarget="travellers"],
 body:has(#cabin-picker:popover-open)
   .static-booking
   [popovertarget="cabin-picker"],
-body:has(#umrah-destination-picker:popover-open)
+body:has(#umrah-origin-picker:popover-open)
   .static-booking
-  [popovertarget="umrah-destination-picker"],
-body:has(#umrah-package-picker:popover-open)
+  [popovertarget="umrah-origin-picker"],
+body:has(#umrah-travellers-picker:popover-open)
   .static-booking
-  [popovertarget="umrah-package-picker"],
-body:has(#umrah-services-picker:popover-open)
-  .static-booking
-  [popovertarget="umrah-services-picker"],
+  [popovertarget="umrah-travellers-picker"],
 body:has(#visa-passport-picker:popover-open)
   .static-booking
   [popovertarget="visa-passport-picker"],
@@ -5296,5 +5274,75 @@ body:has(#service-insurance:checked)
     .insurance-fields
     > .journey-cell:last-of-type {
     border-bottom: 0;
+  }
+}
+
+/* Umrah search form: reuse the Flight search, airport, calendar and popover language. */
+.umrah-panel .umrah-journey-grid + .umrah-nights-options {
+  margin-top: var(--space-14px) !important;
+}
+
+.umrah-panel .umrah-journey-grid {
+  grid-template-columns: 1.35fr 1.05fr 0.9fr;
+}
+
+.umrah-origin-options .airport-choice[hidden] {
+  display: none !important;
+}
+
+.umrah-origin-options .airport-choice[aria-pressed="true"] {
+  background: var(--color-selected-bg);
+  color: var(--color-primary);
+}
+
+.umrah-origin-empty[hidden] {
+  display: none;
+}
+
+#umrah-travellers-picker {
+  max-height: none;
+  overflow: visible;
+}
+
+@media (max-width: 767px) {
+  .static-booking .umrah-panel .umrah-journey-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .static-booking
+    .umrah-panel
+    .umrah-journey-grid
+    > #umrah-travellers-trigger {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--color-divider);
+    border-right: 0 !important;
+  }
+
+  .static-booking
+    .umrah-panel
+    .umrah-journey-grid
+    > #umrah-start-trigger {
+    border-right: 0 !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .static-booking .umrah-panel .umrah-journey-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .static-booking
+    .umrah-panel
+    .umrah-journey-grid
+    > .journey-cell {
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .static-booking
+    .umrah-panel
+    .umrah-journey-grid
+    > .journey-cell:last-child {
+    border-bottom: 0 !important;
   }
 }
