@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Flynas">
+  <rect width="96" height="96" rx="18" fill="#08a8c1"/>
+  <path d="M25 28h48v10H38v12h27v10H38v18H25V28Z" fill="#fff"/>
+  <path d="M57 18h8l12 12v8H67V32l-10-14Z" fill="#cbedf3"/>
+</svg>
