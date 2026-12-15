@@ -25,6 +25,9 @@
   const transfers = ["true", "1", "yes"].includes(
     (params.get("transfers") || "").toLowerCase(),
   );
+  const isoDate = /^\d{4}-\d{2}-\d{2}$/.test(params.get("date") || "")
+    ? params.get("date")
+    : "2026-12-20";
 
   let activeSector = "all";
   const cardsList = document.getElementById("umrah-cards-list");
@@ -49,13 +52,9 @@
 
     const sortedCards = cards();
     if (sortBy === "price-asc") {
-      sortedCards.sort(
-        (a, b) => Number(a.dataset.price) - Number(b.dataset.price),
-      );
+      sortedCards.sort((a, b) => Number(a.dataset.price) - Number(b.dataset.price));
     } else if (sortBy === "seats-desc") {
-      sortedCards.sort(
-        (a, b) => Number(b.dataset.seats) - Number(a.dataset.seats),
-      );
+      sortedCards.sort((a, b) => Number(b.dataset.seats) - Number(a.dataset.seats));
     }
     sortedCards.forEach((card) => cardsList.appendChild(card));
 
@@ -79,8 +78,12 @@
 
   document.getElementById("search-group")?.addEventListener("input", applyFilters);
   ["filter-duration", "filter-month", "sort-by", "price-range", "filter-makkah", "filter-madinah"]
-    .forEach((id) => document.getElementById(id)?.addEventListener("change", applyFilters));
-  document.getElementById("price-range")?.addEventListener("input", applyFilters);
+    .forEach((id) => {
+      document.getElementById(id)?.addEventListener("change", applyFilters);
+      if (id === "price-range") {
+        document.getElementById(id)?.addEventListener("input", applyFilters);
+      }
+    });
 
   document.querySelectorAll(".sector-pill").forEach((button) => {
     button.addEventListener("click", () => {
@@ -108,21 +111,6 @@
     });
   });
 
-  document.querySelectorAll(".umrah-details-toggle").forEach((button) => {
-    button.addEventListener("click", () => {
-      const details = document.getElementById(button.dataset.details);
-      if (!details) return;
-      details.hidden = !details.hidden;
-      const label = button.querySelector("span");
-      const icon = button.querySelector("i");
-      if (label) label.textContent = details.hidden ? "Show details" : "Hide details";
-      if (icon) {
-        icon.classList.toggle("bi-chevron-down", details.hidden);
-        icon.classList.toggle("bi-chevron-up", !details.hidden);
-      }
-    });
-  });
-
   document.getElementById("reset-filters")?.addEventListener("click", () => {
     document.getElementById("search-group").value = "";
     document.getElementById("filter-duration").value = "all";
@@ -142,9 +130,6 @@
     applyFilters();
   });
 
-  const isoDate = /^\d{4}-\d{2}-\d{2}$/.test(params.get("date") || "")
-    ? params.get("date")
-    : "2026-12-20";
   document.querySelectorAll("[data-umrah-book-link]").forEach((link) => {
     const nextParams = new URLSearchParams({
       package: link.dataset.umrahPackage || "1",

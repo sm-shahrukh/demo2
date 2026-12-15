@@ -25,10 +25,17 @@
             <div>
               <p class="eyebrow"><i class="bi bi-moon-stars" aria-hidden="true"></i> UMRAH PACKAGES · MAKKAH &amp; MADINAH</p>
               <h1>Find your Umrah package</h1>
-              <p><span class="umrah-available-count" id="visible-count">5</span> groups available <span aria-hidden="true">·</span> <a href="umrah-bookings.html">My Umrah bookings</a></p>
+              <p>
+                <span class="umrah-available-count" id="visible-count">5</span>
+                <span>groups available</span>
+                <span aria-hidden="true">·</span>
+                <a href="umrah-bookings.html">My Umrah bookings</a>
+              </p>
             </div>
             <a class="btn umrah-bookings-btn" href="umrah-bookings.html">
-              <i class="bi bi-receipt" aria-hidden="true"></i> Umrah Bookings <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              <i class="bi bi-receipt" aria-hidden="true"></i>
+              Umrah Bookings
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </a>
           </div>
         </div>
@@ -36,41 +43,49 @@
 
       <div class="container results-main umrah-listing-main" id="umrah-results">
         <section class="umrah-filter-workspace" aria-label="Umrah package search filters">
-          <div class="umrah-filter-fields">
-            <div class="umrah-filter-field umrah-search-field">
+          <div class="umrah-segment-grid">
+            <div class="umrah-segment umrah-search-segment">
               <label for="search-group">Find a group</label>
-              <div class="umrah-input-icon">
+              <div class="umrah-search-input">
                 <i class="bi bi-search" aria-hidden="true"></i>
                 <input id="search-group" type="search" placeholder="Group, airline or hotel" />
               </div>
+              <small>Search by code, carrier, or hotel name</small>
             </div>
-            <div class="umrah-filter-field">
+            <div class="umrah-segment">
               <label for="filter-duration">Duration</label>
               <select id="filter-duration">
                 <option value="all">All nights</option>
                 <option value="15">15 Days</option>
                 <option value="21">21 Days</option>
               </select>
+              <small>Package length</small>
             </div>
-            <div class="umrah-filter-field">
+            <div class="umrah-segment">
               <label for="filter-month">Travel month</label>
               <select id="filter-month">
                 <option value="all">Any month</option>
                 <option value="dec">Dec 2026</option>
                 <option value="jul">Jul 2026</option>
               </select>
+              <small>Departure window</small>
             </div>
-            <div class="umrah-filter-field">
+            <div class="umrah-segment umrah-sort-segment">
               <label for="sort-by">Sort by</label>
               <select id="sort-by">
                 <option value="default">Nearest date</option>
                 <option value="price-asc">Lowest price</option>
                 <option value="seats-desc">Most seats</option>
               </select>
+              <small>Order results</small>
             </div>
           </div>
-          <div class="umrah-sector-filter">
-            <span>Sector</span>
+
+          <div class="umrah-sector-strip">
+            <div class="umrah-sector-strip-head">
+              <strong>Sector</strong>
+              <span>Select departure &amp; arrival route</span>
+            </div>
             <div id="sector-pills">
               <button type="button" class="sector-pill is-active" data-sector="all">All</button>
               <button type="button" class="sector-pill" data-sector="DOH-JED">DOH → JED</button>
@@ -96,137 +111,101 @@
               <h2><i class="bi bi-sliders" aria-hidden="true"></i> Filters</h2>
               <button type="button" id="reset-filters">Clear all</button>
             </div>
-            <div class="umrah-filter-group">
-              <h3>Airlines</h3>
-              <label><input id="airline-all" type="checkbox" checked /> <strong>Select All</strong></label>
-              <label><input type="checkbox" class="airline-cb" value="Flynas" checked /> <span>XY-Flynas (3)</span></label>
-              <label><input type="checkbox" class="airline-cb" value="FlyJinnah" checked /> <span>9P-FlyJinnah (1)</span></label>
-              <label><input type="checkbox" class="airline-cb" value="PIA" checked /> <span>PK-Pakistan International (1)</span></label>
-            </div>
-            <div class="umrah-filter-group">
-              <div class="umrah-filter-group-title"><h3>Maximum price</h3><span>Sharing</span></div>
-              <strong id="price-cap-label">PKR 300,000</strong>
-              <input id="price-range" type="range" min="220000" max="300000" step="5000" value="300000" />
-              <div class="umrah-range-labels"><span>PKR 220k</span><span>PKR 300k</span></div>
-            </div>
-            <div class="umrah-filter-group">
-              <label for="filter-makkah">Makkah hotel</label>
-              <select id="filter-makkah">
-                <option value="all">All Makkah hotels</option>
-                <option value="SAFWA AL MIAD/SIMILAR">SAFWA AL MIAD/SIMILAR</option>
-                <option value="DIWAN BAIT / MELLA 2">DIWAN BAIT / MELLA 2</option>
-                <option value="AREEJ AL ZAHBI / SIMILAR">AREEJ AL ZAHBI / SIMILAR</option>
-                <option value="RUKAN AL ZAWIA / SIMILAR">RUKAN AL ZAWIA / SIMILAR</option>
-              </select>
-            </div>
-            <div class="umrah-filter-group">
-              <label for="filter-madinah">Madinah hotel</label>
-              <select id="filter-madinah">
-                <option value="all">All Madinah hotels</option>
-                <option value="RABWA TUL SAFWA">RABWA TUL SAFWA</option>
-                <option value="KARAM GOLDEN / SIMILAR">KARAM GOLDEN / SIMILAR</option>
-                <option value="BURJ MUKHTARA / SIMILAR">BURJ MUKHTARA / SIMILAR</option>
-                <option value="DIYAR SAFA / SIMILAR">DIYAR SAFA / SIMILAR</option>
-              </select>
+            <div class="umrah-filter-content">
+              <div class="umrah-filter-group">
+                <h3>Airlines</h3>
+                <label><input id="airline-all" type="checkbox" checked /><strong>Select All</strong></label>
+                <label><input type="checkbox" class="airline-cb" value="Flynas" checked /><span>XY-Flynas (3)</span></label>
+                <label><input type="checkbox" class="airline-cb" value="FlyJinnah" checked /><span>9P-FlyJinnah (1)</span></label>
+                <label><input type="checkbox" class="airline-cb" value="PIA" checked /><span>PK-Pakistan International (1)</span></label>
+              </div>
+
+              <div class="umrah-filter-group">
+                <div class="umrah-filter-group-title"><h3>Maximum price</h3><span>Sharing</span></div>
+                <strong id="price-cap-label">PKR 300,000</strong>
+                <input id="price-range" type="range" min="220000" max="300000" step="5000" value="300000" />
+                <div class="umrah-range-labels"><span>PKR 220k</span><span>PKR 300k</span></div>
+              </div>
+
+              <div class="umrah-filter-group">
+                <label for="filter-makkah">Makkah hotel</label>
+                <select id="filter-makkah">
+                  <option value="all">All Makkah hotels</option>
+                  <option value="SAFWA AL MIAD/SIMILAR">SAFWA AL MIAD/SIMILAR</option>
+                  <option value="DIWAN BAIT / MELLA 2">DIWAN BAIT / MELLA 2</option>
+                  <option value="AREEJ AL ZAHBI / SIMILAR">AREEJ AL ZAHBI / SIMILAR</option>
+                  <option value="RUKAN AL ZAWIA / SIMILAR">RUKAN AL ZAWIA / SIMILAR</option>
+                </select>
+              </div>
+
+              <div class="umrah-filter-group">
+                <label for="filter-madinah">Madinah hotel</label>
+                <select id="filter-madinah">
+                  <option value="all">All Madinah hotels</option>
+                  <option value="RABWA TUL SAFWA">RABWA TUL SAFWA</option>
+                  <option value="KARAM GOLDEN / SIMILAR">KARAM GOLDEN / SIMILAR</option>
+                  <option value="BURJ MUKHTARA / SIMILAR">BURJ MUKHTARA / SIMILAR</option>
+                  <option value="DIYAR SAFA / SIMILAR">DIYAR SAFA / SIMILAR</option>
+                </select>
+              </div>
             </div>
           </aside>
 
           <section id="umrah-cards-list" class="umrah-cards-list" aria-label="Umrah package results">
-            <article class="umrah-card umrah-card-blue" data-airline="Flynas" data-sector="SKT-JED" data-duration="15" data-month="dec" data-price="223000" data-seats="1" data-makkah="SAFWA AL MIAD/SIMILAR" data-madinah="RABWA TUL SAFWA" data-search="flynas xy586 skt jed safwa al miad rabwa tul safwa ug-100771">
-              <div class="umrah-card-main">
+            <article class="umrah-card umrah-card-blue" data-airline="Flynas" data-sector="SKT-JED" data-duration="15" data-month="dec" data-price="223000" data-seats="1" data-makkah="SAFWA AL MIAD/SIMILAR" data-madinah="RABWA TUL SAFWA" data-search="flynas xy586 skt jed safwa al miad rabwa tul safwa sharing ug-100771">
+              <header class="umrah-card-header">
                 <div class="umrah-airline">
                   <img class="umrah-airline-logo" src="images/airlines/flynas.svg" alt="Flynas" />
-                  <div><strong>XY-Flynas</strong><small>طيران ناس</small></div>
-                  <span class="umrah-sector-chip">SKT → JED</span>
-                  <time>20 Dec 2026</time>
-                  <code>UG-100771</code>
+                  <div><strong>XY-Flynas</strong><small>طيران ناس</small><code>· UG-100771</code></div>
+                  <p>SKT → JED → SKT · 20 Dec – 03 Jan</p>
                 </div>
-                <div class="umrah-flight-zone">
-                  <div class="umrah-flight-strip">XY586 · 20DEC SKT JED 1210 1650</div>
-                  <div class="umrah-flight-row">
-                    <div class="umrah-days"><strong>15</strong><small>Days</small></div>
-                    <div class="umrah-flights">
-                      <div><span class="umrah-leg outbound"><i class="bi bi-airplane-engines" aria-hidden="true"></i> Outbound</span><strong>XY586 · SKT → JED</strong><time>12:10 – 16:50</time></div>
-                      <div><span class="umrah-leg return"><i class="bi bi-airplane" aria-hidden="true"></i> Return</span><strong>XY587 · JED → SKT</strong><time>04:15 – 11:20</time></div>
-                    </div>
-                    <div class="umrah-seats"><strong>1</strong><small>Seat</small></div>
-                  </div>
+                <div class="umrah-card-status"><span><strong>15</strong> Days</span><span class="umrah-seats-left">1 Seat left</span></div>
+              </header>
+              <div class="umrah-card-body">
+                <div class="umrah-flight-list">
+                  <div class="umrah-flight-row"><i class="bi bi-airplane-engines" aria-hidden="true"></i><span>20 Dec</span><strong>XY586 · SKT → JED</strong><time>12:10 – 16:50</time></div>
+                  <div class="umrah-flight-row"><i class="bi bi-airplane" aria-hidden="true"></i><span>03 Jan</span><strong>XY587 · JED → SKT</strong><time>04:15 – 11:20</time></div>
                 </div>
-                <div class="umrah-card-price">
-                  <small>Starting from</small>
-                  <strong>PKR 223,000</strong>
-                  <button type="button" class="umrah-details-toggle" data-details="details-1"><span>Show details</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
-                  <small>4 room options</small>
+                <div class="umrah-hotel-list">
+                  <div><i class="bi bi-building" aria-hidden="true"></i><span><small>Makkah Hotel</small><strong>SAFWA AL MIAD / SIMILAR</strong></span></div>
+                  <div><i class="bi bi-moon-stars" aria-hidden="true"></i><span><small>Madinah Hotel</small><strong>RABWA TUL SAFWA</strong></span></div>
+                  <div><i class="bi bi-bus-front" aria-hidden="true"></i><span><small>Transport</small><strong>SHARING</strong></span></div>
                 </div>
               </div>
-              <div class="umrah-card-details" id="details-1" hidden>
-                <div><span><i class="bi bi-building" aria-hidden="true"></i> Makkah: <strong>SAFWA AL MIAD / SIMILAR</strong></span><span><i class="bi bi-moon-stars" aria-hidden="true"></i> Madinah: <strong>RABWA TUL SAFWA</strong></span></div>
-                <div class="umrah-room-options"><span>Sharing <strong>PKR 223,000</strong></span><span>Quad <strong>PKR 227,500</strong></span><span>Triple <strong>PKR 235,500</strong></span><span>Double <strong>PKR 251,500</strong></span><a href="umrah-book.html?package=1" data-umrah-book-link data-umrah-package="1">Book Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
-              </div>
+              <footer class="umrah-card-footer">
+                <div><span>Sharing <strong>PKR 223,000</strong></span><span>Quad <strong>PKR 227,500</strong></span><span>Triple <strong>PKR 235,500</strong></span><span>Double <strong>PKR 251,500</strong></span></div>
+                <a class="umrah-book-button" href="umrah-book.html?package=1" data-umrah-book-link data-umrah-package="1">Book Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+              </footer>
             </article>
 
-            <article class="umrah-card umrah-card-red" data-airline="Flynas" data-sector="SKT-JED" data-duration="15" data-month="dec" data-price="247500" data-seats="1" data-makkah="DIWAN BAIT / MELLA 2" data-madinah="KARAM GOLDEN / SIMILAR" data-search="flynas xy586 skt jed diwan bait mella 2 karam golden ug-100772">
-              <div class="umrah-card-main">
-                <div class="umrah-airline"><img class="umrah-airline-logo" src="images/airlines/flynas.svg" alt="Flynas" /><div><strong>XY-Flynas</strong><small>طيران ناس</small></div><span class="umrah-sector-chip">SKT → JED</span><time>20 Dec 2026</time><code>UG-100772</code></div>
-                <div class="umrah-flight-zone">
-                  <div class="umrah-flight-strip">XY586 · 20DEC SKT JED 1210 1650</div>
-                  <div class="umrah-flight-row">
-                    <div class="umrah-days"><strong>15</strong><small>Days</small></div>
-                    <div class="umrah-flights"><div><span class="umrah-leg outbound"><i class="bi bi-airplane-engines" aria-hidden="true"></i> Outbound</span><strong>XY586 · SKT → JED</strong><time>12:10 – 16:50</time></div><div><span class="umrah-leg return"><i class="bi bi-airplane" aria-hidden="true"></i> Return</span><strong>XY587 · JED → SKT</strong><time>04:15 – 11:20</time></div></div>
-                    <div class="umrah-seats"><strong>1</strong><small>Seat</small></div>
-                  </div>
-                </div>
-                <div class="umrah-card-price"><small>Starting from</small><strong>PKR 247,500</strong><button type="button" class="umrah-details-toggle" data-details="details-2"><span>Show details</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button><small>4 room options</small></div>
+            <article class="umrah-card umrah-card-red" data-airline="Flynas" data-sector="SKT-JED" data-duration="15" data-month="dec" data-price="247500" data-seats="1" data-makkah="DIWAN BAIT / MELLA 2" data-madinah="KARAM GOLDEN / SIMILAR" data-search="flynas xy586 skt jed diwan bait mella 2 karam golden sharing ug-100772">
+              <header class="umrah-card-header">
+                <div class="umrah-airline"><img class="umrah-airline-logo" src="images/airlines/flynas.svg" alt="Flynas" /><div><strong>XY-Flynas</strong><small>طيران ناس</small><code>· UG-100772</code></div><p>SKT → JED → SKT · 20 Dec – 03 Jan</p></div>
+                <div class="umrah-card-status"><span><strong>15</strong> Days</span><span class="umrah-seats-left">1 Seat left</span></div>
+              </header>
+              <div class="umrah-card-body">
+                <div class="umrah-flight-list"><div class="umrah-flight-row"><i class="bi bi-airplane-engines" aria-hidden="true"></i><span>20 Dec</span><strong>XY586 · SKT → JED</strong><time>12:10 – 16:50</time></div><div class="umrah-flight-row"><i class="bi bi-airplane" aria-hidden="true"></i><span>03 Jan</span><strong>XY587 · JED → SKT</strong><time>04:15 – 11:20</time></div></div>
+                <div class="umrah-hotel-list"><div><i class="bi bi-building" aria-hidden="true"></i><span><small>Makkah Hotel</small><strong>DIWAN BAIT / MELLA 2</strong></span></div><div><i class="bi bi-moon-stars" aria-hidden="true"></i><span><small>Madinah Hotel</small><strong>KARAM GOLDEN / SIMILAR</strong></span></div><div><i class="bi bi-bus-front" aria-hidden="true"></i><span><small>Transport</small><strong>SHARING</strong></span></div></div>
               </div>
-              <div class="umrah-card-details" id="details-2" hidden>
-                <div><span><i class="bi bi-building" aria-hidden="true"></i> Makkah: <strong>DIWAN BAIT / MELLA 2</strong></span><span><i class="bi bi-moon-stars" aria-hidden="true"></i> Madinah: <strong>KARAM GOLDEN / SIMILAR</strong></span></div>
-                <div class="umrah-room-options"><span>Sharing <strong>PKR 247,500</strong></span><span>Quad <strong>PKR 253,500</strong></span><span>Triple <strong>PKR 265,500</strong></span><span>Double <strong>PKR 296,000</strong></span><a href="umrah-book.html?package=2" data-umrah-book-link data-umrah-package="2">Book Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
-              </div>
+              <footer class="umrah-card-footer"><div><span>Sharing <strong>PKR 247,500</strong></span><span>Quad <strong>PKR 253,500</strong></span><span>Triple <strong>PKR 265,500</strong></span><span>Double <strong>PKR 296,000</strong></span></div><a class="umrah-book-button" href="umrah-book.html?package=2" data-umrah-book-link data-umrah-package="2">Book Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a></footer>
             </article>
 
-            <article class="umrah-card umrah-card-red" data-airline="Flynas" data-sector="SKT-JED" data-duration="15" data-month="dec" data-price="262000" data-seats="1" data-makkah="AREEJ AL ZAHBI / SIMILAR" data-madinah="BURJ MUKHTARA / SIMILAR" data-search="flynas xy586 skt jed areej al zahbi burj mukhtara ug-100773">
-              <div class="umrah-card-main">
-                <div class="umrah-airline"><img class="umrah-airline-logo" src="images/airlines/flynas.svg" alt="Flynas" /><div><strong>XY-Flynas</strong><small>طيران ناس</small></div><span class="umrah-sector-chip">SKT → JED</span><time>20 Dec 2026</time><code>UG-100773</code></div>
-                <div class="umrah-flight-zone">
-                  <div class="umrah-flight-strip umrah-flight-strip-red">XY586 · 20DEC SKT JED 1210 1650</div>
-                  <div class="umrah-flight-row"><div class="umrah-days"><strong>15</strong><small>Days</small></div><div class="umrah-flights"><div><span class="umrah-leg outbound"><i class="bi bi-airplane-engines" aria-hidden="true"></i> Outbound</span><strong>XY586 · SKT → JED</strong><time>12:10 – 16:50</time></div><div><span class="umrah-leg return"><i class="bi bi-airplane" aria-hidden="true"></i> Return</span><strong>XY587 · JED → SKT</strong><time>04:15 – 11:20</time></div></div><div class="umrah-seats"><strong>1</strong><small>Seat</small></div></div>
-                </div>
-                <div class="umrah-card-price"><small>Starting from</small><strong>PKR 262,000</strong><button type="button" class="umrah-details-toggle" data-details="details-3"><span>Show details</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button><small>4 room options</small></div>
-              </div>
-              <div class="umrah-card-details" id="details-3" hidden>
-                <div><span><i class="bi bi-building" aria-hidden="true"></i> Makkah: <strong>AREEJ AL ZAHBI / SIMILAR</strong></span><span><i class="bi bi-moon-stars" aria-hidden="true"></i> Madinah: <strong>BURJ MUKHTARA / SIMILAR</strong></span></div>
-                <div class="umrah-room-options"><span>Sharing <strong>PKR 262,000</strong></span><span>Quad <strong>PKR 269,500</strong></span><span>Triple <strong>PKR 283,500</strong></span><span>Double <strong>PKR 322,500</strong></span><a href="umrah-book.html?package=3" data-umrah-book-link data-umrah-package="3">Book Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
-              </div>
+            <article class="umrah-card umrah-card-blue" data-airline="Flynas" data-sector="SKT-JED" data-duration="15" data-month="dec" data-price="262000" data-seats="1" data-makkah="AREEJ AL ZAHBI / SIMILAR" data-madinah="BURJ MUKHTARA / SIMILAR" data-search="flynas xy586 skt jed areej al zahbi burj mukhtara sharing ug-100773">
+              <header class="umrah-card-header"><div class="umrah-airline"><img class="umrah-airline-logo" src="images/airlines/flynas.svg" alt="Flynas" /><div><strong>XY-Flynas</strong><small>طيران ناس</small><code>· UG-100773</code></div><p>SKT → JED → SKT · 20 Dec – 03 Jan</p></div><div class="umrah-card-status"><span><strong>15</strong> Days</span><span class="umrah-seats-left">1 Seat left</span></div></header>
+              <div class="umrah-card-body"><div class="umrah-flight-list"><div class="umrah-flight-row"><i class="bi bi-airplane-engines" aria-hidden="true"></i><span>20 Dec</span><strong>XY586 · SKT → JED</strong><time>12:10 – 16:50</time></div><div class="umrah-flight-row"><i class="bi bi-airplane" aria-hidden="true"></i><span>03 Jan</span><strong>XY587 · JED → SKT</strong><time>04:15 – 11:20</time></div></div><div class="umrah-hotel-list"><div><i class="bi bi-building" aria-hidden="true"></i><span><small>Makkah Hotel</small><strong>AREEJ AL ZAHBI / SIMILAR</strong></span></div><div><i class="bi bi-moon-stars" aria-hidden="true"></i><span><small>Madinah Hotel</small><strong>BURJ MUKHTARA / SIMILAR</strong></span></div><div><i class="bi bi-bus-front" aria-hidden="true"></i><span><small>Transport</small><strong>SHARING</strong></span></div></div></div>
+              <footer class="umrah-card-footer"><div><span>Sharing <strong>PKR 262,000</strong></span><span>Quad <strong>PKR 269,500</strong></span><span>Triple <strong>PKR 283,500</strong></span><span>Double <strong>PKR 322,500</strong></span></div><a class="umrah-book-button" href="umrah-book.html?package=3" data-umrah-book-link data-umrah-package="3">Book Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a></footer>
             </article>
 
-            <article class="umrah-card umrah-card-red" data-airline="FlyJinnah" data-sector="LHE-JED" data-duration="21" data-month="dec" data-price="255500" data-seats="14" data-makkah="SAFWA AL MIAD/SIMILAR" data-madinah="RABWA TUL SAFWA" data-search="flyjinnah 9p586 lhe jed safwa al miad rabwa tul safwa ug-100774">
-              <div class="umrah-card-main">
-                <div class="umrah-airline"><img class="umrah-airline-logo" src="images/airlines/flyjinnah.svg" alt="FlyJinnah" /><div><strong>9P-FlyJinnah</strong><small>Fly Jinnah</small></div><span class="umrah-sector-chip">LHE → JED</span><time>20 Dec 2026</time><code>UG-100774</code></div>
-                <div class="umrah-flight-zone">
-                  <div class="umrah-flight-strip">9P586 · 20DEC LHE JED 1015 1315</div>
-                  <div class="umrah-flight-row"><div class="umrah-days"><strong>21</strong><small>Days</small></div><div class="umrah-flights"><div><span class="umrah-leg outbound"><i class="bi bi-airplane-engines" aria-hidden="true"></i> Outbound</span><strong>9P586 · LHE → JED</strong><time>10:15 – 13:15</time></div><div><span class="umrah-leg return"><i class="bi bi-airplane" aria-hidden="true"></i> Return</span><strong>9P587 · JED → LHE</strong><time>06:20 – 10:30</time></div></div><div class="umrah-seats"><strong>14</strong><small>Seats</small></div></div>
-                </div>
-                <div class="umrah-card-price"><small>Starting from</small><strong>PKR 255,500</strong><button type="button" class="umrah-details-toggle" data-details="details-4"><span>Show details</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button><small>4 room options</small></div>
-              </div>
-              <div class="umrah-card-details" id="details-4" hidden>
-                <div><span><i class="bi bi-building" aria-hidden="true"></i> Makkah: <strong>SAFWA AL MIAD / SIMILAR</strong></span><span><i class="bi bi-moon-stars" aria-hidden="true"></i> Madinah: <strong>RABWA TUL SAFWA</strong></span></div>
-                <div class="umrah-room-options"><span>Sharing <strong>PKR 255,500</strong></span><span>Quad <strong>PKR 262,000</strong></span><span>Triple <strong>PKR 274,500</strong></span><span>Double <strong>PKR 305,000</strong></span><a href="umrah-book.html?package=4" data-umrah-book-link data-umrah-package="4">Book Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
-              </div>
+            <article class="umrah-card umrah-card-red" data-airline="FlyJinnah" data-sector="LHE-JED" data-duration="21" data-month="dec" data-price="255500" data-seats="14" data-makkah="SAFWA AL MIAD/SIMILAR" data-madinah="RABWA TUL SAFWA" data-search="flyjinnah 9p586 lhe jed safwa al miad rabwa tul safwa sharing ug-100774">
+              <header class="umrah-card-header"><div class="umrah-airline"><img class="umrah-airline-logo" src="images/airlines/flyjinnah.svg" alt="FlyJinnah" /><div><strong>9P-FlyJinnah</strong><small>Lahore · Jeddah</small><code>· UG-100774</code></div><p>LHE → JED → LHE · 19 Dec – 08 Jan</p></div><div class="umrah-card-status"><span><strong>21</strong> Days</span><span><strong>14</strong> Seats</span></div></header>
+              <div class="umrah-card-body"><div class="umrah-flight-list"><div class="umrah-flight-row umrah-flight-row-red"><i class="bi bi-airplane-engines" aria-hidden="true"></i><span>19 Dec</span><strong>9P586 · LHE → JED</strong><time>17:30 – 21:45</time></div><div class="umrah-flight-row umrah-flight-row-red"><i class="bi bi-airplane" aria-hidden="true"></i><span>08 Jan</span><strong>9P587 · JED → LHE</strong><time>22:45 – 05:35</time></div></div><div class="umrah-hotel-list"><div><i class="bi bi-building" aria-hidden="true"></i><span><small>Makkah Hotel</small><strong>SAFWA AL MIAD / SIMILAR</strong></span></div><div><i class="bi bi-moon-stars" aria-hidden="true"></i><span><small>Madinah Hotel</small><strong>RABWA TUL SAFWA</strong></span></div><div><i class="bi bi-bus-front" aria-hidden="true"></i><span><small>Transport</small><strong>SHARING</strong></span></div></div></div>
+              <footer class="umrah-card-footer"><div><span>Triple <strong>PKR 255,500</strong></span><span>Child <strong>PKR 210,000</strong></span><span>Infant <strong>PKR 70,000</strong></span></div><a class="umrah-book-button" href="umrah-book.html?package=4" data-umrah-book-link data-umrah-package="4">Book Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a></footer>
             </article>
 
-            <article class="umrah-card umrah-card-blue" data-airline="PIA" data-sector="ISB-MED" data-duration="15" data-month="jul" data-price="282000" data-seats="9" data-makkah="RUKAN AL ZAWIA / SIMILAR" data-madinah="DIYAR SAFA / SIMILAR" data-search="pia pk713 isb med rukan al zawia diyar safa ug-100742">
-              <div class="umrah-card-main">
-                <div class="umrah-airline"><img class="umrah-airline-logo" src="images/airlines/pia.svg" alt="Pakistan International Airlines" /><div><strong>PK-PIA</strong><small>Pakistan International</small></div><span class="umrah-sector-chip">ISB → MED</span><time>19 Jul 2026</time><code>UG-100742</code></div>
-                <div class="umrah-flight-zone">
-                  <div class="umrah-flight-strip">PK713 · 19JUL ISB MED 0220 0520</div>
-                  <div class="umrah-flight-row"><div class="umrah-days"><strong>15</strong><small>Days</small></div><div class="umrah-flights"><div><span class="umrah-leg outbound"><i class="bi bi-airplane-engines" aria-hidden="true"></i> Outbound</span><strong>PK713 · ISB → MED</strong><time>02:20 – 05:20</time></div><div><span class="umrah-leg return"><i class="bi bi-airplane" aria-hidden="true"></i> Return</span><strong>PK742 · JED → ISB</strong><time>02:30 – 10:00</time></div></div><div class="umrah-seats"><strong>9</strong><small>Seats</small></div></div>
-                </div>
-                <div class="umrah-card-price"><small>Starting from</small><strong>PKR 282,000</strong><button type="button" class="umrah-details-toggle" data-details="details-5"><span>Show details</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button><small>3 room options</small></div>
-              </div>
-              <div class="umrah-card-details" id="details-5" hidden>
-                <div><span><i class="bi bi-building" aria-hidden="true"></i> Makkah: <strong>RUKAN AL ZAWIA / SIMILAR</strong></span><span><i class="bi bi-moon-stars" aria-hidden="true"></i> Madinah: <strong>DIYAR SAFA / SIMILAR</strong></span></div>
-                <div class="umrah-room-options"><span>Sharing <strong>PKR 282,000</strong></span><span>Child <strong>PKR 282,000</strong></span><span>Infant <strong>PKR 80,500</strong></span><a href="umrah-book.html?package=5" data-umrah-book-link data-umrah-package="5">Book Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
-              </div>
+            <article class="umrah-card umrah-card-blue" data-airline="PIA" data-sector="ISB-MED" data-duration="15" data-month="jul" data-price="282000" data-seats="9" data-makkah="RUKAN AL ZAWIA / SIMILAR" data-madinah="DIYAR SAFA / SIMILAR" data-search="pia pk713 isb med rukan al zawia diyar safa sharing ug-100742">
+              <header class="umrah-card-header"><div class="umrah-airline"><img class="umrah-airline-logo" src="images/airlines/pia.svg" alt="PIA" /><div><strong>PK-PIA</strong><small>Pakistan International</small><code>· UG-100742</code></div><p>ISB → MED → JED → ISB · 19 Jul – 02 Aug</p></div><div class="umrah-card-status"><span><strong>15</strong> Days</span><span><strong>9</strong> Seats</span></div></header>
+              <div class="umrah-card-body"><div class="umrah-flight-list"><div class="umrah-flight-row"><i class="bi bi-airplane-engines" aria-hidden="true"></i><span>19 Jul</span><strong>PK713 · ISB → MED</strong><time>02:20 – 05:20</time></div><div class="umrah-flight-row"><i class="bi bi-airplane" aria-hidden="true"></i><span>02 Aug</span><strong>PK742 · JED → ISB</strong><time>02:30 – 10:00</time></div></div><div class="umrah-hotel-list"><div><i class="bi bi-building" aria-hidden="true"></i><span><small>Makkah Hotel</small><strong>RUKAN AL ZAWIA / SIMILAR</strong></span></div><div><i class="bi bi-moon-stars" aria-hidden="true"></i><span><small>Madinah Hotel</small><strong>DIYAR SAFA / SIMILAR</strong></span></div><div><i class="bi bi-bus-front" aria-hidden="true"></i><span><small>Transport</small><strong>SHARING</strong></span></div></div></div>
+              <footer class="umrah-card-footer"><div><span>Sharing <strong>PKR 282,000</strong></span><span>Child <strong>PKR 282,000</strong></span><span>Infant <strong>PKR 80,500</strong></span></div><a class="umrah-book-button" href="umrah-book.html?package=5" data-umrah-book-link data-umrah-package="5">Book Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a></footer>
             </article>
           </section>
         </div>
